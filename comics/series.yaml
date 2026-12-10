@@ -1,0 +1,1029 @@
+# Lanternfall: The First Flame — series canon for the comic pipeline.
+# Generated from the Design bible in comics/PLAN.md. Canon sentences are pasted into
+# panel prompts word for word; change one here (and in the plan) and bump canon_version.
+
+series: 'Lanternfall: The First Flame'
+source: comics/PLAN.md (Design bible)
+canon_version: 1
+style:
+  id: v1
+  text: >-
+    fantasy adventure comic panel art, clean confident black ink outlines with varied line weight, flat
+    cel colours with soft painted shading, glowing warm lantern light against deep blue night, storybook
+    mood, detailed backgrounds, no text, no letters, no speech balloons, no captions, no sound effects,
+    no panel borders
+negative:
+  id: v1
+  text: >-
+    text, letters, words, signature, watermark, logo, speech bubble, caption box, panel borders, multiple
+    panels, photorealistic, 3D render, chibi, extra fingers, deformed hands, different face, inconsistent
+    costume, modern clothing
+pins:
+  workflow: null
+  loras: {}
+  note: filled in when the pilot workflow and LoRAs are approved
+prompt_order:
+- style
+- shot
+- cast (each canon sentence, with LEFT/RIGHT/CENTRE)
+- extras
+- place + time of day
+- action
+- continuity
+- light + mood
+- no text, no letters, no speech balloons
+eras:
+  arc1:
+    issues:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    words: ancient kingdom, timeless mythic age
+    negative:
+    - glass lantern (before issue 4)
+    - buttons
+    - boots
+    - thatch
+    - iron street lamps
+    - hats
+  arc2:
+    issues:
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    words: quiet farming kingdom, lived-in and worn
+    negative:
+    - gold domes
+    - palms
+    - sandals on villagers
+    - armour on villagers
+night:
+  canon: >-
+    void-black darkness like ink in water, with a thin violet rim of light along its edges
+  swatches:
+    void: '#120a20'
+    rim: '#8a3aff'
+lead_signatures:
+- red cape
+- pointed purple hat
+- long copper hair
+- long dark-red hair
+- black hood
+- bald head with a grey beard
+- green hooded jacket with a high ponytail
+flashback_words: faded memory, softer lines, muted colour
+characters:
+  ARIN@12:
+    issues:
+    - 6
+    - 7
+    canon: >-
+      exactly one boy of twelve, slight and small for his age, fair peach skin with freckles across his
+      nose, bright brown eyes, spiky chestnut-brown hair sticking up in every direction, a royal-blue
+      tunic one size too big with the sleeves rolled to the elbow, a brown belt, brown trousers, scuffed
+      brown boots, and a worn leather satchel with a gold buckle worn across his body so it hangs on his
+      LEFT hip
+    swatches:
+      skin: '#f1c9a0'
+      hair: '#7a3e1d'
+      tunic: '#2e5fb8'
+      buckle: '#e8c24a'
+    reads_as: spiky hair, a blue tunic too big for him, the satchel.
+    never:
+    - cape
+    - sword
+    - armour
+    - gold trim on the tunic
+    - adult proportions
+    sheet: 'from scratch; extra pose: walking with the ledger held in both arms.'
+    height: 0.75
+    height_note: chest-high to his father
+  ARIN@19:
+    issues:
+    - 10
+    canon: >-
+      exactly one young man of nineteen, lean and athletic, fair peach skin, determined brown eyes, spiky
+      chestnut-brown hair, a royal-blue tunic with gold trim at the collar and hem, a red cape fastened
+      at the throat with a round gold clasp, a brown belt, brown trousers and boots, a worn leather satchel
+      with a gold buckle on his LEFT hip, and a short steel sword in his RIGHT hand
+    swatches:
+      skin: '#f1c9a0'
+      hair: '#7a3e1d'
+      tunic: '#2e5fb8'
+      trim: '#e8c24a'
+      cape: '#b8322e'
+    reads_as: red cape over royal blue, spiky hair, sword in the right hand.
+    never:
+    - helmet
+    - beard
+    - shield
+    - a second weapon
+    sheet: >-
+      made from `ARIN@12` ("the same boy seven years older"), then compared with the game sprite.
+    made_from: ARIN@12
+    height: 1.0
+    height_note: the series' reference height
+  LYRA@11:
+    issues:
+    - 6
+    - 7
+    canon: >-
+      exactly one girl of eleven, small and wiry, pale peach skin with a few freckles, green eyes, long
+      copper-red hair in a loose braid over her RIGHT shoulder, eyebrows slightly singed, a purple apprentice
+      robe far too big for her with the cuffs scorched black and thin gold piping, a brown rope belt,
+      brown boots, no hat
+    swatches:
+      skin: '#f6d6b8'
+      hair: '#c9472f'
+      robe: '#7b3fa8'
+      piping: '#f0d36a'
+    reads_as: copper braid, purple robe too big for her, scorched cuffs.
+    never:
+    - witch hat
+    - staff
+    - dark-red hair (that's Selene's colour)
+    effect: a curl of smoke rising from her RIGHT fingertips
+    sheet: from scratch.
+    height: 0.7
+  LYRA@18:
+    issues:
+    - 10
+    canon: >-
+      exactly one young woman of eighteen, slim, pale peach skin, green eyes, long copper-red hair loose
+      past her shoulders, a tall pointed purple witch hat with a gold band and a bent tip, a purple robe
+      with gold trim and a gold sash, brown boots, and a plain wooden staff in her RIGHT hand
+    swatches:
+      skin: '#f6d6b8'
+      hair: '#c9472f'
+      robe: '#7b3fa8'
+      trim: '#f0d36a'
+    reads_as: the pointed hat, copper hair, purple.
+    never:
+    - black hat
+    - broom
+    - >-
+      a crystal on the staff (that is her mother's staff, which she gets later in the game)
+    sheet: made from `LYRA@11`.
+    made_from: LYRA@11
+    height: 0.92
+  SELENE@15:
+    issues:
+    - 6
+    - 7
+    - 9
+    canon: >-
+      exactly one girl of fifteen, tall and very thin, pale peach skin, grey-violet eyes, long straight
+      dark-red hair to her waist with a silver crescent hairpin on her LEFT side, a plum-purple dress
+      with a high collar and magenta trim at the cuffs and hem, soft dark slippers
+    swatches:
+      skin: '#f6d6b8'
+      hair: '#a03a2a'
+      dress: '#3a2a5a'
+      trim: '#c04aa8'
+      pin: '#c8c8d8'
+    reads_as: >-
+      long dark-red hair, plum dress, silver crescent, her head tipped up to the sky.
+    never:
+    - hood
+    - black clothing
+    - staff
+    - copper hair
+    sheet: >-
+      made from `LYRA@11` ("her older sister: taller, thinner, darker hair, the same nose"), so the sisters
+      look related.
+    made_from: LYRA@11
+    height: 0.88
+  VESPER:
+    issues:
+    - 9
+    - 10
+    canon: >-
+      exactly one young woman of twenty-two with the same face as the girl in the reference, pale skin,
+      pale pink glowing eyes, long straight dark-red hair falling from under a deep black hood lined with
+      magenta, a black crescent hairpin on her LEFT side, a long black robe with magenta trim and a high
+      collar, and a black staff topped with a pale pink crescent in her RIGHT hand
+    swatches:
+      robe: '#1a1030'
+      trim: '#c04aa8'
+      glow: '#ffd0f0'
+      hair: '#a03a2a'
+    reads_as: the hood, the crescent staff, the pink glow in her eyes.
+    never:
+    - any warm colour on her
+    - a smile with teeth
+    - the silver hairpin
+    sheet: >-
+      made from `SELENE@15` ("the same girl seven years older"), then compared with the game's Vesper
+      sprite.
+    made_from: SELENE@15
+    height: 0.95
+  KESTREL@14:
+    issues:
+    - 8
+    canon: >-
+      exactly one wiry teenage boy of fourteen, tan-brown skin, sharp dark eyes, black hair pulled into
+      a high ponytail, a smudge of soot on his LEFT cheek, a forest-green hooded jacket with the hood
+      down and patched elbows, grey patched trousers rolled at the ankle, bare feet, and a ring of lockpicks
+      on a cord around his neck
+    swatches:
+      skin: '#c98e62'
+      hair: '#1f1b2e'
+      jacket: '#2f6b4a'
+      picks: '#c7c7c7'
+    reads_as: high ponytail, green hood, bare feet.
+    never:
+    - dagger (later)
+    - shoes
+    - armour
+    note: >-
+      Kestrel is a boy (decided Dec 10). The game never said, so the canon sentence now states it.
+    sheet: from scratch.
+    height: 0.82
+  OSWIN@younger:
+    issues:
+    - 8
+    canon: >-
+      exactly one broad-shouldered man in his early forties, light tan skin, kind blue-grey eyes, completely
+      bald, a short neat grey beard, a long white priest's robe with sea-blue trim and a sea-blue sash,
+      a small brass bell hanging on his LEFT hip, simple sandals
+    swatches:
+      skin: '#e2b48c'
+      beard: '#d8d8d8'
+      robe: '#e9ecf2'
+      trim: '#3a8fd0'
+    reads_as: bald head and grey beard, white robe, the bell.
+    never:
+    - mace
+    - armour
+    - hood
+    - hair on the head
+    sheet: from scratch, then aged forward to check it matches the game's Oswin.
+    height: 1.02
+  DAVIN:
+    issues:
+    - 6
+    - 7
+    canon: >-
+      exactly one man of about fifty, tall and lean, weathered fair skin with laugh lines, brown eyes,
+      spiky chestnut-brown hair going grey at the temples, a short stubbly beard, a long dark-blue lamplighter's
+      coat with brass buttons, a brown wool scarf, brown boots, a long wooden lighting pole with a brass
+      hook in his RIGHT hand, and a thick leather ledger with brass corners under his LEFT arm
+    swatches:
+      skin: '#f1c9a0'
+      hair: '#7a3e1d'
+      with grey: '#a0a0a0'
+      coat: '#24406e'
+      brass: '#c0a040'
+    reads_as: the long coat, the hooked pole, Arin's hair gone grey.
+    never:
+    - cape
+    - sword
+    - hat
+    sheet: >-
+      made from `ARIN@19` ("his father, thirty years older, same hair and nose"), so father and son match.
+    made_from: ARIN@19
+    height: 1.04
+  ROWENA:
+    issues:
+    - 6
+    - 7
+    canon: >-
+      exactly one woman of about forty, tall, pale peach skin, green eyes, long copper-red hair in a loose
+      knot, a deep purple robe embroidered with small orange flames along the hem, a gold sash, a wooden
+      staff topped with a curled ember-orange crystal in her RIGHT hand, and a red leather book hanging
+      from her belt on her LEFT hip
+    swatches:
+      skin: '#f6d6b8'
+      hair: '#c9472f'
+      robe: '#5a2a7a'
+      flames: '#ff9a3a'
+      book: '#a02a2a'
+    reads_as: flame-embroidered purple robe, the crystal staff, the red book.
+    never:
+    - witch hat
+    - black clothing
+    sheet: made from `LYRA@18` ("her mother, twenty years older").
+    made_from: LYRA@18
+    height: 0.96
+  MIRA:
+    issues:
+    - 6
+    - 7
+    - 10
+    canon: >-
+      exactly one woman in her late thirties, average height, fair peach skin, warm brown eyes, long chestnut-brown
+      hair tied back loosely, a rust-red long-sleeved dress with a white apron dusted with flour, simple
+      brown shoes
+    swatches:
+      skin: '#f1c9a0'
+      hair: '#7a3e1d'
+      dress: '#a0503a'
+      apron: '#ffffff'
+    reads_as: rust dress, white apron, Arin's hair colour.
+    never:
+    - robe
+    - staff
+    - jewellery
+    continuity: in issue 10, add "a few grey strands in her hair".
+    sheet: made from `ARIN@19` ("his mother").
+    made_from: ARIN@19
+    height: 0.9
+  MAREN:
+    issues:
+    - 6
+    - 7
+    - 8
+    - 10
+    canon: >-
+      exactly one old woman in her seventies, small and slightly stooped, pale weathered skin, sharp grey
+      eyes, white hair in a tidy bun, a purple robe with gold trim, a knitted grey shawl, and a gnarled
+      walking stick in her RIGHT hand
+    swatches:
+      skin: '#e8c0a0'
+      hair: '#e8e0d0'
+      robe: '#6a4a8a'
+      trim: '#e8c24a'
+    reads_as: white bun, purple robe, the stick.
+    height: 0.8
+  VANE:
+    issues:
+    - 8
+    canon: >-
+      exactly one man of about fifty, broad and heavy-set, pale olive skin, narrow dark eyes, slicked-back
+      grey hair and a sharp grey goatee, a dark brown armoured long coat with gold buckles and a high
+      collar, black gloves, a short curved blade on his LEFT hip, and a small round buckler slung on his
+      back
+    swatches:
+      coat: '#3a2a1a'
+      shadow: '#1a1008'
+      buckles: '#e8c84a'
+    reads_as: the armoured coat, the goatee, the gloves.
+    never:
+    - helmet
+    - cape
+    height: 1.0
+  IVY:
+    issues:
+    - 6
+    canon: >-
+      exactly one old woman, small, pale skin, grey-white hair in a bun, a lavender robe with a cream
+      collar, a wooden whistle on a cord around her neck, holding up a lantern with pale moths circling
+      it
+    swatches:
+      hair: '#d8d8d0'
+      robe: '#6a5a8a'
+      collar: '#ffe9a8'
+  MITTENS:
+    issues:
+    - 6
+    - 7
+    - 10
+    canon: >-
+      exactly one small orange tabby cat with a white chin, green eyes, a crooked tail tip and an expression
+      of mild contempt
+    continuity: >-
+      a half-grown kitten in issues 6 and 7, a grown cat in issue 10. She bites.
+  OZYMAR@young:
+    issues:
+    - 1
+    - 2
+    - 3
+    - 4
+    canon: >-
+      exactly one tall man of thirty, broad-shouldered and regal, warm bronze skin, dark amber eyes, short
+      black hair and a short black beard, long dark bronze robes embroidered with gold sun rays, a gold
+      sash, sandals, a broad gold-hilted sword on his LEFT hip, and on his head the sun half of a crown:
+      a gold band with straight sun rays rising on one side only
+    swatches:
+      robes: '#3a2a10'
+      gold: '#e8c84a'
+      light: '#ffb040'
+      skin: '#a8724a'
+    reads_as: half a sun-ray crown, a beard, bronze and gold.
+    never:
+    - a full crown
+    - silver
+    - blue light
+    sheet: from scratch, compared with the game's Ozymar battle sprite.
+    height: 1.08
+  OZYMAR@old:
+    issues:
+    - 5
+    canon: >-
+      exactly one old king of about sixty, still broad but heavier, warm bronze skin, deep lines around
+      dark amber eyes, a long grey beard to his chest, short grey hair, faded dark bronze robes with frayed
+      gold embroidery, the gold sun half-crown dulled and dented, and a plain iron lantern held in his
+      RIGHT hand
+    sheet: made from `OZYMAR@young` ("the same man thirty years older").
+    made_from: OZYMAR@young
+  ORUN@young:
+    issues:
+    - 1
+    - 2
+    canon: >-
+      exactly one slender man of twenty-six, warm bronze skin, the same face as his older brother but
+      softer and beardless, grey eyes, long straight black hair past his shoulders, long slate-blue robes
+      embroidered with small silver stars, a silver sash, bare feet, and on his head the crescent half
+      of a crown: a silver band with a crescent moon rising on one side only
+    swatches:
+      robes: '#3a3a5a'
+      silver: '#c8c8e8'
+      light: '#8ad8ff'
+      skin: '#a8724a'
+    reads_as: half a crescent crown, long black hair, starry slate-blue robes.
+    effect: the darkness at his feet curls up like a sleeping dog
+    never:
+    - beard
+    - gold
+    - warm light on him
+    sheet: >-
+      made from `OZYMAR@young` ("his younger brother: slimmer, no beard, long hair").
+    made_from: OZYMAR@young
+    height: 1.02
+  ORUN@turning:
+    issues:
+    - 1
+    - 2
+    - 3
+    issue_note: pages 1–3
+    canon: >-
+      exactly one slender man with the same face as the reference, his bronze skin turning ash-grey at
+      the edges, dark shadows under eyes that are going black, long black hair, slate-blue robes darkening
+      to black at the hem, and the silver crescent crown grown larger and turning gold, too big for his
+      head
+    sheet: >-
+      made from `ORUN@young`; its face sheet shows the eyes going from grey to black.
+    made_from: ORUN@young
+  ORUN@hollow:
+    name: the Hollow King
+    issues:
+    - 2
+    - 3
+    - 4
+    canon: >-
+      exactly one tall gaunt figure with the same face as the reference gone ash-grey and hollow-cheeked,
+      eyes completely black with violet pinpricks, long black hair drifting as if underwater, a void-black
+      robe whose edges spread like folded wings, a huge jagged gold crown far too big for his head, three
+      violet orbs circling him, and a long black sword in his RIGHT hand
+    swatches:
+      void: '#120a20'
+      crown: '#e8c84a'
+      orbs: '#8a3aff'
+    reads_as: the oversized gold crown, wing-like black robe, violet orbs.
+    never:
+    - warm light on his face
+    - silver
+    - a smile
+    sheet: made from `ORUN@turning`, compared with the game's Hollow King sprite.
+    made_from: ORUN@turning
+    height: 1.25
+    height_note: taller than he was as a man
+  HOLLOW@shadow:
+    name: the Hollow King in Arc II
+    issues:
+    - 7
+    - 9
+    - 10
+    canon: >-
+      a vast silhouette of void-black smoke in the rough shape of a crowned king, no detail inside it,
+      only the outline of a jagged gold crown and two violet pinpricks for eyes, with a thin violet rim
+      of light along its edges
+    about: >-
+      In Arc II he is chained beneath the world, so he never appears in the flesh. He shows up as a shape
+      in the dark:
+  NEREUS:
+    issues:
+    - 2
+    canon: >-
+      exactly one old king, tall and thin, pale skin with a faint sea-green tint, long white hair and
+      beard to his waist, a crown of branching red coral, deep teal robes trimmed with pearls, a driftwood
+      staff in his RIGHT hand
+    swatches:
+      robes: '#1a5a6a'
+      shadow: '#0a2a34'
+      glow: '#5af0d0'
+    height: 1.05
+  YSOLDE:
+    issues:
+    - 2
+    canon: >-
+      exactly one young priestess of about twenty-five, slender, pale skin with a faint sea-blue tint,
+      calm pale-green eyes, long straight silver-white hair, a deep teal robe with tide-green trim, and
+      a circlet of small white shells
+    swatches:
+      skin: '#d8eef2'
+      hair: '#f0f8ff'
+      robe: '#1a5a6a'
+      trim: '#5af0d0'
+    note: >-
+      this is how she looks as a ghost in the game, so the living Ysolde keeps the same face and colouring.
+    height: 0.9
+  IONE@first:
+    name: Ione's ancestor and Arc I's narrator
+    issues:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    canon: >-
+      exactly one woman of about thirty, sturdy, light peach skin, calm brown eyes, ash-grey hair in a
+      tight bun, a maroon robe with ember-orange trim, a short iron mace on her LEFT hip, and a tall staff
+      in her RIGHT hand with a small lit lantern hanging from its hook
+    swatches:
+      skin: '#e8c8a8'
+      hair: '#d8d8e0'
+      robe: '#5a3a3a'
+      trim: '#ff8a4a'
+    note: >-
+      made to look like Warden Ione in the game, so readers see the family line.
+    height: 0.92
+  SULTANA@first:
+    issues:
+    - 5
+    canon: >-
+      exactly one woman of about thirty-five, tall and composed, warm brown skin, dark eyes lined with
+      kohl, long black hair under a sheer teal veil edged in gold, teal desert robes with gold embroidery,
+      gold bangles on both wrists, and a round gold seal shaped like a blazing sun on a cord around her
+      neck
+    swatches:
+      skin: '#a8724a'
+      hair: '#1f1b2e'
+      robes: '#3a8a8a'
+      gold: '#e8c24a'
+    note: made to look like Sultana Imara in the game.
+  KINGS@first:
+    name: the other first rulers
+    issues:
+    - 3
+    canon: >-
+      four crowned rulers in long robes, one in ember orange, one in tide teal, one in stone grey, one
+      in pale dawn gold, their faces half in shadow
+    about: >-
+      Four figures who stand with Ozymar at the observatory. Each wears the colour of the Lantern their
+      land will keep, and they stay secondary: seen from behind or in half shadow, never in close-up.
+creatures:
+  SHADOW-HAND:
+    issues:
+    - 7
+    - 9
+    canon: >-
+      a long slender hand made of void-black smoke with a thin violet rim, its fingers far too long, palm
+      open and turned upward, holding a small warm glow
+  ASTRAL-WYRM:
+    issues:
+    - 3
+    canon: >-
+      a vast winged dragon made of the night sky, a long serpentine deep-navy body speckled with tiny
+      stars, four clawed legs, two wide translucent wings like nebula clouds, a long trailing tail, and
+      pale ice-blue glowing eyes and edges
+    swatches:
+      body: '#1a2a5a'
+      shadow: '#0a1028'
+      glow: '#9ad8ff'
+    reads_as: >-
+      a starry body, ice-blue glow, enormous scale. Always shown with something for scale: a king, the
+      dome.
+    never:
+    - fire
+    - red or orange
+    - scales drawn like a reptile's
+  HOLLOW-KNIGHT:
+    issues:
+    - 2
+    - 4
+    issue_note: the Hollow King's soldiers
+    canon: >-
+      a tall knight in dull purple-black plate armour, a closed helm with a narrow eye slit glowing violet,
+      a black kite shield and a straight black sword, no face or skin visible anywhere
+    swatches:
+      armour: '#3a3048'
+      shadow: '#1a1424'
+      glow: '#c070ff'
+    rule: >-
+      in crowds they are identical, like chess pieces. Faceless is the point.
+  LAMP-EATER:
+    issues:
+    - 7
+    canon: >-
+      a tall ragged shape of grey-black smoke with long thin arms and a wide round mouth like a hole,
+      with no eyes; every flame near it leans toward its mouth and goes out
+    swatches:
+      body: '#4a4a6a'
+      mouth: '#0a0a14'
+    rule: >-
+      shown only in glimpses in issue 7 (a shape at the edge of a lamp's light, then the lamps going dark
+      one by one). Players meet it properly in the game.
+  WISP:
+    name: the will-o-wisps that come out after the Ember goes dark
+    issues:
+    - 7
+    - 10
+    canon: >-
+      a small floating flame of pale blue light with a darker blue core and a short wavering tail
+    swatches:
+    - '#9ad8ff'
+    - '#3a6aa0'
+  GLOOMCAP:
+    issues:
+    - 10
+    canon: >-
+      a squat mushroom creature as tall as a man, a broad purple cap spotted with pale lilac, a grumpy
+      face under the cap, stubby legs, and glowing lime-green spores drifting from its gills
+    swatches:
+      cap: '#5a2f7a'
+      spots: '#e4d6f2'
+      spores: '#b6f25a'
+    note: >-
+      Vesper's spores in issue 10 are this same lime green, and the last panel before the game shows the
+      first Gloomcap pushing up beside the dark Lantern. That is the game's first boss.
+  LANTERNMOTH:
+    issues:
+    - 6
+    - 7
+    - 10
+    canon: >-
+      a big pale cream moth with soft feathery antennae, broad wings patterned like old lamp glass, and
+      a faint warm glow in its body
+    sizes: >-
+      palm-sized ones sleep on every lit roadside lamp; the old ones are the size of a pony.
+    rule: >-
+      before issue 7, every lit lamp has two or three moths on it. After the night the lamps go dark,
+      there are none in any panel until the game.
+  ROAD-MONSTERS:
+    issues:
+    - 10
+    issue_note: what crawls out of the wood
+    canon: >-
+      small round slimes, bats with ragged wings, and short green goblins with crude spears
+places:
+  WHITE-CITY:
+    name: the brothers' capital
+    issues:
+    - 1
+    - 2
+    plates:
+    - noon
+    - dusk
+    - night
+    - Long Night
+    canon: >-
+      a city of white sandstone terraces climbing a hill above a slow river, flat-roofed houses, wide
+      stairways, palm and cypress trees, tall slender towers with gold tops, and long banners showing
+      a gold sun and a silver crescent side by side
+    layout_lock: >-
+      the river at the bottom of the hill; the round coronation hall at the top; Orun's black tower on
+      the eastern edge, alone.
+    era_rule: >-
+      there are no glass lanterns anywhere in Arc I before issue 4. Light comes from open fire bowls and
+      braziers. The Lanterns are the first.
+  CORONATION-HALL:
+    issues:
+    - 1
+    canon: >-
+      a round hall of white stone with a dome open to the sky, tall columns, gold mosaic floor, and two
+      thrones side by side on a low dais, one of gold, one of silver
+  BLACK-TOWER:
+    name: Orun's tower
+    issues:
+    - 1
+    - 2
+    canon: >-
+      a tall slender tower of black stone at the edge of a white city, one high window lit with a cold
+      blue light, and at its top a round bare room with a single high-backed throne
+  HILLTOP:
+    issues:
+    - 1
+    canon: >-
+      a grassy hilltop above a white city at night, one old twisted tree and a flat stone, under a sky
+      thick with stars
+  NERITH:
+    issues:
+    - 2
+    plates:
+    - Long Night
+    - going under
+    canon: >-
+      a temple city of pale coral-pink stone on a sea cliff, round domes, carved shell arches, great doors
+      of black coral carved with faces, and coral lamps glowing sea-green along every stair
+    layout_lock: >-
+      the temple at the cliff's edge, the palace behind it, the sea below and to the west.
+  OBSERVATORY:
+    name: Starfall
+    issues:
+    - 3
+    plates:
+    - night
+    canon: >-
+      a pale stone observatory on a small rocky island in a cold sea, a great dome carved with constellations,
+      and inside it a huge lens of brass and crystal on a ring above a round stone brazier in the centre
+      of the floor
+    continuity: >-
+      the dome's door is carved with constellations. After issue 3 one star is missing from the carving,
+      "as if someone pried it out", which is how players find it in the game.
+  CRATER:
+    name: later the Crownfall Abyss
+    issues:
+    - 4
+    canon: >-
+      a deep round crater on a bare ash-grey island, thick grey mist pouring over its rim
+  LASTLIGHT:
+    issues:
+    - 4
+    - 5
+    canon: >-
+      a ring of low stone huts around a great stone brazier whose fire never goes out, inside a dome of
+      golden light on the sea floor, with fish and kelp drifting just outside the light
+  DESERT-CAPITAL:
+    name: where Mirage will stand
+    issues:
+    - 5
+    canon: >-
+      a palace of sand-coloured stone with gold domes beside an oasis of palm groves, in a red desert
+  TOMB:
+    issues:
+    - 5
+    canon: >-
+      a great stone door half buried in sand at the foot of a red mesa, with a round hollow in its centre
+      shaped like a blazing sun
+  AERIE:
+    issues:
+    - 5
+    canon: >-
+      villages of wood and rope built on top of tall red mesas, long wind-banners, rope bridges between
+      the mesas
+  BRIGHTWATER:
+    name: the square
+    issues:
+    - 6
+    - 7
+    - 10
+    plates:
+    - day
+    - dusk
+    - night (lamps lit)
+    - night (lamps dark)
+    - dawn
+    canon: >-
+      a small farming village green with cobbled edges, timber-framed houses with thatched roofs, a round
+      stone well in the centre, an inn with a hanging sign, a long stone hall with a slate roof and a
+      tall arched window facing the green, and iron street lamps on wooden posts
+    layout_lock: >-
+      the well in the centre; Elder Maren's hall (the Hall of Lamplighters) on the north side, with a
+      gate beside it; the inn to the east; Mira's house with the red door to the south; the road west
+      toward Whisperwood; Rowena's cottage on the western edge.
+    never:
+    - stone towers
+    - gold
+    - palms
+    - any building taller than two storeys
+  LAMPLIGHTERS-HALL:
+    name: inside
+    issues:
+    - 6
+    - 10
+    canon: >-
+      a long wooden hall with a high beamed ceiling, shelves of old leather ledgers from floor to ceiling,
+      a long table, a big stone fireplace, and the tall arched window looking out on the village green
+  MIRAS-HOUSE:
+    name: inside and out
+    issues:
+    - 6
+    - 7
+    - 10
+    canon: >-
+      a timber-framed house with a red door and a flower box, inside a warm kitchen with a big hearth,
+      a scrubbed wooden table, copper pots and bread on the side
+  ROWENAS-COTTAGE:
+    issues:
+    - 6
+    - 7
+    plates:
+    - dusk
+    - burning
+    - burnt
+    canon: >-
+      a small stone cottage on the edge of a village, a crooked chimney, purple shutters, bundles of herbs
+      hanging by the door, a black scorch mark on one wall, and a low flat roof a girl could sit on
+  ROAD-LAMPS:
+    name: the four roads
+    issues:
+    - 6
+    - 7
+    - 10
+    canon: >-
+      a dirt road between green fields and low stone walls, with a small iron roadside lamp on a wooden
+      post: four glass panes and a little peaked roof
+    continuity: >-
+      there are twelve lamps across the four roads. Each one gets a number in `series.yaml`, so issue
+      6 can show Davin lighting number 1 and issue 7 can show them going dark in order.
+  WHISPERWOOD:
+    issues:
+    - 6
+    - 7
+    - 10
+    canon: >-
+      an old dense forest of twisted oaks and ferns, moss on everything, paths made of roots, and in a
+      round clearing at its heart a tall iron lantern on a mossy stone plinth
+    states: >-
+      lit (steady orange); dimming (issue 7); lit again, then smothered in lime-green spores and dark
+      (issue 10).
+  EMBER-CLEARING:
+    same_as: WHISPERWOOD
+  EMBER-CAVES:
+    issues:
+    - 7
+    issue_note: Rowena seals it; the game opens it
+    canon: >-
+      a cave mouth in rocky hills, glowing orange from inside, with a curtain of fire across the entrance
+      and carved marks above it
+  IRONHOLD:
+    issues:
+    - 8
+    plates:
+    - night with every lamp failing
+    canon: >-
+      a mining town of grey stone and black iron built into a mountainside, smoking chimneys, forge-red
+      light in the windows, a jail with a heavy iron door, and great iron gates sealing a tunnel into
+      the mountain
+  UNDERCITY:
+    issues:
+    - 8
+    canon: >-
+      tunnels and old cellars beneath a mining town turned into a hidden town, rope bridges, stacked crates,
+      candle stubs in bottles, and a guild hall with a long table covered in stolen purses
+  PORT-HALDEN:
+    issues:
+    - 8
+    plates:
+    - fog at night
+    canon: >-
+      a harbour town of whitewashed houses with blue roofs, wooden piers and fishing boats, gulls, and
+      a small chapel of grey stone with a bell tower facing the sea
+  VOID:
+    name: where Selene wakes
+    issues:
+    - 9
+    canon: >-
+      a black nowhere with no floor and no stars, the only light coming faintly from the girl standing
+      in it, and far away two violet pinpricks
+  SPIRE-TOP:
+    issues:
+    - 9
+    canon: >-
+      the open top of a black glass spire under a starless sky, a pale gold lantern burning at the centre,
+      the grey sea far below
+  EMBER-SITE:
+    issues:
+    - 4
+    canon: >-
+      a clearing in a young forest of thin oaks, ferns and moss, a stone plinth in the middle
+  TIDE-SITE:
+    issues:
+    - 4
+    canon: >-
+      a shrine of sea-worn stone on a rocky shore, steps leading down into the water, sealed by a standing
+      curtain of seawater that shimmers like glass
+  STONE-SITE:
+    issues:
+    - 4
+    canon: >-
+      rough-hewn shafts deep inside a mountain, tunnels lit by ember-red light, cart rails
+  DAWN-SITE:
+    issues:
+    - 4
+    canon: >-
+      a tall spire of black glassy stone on a bleak grey island, a door of black glass with a keyhole
+      shaped like a rising sun, and at its very top an open platform where a lantern burns pale gold
+lanterns:
+  design: >-
+    a tall four-sided iron lantern taller than a man, with a pointed iron cap and a ring at the top, thick
+    panes of old glass, standing on a carved stone plinth
+  states:
+  - lit
+  - dimming
+  - dark
+  kinds:
+    ember:
+      flame: warm orange
+      hex: '#ff9a3a'
+      plinth: oak leaves and acorns
+      where: Whisperwood
+    tide:
+      flame: sea-green
+      hex: '#5af0d0'
+      plinth: waves and shells
+      where: Sunken Shrine
+    stone:
+      flame: deep red-orange
+      hex: '#ff6a2a'
+      plinth: picks and cut stone blocks
+      where: Emberdeep
+    dawn:
+      flame: pale gold
+      hex: '#ffe08a'
+      plinth: rising sun rays
+      where: top of the Hollow Spire
+  other_flames:
+    sun: '#ffc04a'
+    fifth: '#a8d8ff'
+    night: '#b8a8ff'
+props:
+  CROWN-HALVES:
+    name: the Crown of Dusk & Dawn
+    issues:
+    - 1
+    - 2
+    canon: >-
+      the sun half: a gold band with straight sun rays rising on one side only; the crescent half: a silver
+      band with a crescent moon rising on one side only; when set side by side they form one round crown,
+      half gold and half silver
+  HOLLOW-CROWN:
+    issues:
+    - 2
+    - 3
+    - 4
+    canon: >-
+      a huge jagged crown of gold far too big for any head, cracked through, its spikes uneven, with a
+      faint pink-violet glow in the cracks
+  LAMPLIGHTER-FLAME:
+    issues:
+    - 2
+    - 10
+    canon: >-
+      a small warm flame the size of a candle flame floating just above an open palm, gold at the core
+      and orange at the edge, casting light on the face above it but not burning the skin
+  DAVINS-POLE:
+    issues:
+    - 6
+    - 7
+    canon: >-
+      a long wooden lighting pole as tall as a man, with a brass hook and a small brass snuffer cone at
+      the top
+  LEDGER:
+    name: Father's Ledger
+    issues:
+    - 6
+    - 7
+    - 10
+    canon: >-
+      a thick brown leather book with brass corners and a leather strap, its pages filled with tiny unreadable
+      scribble marks
+  ROADSIDE-LAMP:
+    issues:
+    - 6
+    - 7
+    - 10
+    canon: >-
+      a small iron lamp on a wooden post, four glass panes and a little peaked iron roof, a warm flame
+      inside
+  GRIMOIRE:
+    name: Mother's Grimoire
+    issues:
+    - 6
+    - 7
+    canon: >-
+      a red leather book with a gold flame emblem on the cover and a brass clasp
+  HEARTHSTAFF:
+    name: Rowena's staff
+    issues:
+    - 6
+    - 7
+    canon: >-
+      a wooden staff topped with a curled ember-orange crystal held in carved wooden fingers
+  CRESCENT-ROD:
+    issues:
+    - 9
+    - 10
+    canon: a black staff topped with a pale pink crescent that glows faintly
+  SUN-SEAL:
+    issues:
+    - 5
+    canon: >-
+      a round gold disc shaped like a blazing sun, big enough to fill two hands
+  AURORA:
+    name: Ozymar's skyship
+    issues:
+    - 5
+    canon: >-
+      a wooden skyship with a gold-painted hull, three white sails spread like wings, and a sun-shaped
+      figurehead at the bow
+  LASTLIGHT-LAMP:
+    name: the Order's lantern
+    issues:
+    - 4
+    - 5
+    canon: >-
+      a small brass lantern hanging from the hook of a tall staff, with a flame that burns ember orange
+  KESTRELS-LOCKPICKS:
+    canon: a ring of thin steel picks on a cord
+  OSWINS-BELL:
+    canon: a small brass hand bell
+  IVYS-MOTH-WHISTLE:
+    canon: a carved wooden whistle
+  VANES-MARKER:
+    canon: a brass token stamped with a key
