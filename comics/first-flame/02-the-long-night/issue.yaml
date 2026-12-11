@@ -171,6 +171,7 @@ pages:
     mood: flat black with a faint violet rim
     caption: My lord's brother did the only thing he could think of.
   - art: 'close-up: the older brother holds out one large open bronze hand toward us, a tiny flame appearing above his palm, gold at the core and orange at the edge, his bearded face lit from below behind it'
+    pick: 4
     avoid: woman, women, earrings, long hair, two hands cupped
     cast:
     - OZYMAR@young
