@@ -2,6 +2,21 @@
  "project": "comics/first-flame",
  "items": [
   {
+   "id": "selene_15",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "arin_19",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "lyra_18",
+   "mode": "use",
+   "take": 1
+  },
+  {
    "id": "vesper",
    "takes": 3,
    "from_sheet": "selene_15",
