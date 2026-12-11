@@ -2,6 +2,11 @@
  "project": "comics/first-flame",
  "items": [
   {
+   "id": "orun_turning",
+   "mode": "use",
+   "take": 1
+  },
+  {
    "id": "orun_hollow",
    "takes": 3,
    "from_sheet": "orun_turning",

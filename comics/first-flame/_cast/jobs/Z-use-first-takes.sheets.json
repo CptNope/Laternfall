@@ -1,0 +1,400 @@
+{
+ "project": "comics/first-flame",
+ "items": [
+  {
+   "id": "arin_12",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "arin_19",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "lyra_11",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "lyra_18",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "selene_15",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "vesper",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "kestrel_14",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "oswin_younger",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "davin",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "rowena",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "mira",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "maren",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "vane",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "ivy",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "mittens",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "ozymar_young",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "ozymar_old",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "orun_young",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "orun_turning",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "orun_hollow",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "hollow_shadow",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "nereus",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "ysolde",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "ione_first",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "sultana_first",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "ozymar_boy",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "orun_boy",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "shadow_hand",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "astral_wyrm",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "hollow_knight",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "lamp_eater",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "wisp",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "gloomcap",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "lanternmoth",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "crown_halves",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "hollow_crown",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "lamplighter_flame",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "davins_pole",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "ledger",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "roadside_lamp",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "grimoire",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "hearthstaff",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "crescent_rod",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "sun_seal",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "aurora",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "lastlight_lamp",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "kestrels_lockpicks",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "oswins_bell",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "ivys_moth_whistle",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "vanes_marker",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "lantern",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_white_city",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_coronation_hall",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_black_tower",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_hilltop",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_nerith",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_observatory",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_crater",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_lastlight",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_desert_capital",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_tomb",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_aerie",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_brightwater",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_lamplighters_hall",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_miras_house",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_rowenas_cottage",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_road_lamps",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_whisperwood",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_ember_clearing",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_ember_caves",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_ironhold",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_undercity",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_port_halden",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_void",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_spire_top",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_ember_site",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_tide_site",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_stone_site",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_dawn_site",
+   "mode": "use",
+   "take": 1
+  }
+ ]
+}

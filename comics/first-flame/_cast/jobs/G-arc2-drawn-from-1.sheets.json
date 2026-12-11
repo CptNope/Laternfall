@@ -2,6 +2,16 @@
  "project": "comics/first-flame",
  "items": [
   {
+   "id": "arin_12",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "lyra_11",
+   "mode": "use",
+   "take": 1
+  },
+  {
    "id": "arin_19",
    "takes": 3,
    "from_sheet": "arin_12",
