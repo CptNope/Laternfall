@@ -1,0 +1,182 @@
+# Lanternfall: The First Flame #5 -- Bound Beneath the Sand.
+# Looks, places, style and negatives come from ../project.yaml. No names in art lines; names live in captions and balloons.
+
+series: 'LANTERNFALL: THE FIRST FLAME'
+number: 5
+title: Bound Beneath the Sand
+publisher: JEREMY ANDERSON TECH
+author: Jeremy Anderson
+month: MAR
+price: FREE
+style_extra: ancient kingdom, timeless mythic age, white sandstone and gold
+negative_extra: iron street lamps, thatched roofs, buttons, boots, hats
+cover:
+  art: an old bearded king with a dented sun crown walks into a great stone door half buried in red sand, holding a lantern, at sunset
+  cast:
+  - OZYMAR@old
+  place: tomb
+  mood: desert sunset into tomb dark
+  blurb:
+  - THE FIRST KING
+  - KEEPS WATCH.
+  burst:
+  - ARC I
+  - FINALE!
+  tagline: For the flame he could not keep.
+pages:
+- layout: wide-2
+  panels:
+  - art: 'very wide shot: a palace of sand-coloured stone with gold domes beside an oasis of palm groves in a red desert at sunset'
+    place: desert_capital
+    mood: desert sunset
+    caption: Thirty years later.
+  - art: 'medium shot: the old king on a palace balcony at dusk, looking at a gap in the stars'
+    cast:
+    - OZYMAR@old
+    place: desert_capital
+    mood: dusk, first stars
+  - art: 'close-up: the old king''s hand holding a pinch of grey ash, and a faint violet shimmer in it'
+    cast:
+    - OZYMAR@old
+    mood: dusk, faint violet
+    say:
+    - 'CROWN~@0.6: ...one flame short...'
+- layout: splash
+  panels:
+  - art: 'wide shot: great pillars of sunlight descend into a palace courtyard around the old king kneeling on the stone, no faces in the light'
+    cast:
+    - OZYMAR@old
+    place: desert_capital
+    mood: blinding gold sunlight
+    caption:
+    - The gods spoke in light.
+    - For the flame he could not keep, he would keep watch beneath the sand.
+- layout: wide-2-wide
+  panels:
+  - art: 'very wide shot: a wooden skyship with a gold-painted hull and three white sails settles onto red dunes at sunset'
+    cast:
+    - AURORA
+    mood: desert sunset
+  - art: 'medium shot: the skyship''s crew climb down with bundles and walk away across the dunes toward tall red mesas'
+    cast:
+    - AURORA
+    mood: sunset
+  - art: 'medium shot: the old king watches the ship sink into the sand, his lantern at his side'
+    cast:
+    - OZYMAR@old
+    mood: sunset
+  - art: 'wide shot: villages of wood and rope on top of tall red mesas, wind-banners flying'
+    place: aerie
+    mood: warm evening light
+    caption: Her crew went to the mesas. Their children are there still.
+- layout: grid
+  panels:
+  - art: 'medium shot: in a palace hall, the old king on the LEFT hands a round gold sun-shaped seal to a tall woman in teal robes on the RIGHT'
+    cast:
+    - OZYMAR@old
+    - SULTANA@first
+    - SUN-SEAL
+    place: desert_capital
+    mood: warm lamplight
+  - art: 'close-up: the round gold sun-shaped seal in her hands'
+    cast:
+    - SUN-SEAL
+    mood: warm gold light
+  - art: 'medium shot: she bows her head'
+    cast:
+    - SULTANA@first
+    place: desert_capital
+    mood: warm lamplight
+    say:
+    - 'SULTANA@0.6: No one opens it.'
+  - art: 'medium shot: the old king answers, gentle'
+    cast:
+    - OZYMAR@old
+    place: desert_capital
+    mood: warm lamplight
+    say:
+    - 'OZYMAR@0.3: Only a lamplighter.'
+- layout: stack-2
+  panels:
+  - art: 'wide shot, a memory: the younger brother alone in a round tower room, his back turned, a crescent crown on his head'
+    cast:
+    - ORUN@young
+    place: black_tower
+    mood: faded memory, softer lines, muted colour, cold blue
+  - art: 'medium shot, a memory: the older brother, young again, stands in the doorway of the tower room'
+    cast:
+    - OZYMAR@young
+    place: black_tower
+    mood: faded memory, softer lines, muted colour
+    say:
+    - 'OZYMAR@0.3: Then I will build you a cage of light. And I will hate myself for it, every day, for as long as it holds.'
+- layout: wide-2-wide
+  panels:
+  - art: 'very wide shot: a great stone door at the foot of a red mesa at twilight, the old king walking toward it with a lantern'
+    cast:
+    - OZYMAR@old
+    place: tomb
+    mood: twilight, one lantern
+  - art: 'close-up: the round hollow shaped like a blazing sun in the middle of the stone door'
+    place: tomb
+    mood: twilight on stone
+  - art: 'medium shot: the old king steps inside, lantern light on carved walls'
+    cast:
+    - OZYMAR@old
+    place: tomb
+    mood: warm lantern light in darkness
+  - art: 'wide shot: the stone door grinds shut and sand pours over the sun-shaped hollow'
+    place: tomb
+    mood: dusk, dust in the air
+    sfx: GRRRM
+- layout: grid
+  panels:
+  - art: 'medium shot: a tall iron lantern glowing orange in a forest that has grown old and mossy around it'
+    cast:
+    - LANTERN
+    place: ember_site
+    mood: warm orange glow
+    caption: A thousand years.
+  - art: 'medium shot: a tall iron lantern glowing sea green under a curtain of standing seawater'
+    cast:
+    - LANTERN
+    place: tide_site
+    mood: sea-green glow
+  - art: 'medium shot: a tall iron lantern glowing deep red behind great iron gates in a mountain tunnel'
+    cast:
+    - LANTERN
+    place: stone_site
+    mood: deep red glow
+  - art: 'medium shot: a tall iron lantern glowing pale gold on top of a black glass spire'
+    cast:
+    - LANTERN
+    place: spire_top
+    mood: pale gold glow
+    caption: The cage held.
+- layout: splash
+  panels:
+  - art: 'wide shot: a gloved hand with a long wooden pole and a brass hook lights a small iron lamp on a post in a timber-and-thatch village at dusk'
+    cast:
+    - DAVINS-POLE
+    - ROADSIDE-LAMP
+    place: brightwater
+    mood: warm amber dusk
+    caption:
+    - A thousand years later, in a village called Brightwater,
+    - someone still lit the lamps.
+back:
+  type: ad
+  headline:
+  - PLAY THE
+  - GAME!
+  burst:
+  - Free
+  - to play!
+  bullets:
+  - Relight the Lanterns.
+  - Meet the heroes of Brightwater.
+  - Plays in your browser.
+  tag: The story continues in Lanternfall.
+  cta: Play free
+  url: https://cptnope.itch.io/lanternfall
+  footer: 'Arc II begins next issue: The Lamplighter''s Rounds.'

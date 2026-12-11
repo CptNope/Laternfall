@@ -1,0 +1,83 @@
+{
+ "project": "comics/first-flame",
+ "items": [
+  {
+   "id": "ozymar_old",
+   "mode": "paint",
+   "kind": "character",
+   "takes": 3
+  },
+  {
+   "id": "orun_young",
+   "mode": "paint",
+   "kind": "character",
+   "takes": 3
+  },
+  {
+   "id": "ozymar_boy",
+   "mode": "paint",
+   "kind": "character",
+   "takes": 3
+  },
+  {
+   "id": "orun_turning",
+   "mode": "paint",
+   "kind": "character",
+   "takes": 3
+  },
+  {
+   "id": "orun_boy",
+   "mode": "paint",
+   "kind": "character",
+   "takes": 3
+  },
+  {
+   "id": "orun_hollow",
+   "mode": "paint",
+   "kind": "character",
+   "takes": 3
+  },
+  {
+   "id": "arin_19",
+   "mode": "paint",
+   "kind": "character",
+   "takes": 3
+  },
+  {
+   "id": "lyra_18",
+   "mode": "paint",
+   "kind": "character",
+   "takes": 3
+  },
+  {
+   "id": "selene_15",
+   "mode": "paint",
+   "kind": "character",
+   "takes": 3
+  },
+  {
+   "id": "vesper",
+   "mode": "paint",
+   "kind": "character",
+   "takes": 3
+  },
+  {
+   "id": "davin",
+   "mode": "paint",
+   "kind": "character",
+   "takes": 3
+  },
+  {
+   "id": "rowena",
+   "mode": "paint",
+   "kind": "character",
+   "takes": 3
+  },
+  {
+   "id": "mira",
+   "mode": "paint",
+   "kind": "character",
+   "takes": 3
+  }
+ ]
+}

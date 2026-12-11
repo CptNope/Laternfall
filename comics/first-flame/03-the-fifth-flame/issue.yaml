@@ -1,0 +1,186 @@
+# Lanternfall: The First Flame #3 -- The Fifth Flame.
+# Looks, places, style and negatives come from ../project.yaml. No names in art lines; names live in captions and balloons.
+
+series: 'LANTERNFALL: THE FIRST FLAME'
+number: 3
+title: The Fifth Flame
+publisher: JEREMY ANDERSON TECH
+author: Jeremy Anderson
+month: FEB
+price: FREE
+style_extra: ancient kingdom, timeless mythic age, white sandstone and gold
+negative_extra: glass lanterns, iron street lamps, thatched roofs, buttons, boots, hats
+cover:
+  art: a vast winged dragon made of stars coils around a pale domed observatory on a rocky island at night, a tiny white flame glowing inside the dome
+  cast:
+  - ASTRAL-WYRM
+  place: observatory
+  mood: cold starlight, violet and ice blue
+  blurb:
+  - FIVE FLAMES.
+  - ONE TOO BRIGHT.
+  burst:
+  - ISSUE
+  - 3!
+  tagline: The star that went out.
+pages:
+- layout: wide-2
+  panels:
+  - art: 'very wide shot: a small boat rowing toward a rocky island in a cold sea, a pale domed observatory on top under a sky thick with stars'
+    place: observatory
+    mood: cold starlight
+    caption: The first rulers met where the sky came closest.
+  - art: 'medium shot: inside the dome, the older brother with his cracked sun crown stands among four other crowned rulers'
+    cast:
+    - OZYMAR@young
+    - KINGS@first
+    place: observatory
+    mood: cold starlight through the open dome
+  - art: 'medium shot: a huge lens of brass and crystal on a ring above a round stone brazier, stars visible through the open dome'
+    place: observatory
+    mood: cold starlight, violet
+- layout: grid
+  panels:
+  - art: 'medium shot: the older brother speaks to the four other rulers around the brazier'
+    cast:
+    - OZYMAR@young
+    - KINGS@first
+    place: observatory
+    mood: cold starlight
+    say:
+    - 'OZYMAR@0.3: Four flames can cage him. Five could hold him forever.'
+  - art: 'wide shot: the five rulers raise their hands toward the lens, starlight gathering in it'
+    cast:
+    - OZYMAR@young
+    - KINGS@first
+    place: observatory
+    mood: gathering ice-blue light
+  - art: 'close-up: the lens focusing a beam of starlight down into the stone brazier'
+    place: observatory
+    mood: a beam of ice-blue light
+  - art: 'close-up: a small white flame with ice-blue edges burning in the stone brazier'
+    place: observatory
+    mood: pale ice-blue glow
+    caption: The fifth flame.
+- layout: wide-2-2
+  panels:
+  - art: 'wide shot: the white flame blazing far too bright, the rulers shielding their eyes'
+    cast:
+    - OZYMAR@young
+    - KINGS@first
+    place: observatory
+    mood: blinding white light
+  - art: 'close-up: inside the white flame, the faint shape of a face made of violet light'
+    cast:
+    - NIGHT
+    place: observatory
+    mood: white fire with a violet shadow
+    say:
+    - 'CROWN~@0.5: ...let me in...'
+  - art: 'medium shot: the older brother''s face lit white, horrified'
+    cast:
+    - OZYMAR@young
+    place: observatory
+    mood: harsh white light
+  - art: 'close-up: the great crystal lens cracking across'
+    place: observatory
+    mood: white light, splintering
+    sfx: KRRAK
+  - art: 'wide shot: the flame gutters out, leaving cold grey ash in the stone brazier, the dome dark'
+    place: observatory
+    mood: dark, cold starlight only
+- layout: wide-2-wide
+  panels:
+  - art: 'very wide shot: the night sky with a constellation shaped like a figure holding a lamp, one of its stars going dark'
+    mood: cold starlight
+    caption: Above them, one star of the Lamplighter went out.
+  - art: 'medium shot: the five rulers in silence around a cold brazier full of grey ash'
+    cast:
+    - OZYMAR@young
+    - KINGS@first
+    place: observatory
+    mood: cold blue darkness
+  - art: 'medium shot: the ruler in tide teal points up through the open dome, afraid'
+    cast:
+    - KINGS@first
+    place: observatory
+    mood: cold starlight
+    say:
+    - 'KING@0.3: Something is coming.'
+  - art: 'wide shot: through the open dome, a vast shape made of stars uncoils across the sky'
+    cast:
+    - ASTRAL-WYRM
+    place: observatory
+    mood: ice-blue starlight
+- layout: splash
+  panels:
+  - art: 'very wide shot from below: a vast winged dragon made of the night sky descends around the observatory dome, wings like nebula clouds, ice-blue eyes, the rulers tiny at the door'
+    cast:
+    - ASTRAL-WYRM
+    place: observatory
+    mood: ice-blue starlight, awe
+    caption: Something answered.
+- layout: grid
+  panels:
+  - art: 'medium shot: the older brother raises an open hand toward the dragon''s enormous head'
+    cast:
+    - OZYMAR@young
+    - ASTRAL-WYRM
+    place: observatory
+    mood: ice-blue starlight
+    say:
+    - 'OZYMAR@0.3: Guard what is left. Let nothing take it.'
+  - art: 'wide shot: the starry dragon coils around the cold brazier inside the dome, its head lowered'
+    cast:
+    - ASTRAL-WYRM
+    place: observatory
+    mood: ice-blue glow
+  - art: 'wide shot: the rulers leaving by small boats; the older brother is the last at the door, looking back'
+    cast:
+    - OZYMAR@young
+    place: observatory
+    mood: cold starlight
+  - art: 'close-up: the observatory''s domed door carved with constellations, one star missing from the carving as if pried out'
+    place: observatory
+    mood: cold starlight on pale stone
+    caption: They carved the sky on the door, as it was now.
+- layout: stack-3
+  panels:
+  - art: 'wide shot: the older brother sits in a small boat holding a pinch of grey ash in his palm, under the stars'
+    cast:
+    - OZYMAR@young
+    mood: cold starlight on dark water
+  - art: 'close-up: in the grey ash in his palm, a faint glowing pattern like the frame of a lantern'
+    cast:
+    - OZYMAR@young
+    mood: faint warm glow in grey ash
+    caption: In the ash, he saw the shape of a cage.
+  - art: 'wide shot: the older brother in a forge lit by fire, hammering a bar of iron on an anvil, sparks flying'
+    cast:
+    - OZYMAR@young
+    mood: orange forge fire
+    sfx: KLANG
+- layout: splash
+  panels:
+  - art: 'wide shot: the first lantern frame, a tall empty four-sided iron frame with a pointed cap, standing on an anvil in a dark forge, sparks fading'
+    mood: dying forge glow
+    avoid: glass panes, flame inside
+    caption:
+    - The first Lantern.
+    - Empty, for now.
+back:
+  type: ad
+  headline:
+  - PLAY THE
+  - GAME!
+  burst:
+  - Free
+  - to play!
+  bullets:
+  - Relight the Lanterns.
+  - Meet the heroes of Brightwater.
+  - Plays in your browser.
+  tag: The story continues in Lanternfall.
+  cta: Play free
+  url: https://cptnope.itch.io/lanternfall
+  footer: 'Next: A Cage of Light.'
