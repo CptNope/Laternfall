@@ -1,0 +1,23 @@
+{
+ "project": "comics/first-flame",
+ "items": [
+  {
+   "id": "arin_19",
+   "takes": 3,
+   "from_sheet": "arin_12",
+   "text": "the same boy seven years older"
+  },
+  {
+   "id": "lyra_18",
+   "takes": 3,
+   "from_sheet": "lyra_11",
+   "text": ""
+  },
+  {
+   "id": "selene_15",
+   "takes": 3,
+   "from_sheet": "lyra_11",
+   "text": "her older sister: taller, thinner, darker hair, the same nose"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "project": "comics/first-flame",
+ "items": [
+  {
+   "id": "ozymar_young",
+   "takes": 3,
+   "mode": "paint",
+   "kind": "character"
+  },
+  {
+   "id": "nereus",
+   "takes": 3,
+   "mode": "paint",
+   "kind": "character"
+  },
+  {
+   "id": "ysolde",
+   "takes": 3,
+   "mode": "paint",
+   "kind": "character"
+  },
+  {
+   "id": "ione_first",
+   "takes": 3,
+   "mode": "paint",
+   "kind": "character"
+  },
+  {
+   "id": "sultana_first",
+   "takes": 3,
+   "mode": "paint",
+   "kind": "character"
+  }
+ ]
+}

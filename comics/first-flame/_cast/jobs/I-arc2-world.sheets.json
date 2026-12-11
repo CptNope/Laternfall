@@ -1,0 +1,173 @@
+{
+ "project": "comics/first-flame",
+ "items": [
+  {
+   "id": "shadow_hand",
+   "mode": "paint",
+   "kind": "creature",
+   "takes": 2
+  },
+  {
+   "id": "lamp_eater",
+   "mode": "paint",
+   "kind": "creature",
+   "takes": 2
+  },
+  {
+   "id": "wisp",
+   "mode": "paint",
+   "kind": "creature",
+   "takes": 2
+  },
+  {
+   "id": "gloomcap",
+   "mode": "paint",
+   "kind": "creature",
+   "takes": 2
+  },
+  {
+   "id": "lanternmoth",
+   "mode": "paint",
+   "kind": "creature",
+   "takes": 2
+  },
+  {
+   "id": "davins_pole",
+   "mode": "paint",
+   "kind": "prop",
+   "takes": 2
+  },
+  {
+   "id": "ledger",
+   "mode": "paint",
+   "kind": "prop",
+   "takes": 2
+  },
+  {
+   "id": "roadside_lamp",
+   "mode": "paint",
+   "kind": "prop",
+   "takes": 2
+  },
+  {
+   "id": "grimoire",
+   "mode": "paint",
+   "kind": "prop",
+   "takes": 2
+  },
+  {
+   "id": "hearthstaff",
+   "mode": "paint",
+   "kind": "prop",
+   "takes": 2
+  },
+  {
+   "id": "crescent_rod",
+   "mode": "paint",
+   "kind": "prop",
+   "takes": 2
+  },
+  {
+   "id": "kestrels_lockpicks",
+   "mode": "paint",
+   "kind": "prop",
+   "takes": 2
+  },
+  {
+   "id": "oswins_bell",
+   "mode": "paint",
+   "kind": "prop",
+   "takes": 2
+  },
+  {
+   "id": "ivys_moth_whistle",
+   "mode": "paint",
+   "kind": "prop",
+   "takes": 2
+  },
+  {
+   "id": "vanes_marker",
+   "mode": "paint",
+   "kind": "prop",
+   "takes": 2
+  },
+  {
+   "id": "place_brightwater",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_lamplighters_hall",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_miras_house",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_rowenas_cottage",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_road_lamps",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_whisperwood",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_ember_clearing",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_ember_caves",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_ironhold",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_undercity",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_port_halden",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_void",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_spire_top",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  }
+ ]
+}

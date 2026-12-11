@@ -1,0 +1,23 @@
+{
+ "project": "comics/first-flame",
+ "items": [
+  {
+   "id": "ozymar_old",
+   "takes": 3,
+   "from_sheet": "ozymar_young",
+   "text": "the same man thirty years older"
+  },
+  {
+   "id": "orun_young",
+   "takes": 3,
+   "from_sheet": "ozymar_young",
+   "text": "his younger brother: slimmer, no beard, long hair"
+  },
+  {
+   "id": "ozymar_boy",
+   "takes": 3,
+   "from_sheet": "ozymar_young",
+   "text": "the same person as a boy of ten, no beard, no crown"
+  }
+ ]
+}

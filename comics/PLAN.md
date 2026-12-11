@@ -1,8 +1,8 @@
 # Lanternfall: The First Flame — Comic Series Plan
 
-Started Dec 9, 2026 · Jeremy Anderson · exported from the planning doc on Dec 10, 2026
+Started Dec 9, 2026 · Jeremy Anderson · exported from the planning doc on Dec 11, 2026
 
-This file is the comic's plan and design bible. The canon sentences in it are also in [`series.yaml`](series.yaml), which is what the comic pipeline reads.
+This file is the comic's plan and design bible. What gets painted comes from the Comic Studio project in [`first-flame/`](first-flame/): its `project.yaml` holds the canon sentences below, word for word.
 
 ## Overview
 
@@ -10,8 +10,8 @@ This file is the comic's plan and design bible. The canon sentences in it are al
 
 Every issue is made on your own computer with ComfyUI and the `comic.py` tool you already use for Wallrot, from one issue file, without Claude in the loop. Two upgrades make it fit what you asked for:
 
-- **No drift:** every character, place and prop has a locked reference sheet and a pinned character LoRA, and every panel is painted *from those images*, not only from words. A build step refuses any panel whose references changed since it was painted, and an automatic check flags faces, colours and stray text that don't match.
-- **Editable cells:** every panel is its own file with every take kept, and every balloon and caption is data with a position. Each page also comes out as a layered file (OpenRaster and PSD for PhotoCraft or Krita, SVG for Inkscape), and moving a balloon there can be read back into the issue file.
+- **No drift:** the whole series is painted from one canon file, `project.yaml`: every look, place and the style, word for word, in every issue. Each recurring character look, creature, prop and place has a reference sheet you choose, and later looks are drawn *from* earlier sheets so faces carry over. Comic Studio paints three takes of every panel and picks the one whose faces best match the sheets, and `comic.py check` flags anything that would drift before a single panel is painted.
+- **Editable cells:** every panel keeps every take. In the Comic Studio editor you pick takes, reframe the art, drag balloons, re-aim tails, change words and repaint one panel or a whole page; your edits live in `edits.json` and survive every rebuild. Layered export (PSD or ORA for Krita or PhotoCraft) is on Comic Studio's roadmap.
 
 |  |  |
 | --- | --- |
@@ -105,14 +105,14 @@ Each character at each age is its own entry with its own reference sheet, writte
 | `ORUN@hollow` | 2–4 | The same face gone grey and gaunt, eyes black, void-black robes like folded wings, the crown grown huge and gold, violet orbs circling | The Hollow King |
 | `NEREUS` | 2 | Old sea-king, white hair to the waist, coral crown, deep teal robes, sea-green glow | Nereus, the Drowned King |
 | `YSOLDE` | 2 | Young priestess, pale skin with a sea-blue tint, long silver-white hair, deep teal robes with tide-green trim | Mother Ysolde |
-| `IONE@first` | 1–5 | Ione's ancestor and Arc I's narrator: keeper of Orun's household, ash-grey hair in a bun, maroon robe with ember-orange trim, a lantern on a staff | Warden Ione; Lastlight |
+| `IONE@first` | 1–5 | Ione's ancestor and Arc I's narrator: keeper of Orun's household, ash-grey hair in a bun, maroon robe with ember-orange trim, a small fire bowl on a staff | Warden Ione; Lastlight |
 | `SULTANA@first` | 5 | First of the Sultanas' line, warm brown skin, black hair, teal desert robes with gold, the Sun Seal on a cord | Sultana Imara |
 
 **Background people and creatures** (townsfolk, guards, Hollow Knights, Hollow wisps, lanternmoths, Mittens as a kitten) use the game's existing designs and are described clearly as someone else in every panel, so they never drift toward a lead.
 
 ## Design bible
 
-This is the text the pipeline copies from. Every canon sentence below goes into `series.yaml` word for word, and every panel prompt is assembled from these sentences, never retyped. If an entry changes, its version goes up and every panel painted from the old version is flagged for repainting.
+This is the text the pipeline copies from. Every canon sentence below is in the series' `project.yaml` (in the Laternfall repo at `comics/first-flame/`), and every issue is painted from that file word for word; an issue never retypes them. If an entry changes, change it there and here together. `comic.py check` lists any issue that replaces a description.
 
 Colours come from the game's own data (hero looks, NPC looks and monster palettes), so the comic matches the sprites. Anything the game doesn't show (eye colours, builds, clothing details, the Arc I cities) is new design, and you approve it when you approve the reference sheet.
 
@@ -126,7 +126,7 @@ Each entry has:
   3. hair: colour, length, style, which side it falls
   4. clothes from head to foot, with colours in plain words
   5. props, with the hand or side in capitals from the character's own point of view (`her LEFT hip`)
-- **Swatches:** the hex colours the colour check measures. Prompts use plain words ("royal blue"); the checker uses the hex.
+- **Swatches:** the hex colours to judge sheets and takes against by eye. Prompts use plain words ("royal blue"). An automatic colour check is a possible Comic Studio addition.
 - **Reads as:** the two or three things that must show even at thumbnail size. If a panel loses these, it fails.
 - **Never:** that character's own negative words, added to the panel's negative prompt whenever they're in the panel.
 - **Sheet:** how the reference sheet is made, and from which earlier sheet.
@@ -136,38 +136,37 @@ Names never go in prompts: the model doesn't know who Arin is, so the sentence h
 
 ### Reference sheets
 
-Every `NAME@era` gets two images, stitched side by side into one reference grid (2048 × 1536):
+Comic Studio paints each sheet from its description in `_cast/cast.json` (the canon sentence without "exactly one"), with MOSS-Image:
 
-- **Body sheet** (3 × 2, flat light grey background, soft even light from the front left, no floor shadows, no text): front, three-quarter front, side profile facing RIGHT, back, three-quarter back, and a hero pose with the signature prop.
-- **Face sheet** (3 × 2, head and shoulders): neutral, happy, angry, afraid, sad, determined. Characters with a special look get it here too (Vesper's glowing eyes, Orun turning).
+- **Characters, creatures, props:** one 1536 × 1024 turnaround on plain light grey with even light and no text: full body front, three-quarter, side and back, plus three head close-ups (front, three-quarter, side). Props are shown from four angles plus a close-up of their key detail.
+- **Places:** one wide establishing view, eye level, no people.
+- **Later looks and relatives** are drawn *from* an approved sheet with Qwen-Image-Edit, using their own description, so the face carries over: `ARIN@12` → `ARIN@19` → Davin and Mira; `LYRA@11` → `SELENE@15` → `VESPER`; `OZYMAR@young` → `ORUN@young` → `ORUN@turning` → `ORUN@hollow`. In the studio: Redraw, then **Start from** another sheet; or `sheets.py edit --from-sheet`.
 
-Plus, where needed, a **prop strip**: the character's hands holding their prop from three angles, which fixes the hand and the grip.
+Each sheet gets three takes (places two). You choose one with **Use this**; older versions are kept. The sheet jobs run in stages, because a drawn-from sheet can only start once its source is chosen. After choosing character sheets, rebuild the face cards (`faces.py cards`); only character sheets get one.
 
-One **line-up** per arc shows every main character side by side at true height, and is checked against the height numbers below.
-
-You approve a sheet by checking it against its canon sentence point by point; then the build records its hash. A later age is always made by editing the approved earlier sheet ("the same person seven years older"), never from scratch, so the face carries over.
+For a mark on one side (a scar, a hairpin), mirror the sheet if it comes out on the wrong side: the model can't reliably choose a side when asked.
 
 ### How a panel prompt is put together
 
-The build assembles every panel prompt in the same order:
+Comic Studio builds every panel prompt in this order:
 
-1. the style words (`style v1`)
-2. shot and framing ("medium shot, low angle, figure on the left third")
-3. each named character's canon sentence, starting with where they stand ("On the LEFT: … On the RIGHT: …")
-4. an extras line ("no other people", or the background figures described by role and clothing)
-5. the place's canon sentence and its time-of-day words
-6. the action, in one sentence
-7. continuity lines from the ledger
-8. the issue's light and the panel's mood
-9. "no text, no letters, no speech balloons"
+1. the framing from the panel's shape (tall, square, wide, banner), then the panel's `art`, which starts with its own shot (wide, medium, close-up)
+2. each cast member's canon sentence (people, creatures and props alike)
+3. `Setting:` and the place's canon sentence
+4. `Mood and light:` and the panel's mood (the issue's light, a flashback's words)
+5. the panel's `notes` (continuity)
+6. a request for a calm band at the top, when the panel has lettering
+7. the series style, then the issue's era words (`style_extra`)
 
-Negative: `negative v1`, plus the Never words of everyone in the panel, plus the era negatives.
+The negative is the series negative, the issue's era negatives (`negative_extra`), each cast member's never list (`cast_avoid`, minus any word the panel itself needs) and the panel's own `avoid`.
 
-Example, issue 7, page 7, panel 2:
+A real one, issue 1, page 4, panel 2, as `comic.py check` prints it:
 
 ```text
-fantasy adventure comic panel art, clean confident black ink outlines with varied line weight, flat cel colours with soft painted shading, glowing warm lantern light against deep blue night, storybook mood, detailed backgrounds. Medium shot, low angle, figure on the left third. On the LEFT: exactly one girl of fifteen, tall and very thin, pale peach skin, grey-violet eyes, long straight dark-red hair to her waist with a silver crescent hairpin on her LEFT side, a plum-purple dress with a high collar and magenta trim at the cuffs and hem, soft dark slippers. No other people. Setting: a round clearing in an old dense forest of twisted oaks and ferns, a tall iron lantern on a mossy stone plinth in the centre, at night. Action: she reaches toward a long slender hand made of void-black smoke with a violet rim that offers her a small warm glow. Continuity: the lantern is lit but dimming, ash drifting in the air, her slippers are muddy. Light: fire orange against flat black, the only warm light is the glow in the hand. No text, no letters, no speech balloons, no panel borders.
+square panel, medium shot: the younger brother walks singing down a narrow street, and the darkness follows at his heels, curling around his bare feet like a big sleeping dog. exactly one slender man of twenty-six, warm bronze skin, the same face as his older brother but softer and beardless, grey eyes, long straight black hair past his shoulders, long slate-blue robes embroidered with small silver stars, a silver sash, bare feet, and on his head the crescent half of a crown: a silver band with a crescent moon rising on one side only. void-black darkness like ink in water, with a thin violet rim of light along its edges. Setting: a city of white sandstone terraces climbing a hill above a slow river, flat-roofed houses, wide stairways, palm and cypress trees, tall slender towers with gold tops, and long banners showing a gold sun and a silver crescent side by side. Mood and light: deep blue night, a faint ice-blue glow around him. Leave a calm, uncluttered area along the top of the panel for lettering. comic book panel art, a warm storybook fantasy adventure comic, clean confident black ink outlines with varied line weight, flat cel colours with soft painted shading, glowing warm lantern light against deep blue night, 1990s fantasy comic look, detailed backgrounds, no text, no letters, no speech balloons, no captions, no sound effects, no panel borders, ancient kingdom, timeless mythic age, white sandstone and gold
 ```
+
+Its negative ends with the era words and Orun's never list, minus "gold" (the city has gold in it): `… glass lanterns, iron street lamps, thatched roofs, buttons, boots, hats, beard`.
 
 ### Characters: Arc II and the heroes
 
@@ -431,7 +430,7 @@ exactly one young priestess of about twenty-five, slender, pale skin with a fain
 **`IONE@first`**, Ione's ancestor and Arc I's narrator · issues 1–5
 
 ```text
-exactly one woman of about thirty, sturdy, light peach skin, calm brown eyes, ash-grey hair in a tight bun, a maroon robe with ember-orange trim, a short iron mace on her LEFT hip, and a tall staff in her RIGHT hand with a small lit lantern hanging from its hook
+exactly one woman of about thirty, sturdy, light peach skin, calm brown eyes, ash-grey hair in a tight bun, a maroon robe with ember-orange trim, a short iron mace on her LEFT hip, and a tall staff in her RIGHT hand with a small brass fire bowl hanging from its hook, an open flame in it
 ```
 
 - **Swatches:** skin #e8c8a8 · hair #d8d8e0 · robe #5a3a3a · trim #ff8a4a
@@ -539,7 +538,7 @@ Every place that appears in more than one panel gets:
 - an establishing plate for each time of day it's seen at;
 - a **layout lock**: a simple top-down sketch (boxes and labels are enough) of where things stand, so the well never moves and the hall stays north of the square.
 
-Character panels are painted over a crop of the plate, or with the plate as a reference image, so the same background comes back every time.
+MOSS paints from words, so the place's canon sentence is what brings the same background back every time; the place sheet is the picture you judge panels against (and what the qwen engine would attach).
 
 #### Arc I
 
@@ -664,7 +663,7 @@ a small stone cottage on the edge of a village, a crooked chimney, purple shutte
 a dirt road between green fields and low stone walls, with a small iron roadside lamp on a wooden post: four glass panes and a little peaked roof
 ```
 
-- **Continuity:** there are twelve lamps across the four roads. Each one gets a number in `series.yaml`, so issue 6 can show Davin lighting number 1 and issue 7 can show them going dark in order.
+- **Continuity:** there are twelve lamps across the four roads. Panels say which one in `notes` ("the first lamp on the west road"), so issue 6 can show Davin lighting the first and issue 7 can show them going dark in order.
 
 **`WHISPERWOOD`** and **`EMBER-CLEARING`** · issues 6, 7, 10
 
@@ -807,7 +806,7 @@ a wooden skyship with a gold-painted hull, three white sails spread like wings, 
 a small brass lantern hanging from the hook of a tall staff, with a flame that burns ember orange
 ```
 
-**Smaller props**, one line each in `series.yaml`: Kestrel's lockpicks (a ring of thin steel picks on a cord), Oswin's bell (a small brass hand bell), Ivy's moth whistle (a carved wooden whistle), Vane's marker (a brass token stamped with a key), Selene's silver crescent hairpin.
+**Smaller props**, cast entries of their own in `project.yaml`: Kestrel's lockpicks (a ring of thin steel picks on a cord), Oswin's bell (a small brass hand bell), Ivy's moth whistle (a carved wooden whistle), Vane's marker (a brass token stamped with a key). Selene's silver crescent hairpin is part of her own description.
 
 ### Eras
 
@@ -822,7 +821,7 @@ The two arcs must look like different ages of the same world. Each era has its o
 | Era words | `ancient kingdom, timeless mythic age` | `quiet farming kingdom, lived-in and worn` |
 | Era negatives | glass lantern (before issue 4), buttons, boots, thatch, iron street lamps, hats | gold domes, palms, sandals on villagers, armour on villagers |
 
-**Before and after.** Arc II has a hard line in the middle of issue 7. Before it, the roadside lamps are lit and have moths on them, the Ember Lantern glows, the fields are green and Rowena's cottage stands. After it, the lamps are dark with no moths, the cottage is a burnt shell, and dusk feels colder. The continuity ledger carries this as `roadlamps: lit` or `roadlamps: dark`, so a "before" panel can't slip into an "after" page.
+**Before and after.** Arc II has a hard line in the middle of issue 7. Before it, the roadside lamps are lit and have moths on them, the Ember Lantern glows, the fields are green and Rowena's cottage stands. After it, the lamps are dark with no moths, the cottage is a burnt shell, and dusk feels colder. Every Arc II panel with a lamp in it says which side of the line it's on in `notes` ("roadside lamps lit, moths on them" or "roadside lamps dark, no moths"), so a "before" panel can't slip into an "after" page.
 
 ### Background people
 
@@ -830,7 +829,7 @@ Background figures are described by role and clothing in the extras line, painte
 
 - **No background figure** may have a red cape, a pointed purple hat, long copper or dark-red hair, a black hood, a bald head with a grey beard, or a green hooded jacket with a high ponytail. These go in the extras' negatives automatically whenever a lead is in the panel.
 - **White city (Arc I):** courtiers in white and gold, servants in undyed linen, guards in bronze scale with tall spears.
-- **Orun's household:** robes of ash grey and maroon, many carrying small lanterns on staffs.
+- **Orun's household:** robes of ash grey and maroon, many carrying small fire bowls on staffs.
 - **Nerith:** people in teal and pearl, shell jewellery.
 - **Brightwater:** farmers in browns and greens, aprons, straw hats; children with wooden toys; a guard in a steel helm and a blue-grey tabard.
 - **Ironhold:** miners with soot on their faces, stocky dwarves with braided red beards, guards in steel helms.
@@ -847,7 +846,7 @@ Background figures are described by role and clothing in the extras line, painte
 
 ### Faces and acting
 
-- **Expressions come from the face sheet,** not from improvised words: a panel asks for "her afraid expression from the reference", and the face check compares against that cell.
+- **Expressions come from the face sheet,** named plainly in \`art\` with the same words each time (afraid, laughing, furious); the sheet's head close-ups show how the face should look.
 - **Big feelings go in the body first:** shoulders, hands, how far apart people stand. Close-ups are saved for the few moments that need them (Selene taking the hand, Arin with the ledger at dawn, Orun's eyes turning).
 - **Children act like children:** Arin at 12 runs ahead, Lyra at 11 can't sit still, Selene at 15 is always half somewhere else.
 - **Hands stay simple:** small in wide shots, holding a named prop in close shots, and out of frame when a hand doesn't matter. Every visible hand has a job.
@@ -856,7 +855,7 @@ Background figures are described by role and clothing in the extras line, painte
 
 - [ ] Every clause of the canon sentence is visible on the sheet.
 - [ ] Props are in the stated hand and on the stated side, from the character's point of view.
-- [ ] The colour check passes against the swatches.
+- [ ] The colours match the swatches by eye.
 - [ ] The face matches the sheet it was made from (for later ages and family members).
 - [ ] The height matches the line-up.
 - [ ] No text, logos or stray symbols anywhere on the sheet.
@@ -999,10 +998,10 @@ The comic is a warm storybook fantasy comic, not pixel art: clean ink line, flat
 **Style words** (in every prompt, word for word, versioned as `style v1`):
 
 ```text
-fantasy adventure comic panel art, clean confident black ink outlines with varied line weight, flat cel colours with soft painted shading, glowing warm lantern light against deep blue night, storybook mood, detailed backgrounds, no text, no letters, no speech balloons, no captions, no sound effects, no panel borders
+comic book panel art, a warm storybook fantasy adventure comic, clean confident black ink outlines with varied line weight, flat cel colours with soft painted shading, glowing warm lantern light against deep blue night, 1990s fantasy comic look, detailed backgrounds, no text, no letters, no speech balloons, no captions, no sound effects, no panel borders
 ```
 
-**Negative** (`negative v1`): text, letters, words, signature, watermark, logo, speech bubble, caption box, panel borders, multiple panels, photorealistic, 3D render, chibi, extra fingers, deformed hands, different face, inconsistent costume, modern clothing.
+**Negative** (`negative v1`): text, letters, words, signature, watermark, logo, speech bubble, caption box, sound effect lettering, panel borders, multiple panels, comic page layout, photorealistic, 3D render, anime style, manga, chibi, glossy digital painting, extra fingers, deformed hands, different face, inconsistent costume, writing on clothing, signs with words, modern clothing. Each arc adds its era words with `style_extra` and `negative_extra`, and each character adds their never list.
 
 **Palette.** Night blue, lantern gold, ember orange, tide teal, stone grey, dawn pink, and Hollow-black (a flat black with a violet edge) for the Night. Hero colours are taken from the game's data: Arin's blue and gold with a red cape, Lyra's purple and copper, Selene's plum and magenta, Oswin's white and sea-blue, Kestrel's green. The Night is never given a warm colour.
 
@@ -1019,175 +1018,123 @@ fantasy adventure comic panel art, clean confident black ink outlines with varie
 
 ## ComfyUI pipeline
 
-The pipeline grows out of the `comic.py` tool you already have. Steps 1 to 3 happen once for the series; steps 4 to 8 happen per issue. A flagged panel is repainted on its own, and anything you move by hand in the page file is read back into the issue script, so a rebuild never undoes your edits.
+The comic is made with **Comic Studio** (github.com/CptNope/Comic-Studio) and your local ComfyUI, the setup that made the WALLROT comics. The Lanternfall comic is a Comic Studio project folder, `comics/first-flame/` in the Laternfall repo, which you copy into Comic Studio's `comics/` folder. Steps 1 to 3 happen once for the series; steps 4 to 8 for every issue.
 
 ```mermaid
 flowchart TD
-  A["1 · Series bible<br/>series.yaml: canon looks per era, places, style v1"] --> B["2 · Reference sheets<br/>hero, turnaround, expressions; you approve and lock"]
-  B --> C["3 · LoRAs<br/>one style LoRA and one per character, rented GPU"]
-  C --> D["4 · Issue script<br/>issue.yaml: panels, cast@era, place, shot, balloons"]
-  D --> E["5 · Paint overnight<br/>FLUX.2 klein 4B + LoRAs + reference grid, 4 takes"]
-  E --> F["6 · Automatic checks<br/>face, costume colour, stray text, style"]
-  F -- "flagged: new take" --> E
-  F --> G["7 · Layered page file<br/>plate, characters, balloons on their own layers"]
-  G -- "edits read back" --> D
-  G --> H["8 · Exports<br/>print and reader PDFs, CBZ, web reader, social"]
+  A["1 · Series canon<br/>project.yaml: every look, place, never list and name"] --> B["2 · Reference sheets<br/>MOSS turnarounds; later looks drawn from them; you choose"]
+  B --> C["3 · Face cards<br/>faces.py cards: an ID card per chosen character sheet"]
+  C --> D["4 · Issue script<br/>issue.yaml: shot, cast@age, place, mood, notes, balloons"]
+  D --> E["5 · Paint overnight<br/>MOSS-Image, 3 takes per panel, queued"]
+  E --> F["6 · Pick by likeness<br/>faces.py plan: best faces win; weak faces get the face fix"]
+  F -- "weak face: new take" --> E
+  F --> G["7 · Studio fixes<br/>pick, reframe, drag balloons, reword, repaint"]
+  G -- "repaint a panel" --> E
+  G --> H["8 · Exports<br/>print and reader PDFs; CBZ, web reader, social slides"]
 ```
 
 ### Once per series
 
-1. **Series bible.** `series.yaml` holds every `NAME@era` look as one fixed sentence, every place (Brightwater square, the Ember Lantern clearing, Nerith, the observatory, the tomb), the style and negative strings, and the issue each era is allowed in.
-2. **Reference sheets.** For each `NAME@era`: a front hero image first, then a turnaround (front, three-quarter, side, back) made *from* it with Qwen-Image-Edit-2511 on a rented GPU, or FLUX.2 klein multi-reference on your laptop, then a sheet of six expressions. These are stitched into one reference grid image. You approve each grid, and the build records its file hash. Later eras are made from earlier grids (`ARIN@12` → `ARIN@19`, `SELENE@15` → `VESPER`). Places get the same treatment: one wide establishing plate per place, at dusk and at night.
-3. **LoRAs.** A style LoRA trained on 30 to 40 approved panels from the pilot, and one LoRA per main character trained on 15 to 40 images from its approved grid, with AI Toolkit on klein base 4B. Training needs 12 GB or more, so it runs on a rented GPU for a few dollars a LoRA. Each LoRA file is versioned (`lyra@18_v2.safetensors`) and the version is pinned in the series file.
+1. **Series canon.** `project.yaml` holds the look (`style`, `negative`), every description (54 cast entries: people at each age, creatures, props; 28 places), each character's never list (`cast_avoid`) and every name the model must not see (`names`). Every issue is painted from it, so nothing is copied between issues.
+2. **Reference sheets.** 79 sheets, described in `_cast/cast.json` and painted with MOSS-Image as turnarounds (places as wide views), three takes each. You choose one of each in the studio's Bible. Later looks and relatives are drawn from chosen sheets with Qwen-Image-Edit, so faces carry over. Nine sheet jobs in `_cast/jobs/` run in stages A to I, and each stage waits for you to choose the sheets it draws from. At a minute or two a take, that's a few overnight runs.
+3. **Face cards.** `faces.py cards` turns each chosen character sheet into a face ID card. Creatures, props and places are skipped by their kind. Rebuild the cards after changing a character sheet.
 
 ### Every issue
 
-4. **Issue script.** `issue.yaml` lists pages and panels: cast with eras, place, shot (wide, medium, close, over-the-shoulder), action in one line, mood and light, continuity, captions, balloons and sound effects. The words live here, never in the art.
-5. **Paint overnight.** One panel per generation, four takes each, through the queue and `Make comic.bat`. Each panel prompt is assembled from the canon sentences, never typed by hand. A panel with one character gets that character's LoRA and grid. A panel with two or more is painted in two passes: the scene and the first character, then each further character inpainted into a masked area with their own LoRA and grid, so faces never blend. About 32 panels × 4 takes at 40 to 60 seconds is roughly two hours, one night per issue.
-6. **Automatic checks.** Every take is scored against its references (see the next section). The best passing take is pre-picked; `takes.png` shows all four so you can override the pick in one line of the issue file.
-7. **Layered page file.** Each panel is built as layers: the place plate, each character cut out on its own transparent layer (background removal in ComfyUI), effects such as glow and spores, then panel borders, captions, balloons and sound effects as live text. Pages are saved as OpenRaster (`.ora`) and PSD, which PhotoCraft opens with editable type layers, plus an SVG of the lettering alone. Move a balloon, retype a line or nudge a character in PhotoCraft, and `comic.py import-layout` writes the new positions and words back into `issue.yaml`.
-8. **Exports.** Print PDF with bleed, reader PDF, CBZ for comic apps, a web reader for GitHub Pages and the game, and square social slides of the best panels.
+4. **Script.** `issue.yaml` lists pages and panels: `art` (the shot first, no names), `cast` (people at a given age, creatures, props), `place`, `mood`, `notes` for continuity, and the captions, balloons and sound effects. `style_extra` and `negative_extra` add the arc's era words. `comic.py check` prints every prompt and warns about anything that would drift.
+5. **Paint overnight.** MOSS-Image, three takes per panel, queued with `Make comic.bat` or a queue job. At 1 to 2 minutes a take on your 8 GB laptop, a 33-panel issue takes about 2 to 3 hours.
+6. **Pick by likeness.** `faces.py plan` scores every take against the face cards of the panel's cast (worked out from `cast`, so there's no refs list to keep), penalises a take that shows the same face twice, and picks the best. Faces below 0.30 can be redrawn with the face fix, which repaints only that area with Qwen-Image-Edit.
+7. **Studio.** Build with `--quick` and open the editor. Review every page (the face picker judges likeness, not storytelling): pick takes, reframe, drag balloons and re-aim tails, change words, add direction, and paint 1 or 3 new takes of a panel or a whole page. Edits are kept in `edits.json` and survive every rebuild.
+8. **Exports.** Comic Studio builds the print PDF (with bleed), the reader PDF, the cover and the back-cover ad. A CBZ is a zip of the built pages. The web reader for GitHub Pages and the game's shelf, and social slides, are small extra steps (Comic Studio's roadmap has webtoon and social cuts).
 
-**Repainting one cell.** `comic.py --only p03_2` paints new takes of that panel only, with a new seed, and nothing else on the page changes. `--only p03_2 --layer ARIN` repaints just Arin in that panel and keeps the background and everyone else.
+**Repainting one cell.** In the studio, use a panel's **Paint 1** or **Paint 3**, or queue `{"cmd": "pipeline", "config": "comics/first-flame/01-two-halves/issue.yaml", "only": ["p03_2"], "skip_finalize": true}`. New takes never replace old ones.
+
+**Why panels aren't drawn from the sheets.** On WALLROT, Qwen-Image-Edit drawing whole panels from sheets gave duplicate people and copied backgrounds. So MOSS draws, Comic Studio chooses by likeness, and Qwen only redraws a weak face or makes a sheet from a sheet. Training character LoRAs from approved panels is an option later, if likeness picking isn't enough.
 
 ## No-drift system
 
-Drift happens when anything about a character, place or style is retyped, re-rolled or remembered instead of read from one source. So nothing is: every panel is assembled from locked data, and the build refuses to paint or publish anything that doesn't match it.
+Drift happens when anything about a character, place or style is retyped, re-rolled or remembered instead of read from one source. In Comic Studio nothing is: every prompt is built from the series canon, and `check` warns before anything is painted.
 
-### What is locked
+### What keeps it the same
 
 | Lock | Where it lives | What it stops |
 | --- | --- | --- |
-| Canon sentence per `NAME@era` | `series.yaml` | A costume or hair colour described differently from panel to panel |
-| Reference grid + its hash | `refs/NAME@era/grid.png`, hash pinned in each `issue.yaml` | A sheet quietly regenerated between issues; a panel made from an old sheet is refused |
-| LoRA file + version | `series.yaml` `loras:` | A retrained LoRA changing a face mid-series |
-| Style and negative strings, versioned | `series.yaml` `style: v1` | Issue 7 looking like a different book from issue 2 |
-| Model, workflow and sampler settings | workflow file hash in `series.yaml` | A ComfyUI update changing the look |
-| Seed per panel | a hash of series, issue, panel and take | A rebuild painting different panels from the same script |
-| Place plate per place and time of day | `refs/places/` | Brightwater's square moving its well between issues |
+| One canon for the series | `project.yaml`: characters, places, style, negative | Issue 7 described differently from issue 1. `check` lists any issue that replaces a description |
+| One cast name per look | `ARIN@12`, `ARIN@19`, `ORUN@turning` | A description edited between issues |
+| Sheets you chose | `_cast/sheets/<id>.png`, old versions kept | A sheet quietly changing; new paintings never replace a sheet until you choose them |
+| Later looks drawn from earlier sheets | Start from another sheet, or `sheets.py edit --from-sheet` | Grown Arin not looking like young Arin |
+| Face cards and likeness picking | `_cast/cards/`, `faces.py plan` | The wrong face winning a panel |
+| Never lists | `cast_avoid` | Arin with a helmet, Vesper in warm colours |
+| Names kept out | `names:` | Names painted as gibberish text |
+| Era words | `style_extra` and `negative_extra` in each issue | Glass lanterns in Arc I, gold domes in Brightwater |
+| A seed per panel and take | Comic Studio hashes series, issue, panel and take | A rebuild painting different panels |
+| One workflow file | `moss-comic_api.json` | A ComfyUI change altering the look (keep a copy with the project) |
 
 ### The continuity ledger
 
-A small file per issue (`continuity.yaml`) tracks what changes inside the story: who is injured, who holds which item, outfit changes, time of day, weather, and which lamps are lit. Each panel's prompt gets the ledger's state at that moment, so Lyra's singed eyebrows from page 5 of #6 are still there on page 6, and the twelve roadside lamps are lit on every panel before page 6 of #7 and dark on every panel after. The ledger carries over: #10 starts from #9's ending state.
+The series bible the studio shows (`_cast/comic-bible.md`) has a ledger of what changes inside the story: Orun's crown growing, the lamps going dark in issue 7, Lyra's singed eyebrows, Mittens growing up. Each panel carries the state it needs in `notes` (or in `mood` for light), so the state is in its prompt.
 
-Sides are named from the character's own point of view in capitals ("the satchel on his LEFT hip"), so a mirrored pose can't move it.
+Sides are named from the character's own point of view in capitals ("the satchel on his LEFT hip"); a mark on the wrong side is fixed by mirroring the sheet, not by asking the model.
 
-### What the build refuses
+### What `check` warns about
 
-- A cast key that isn't in the series file, or an era used outside its allowed issues (`ARIN@19` in #6).
-- A panel prompt missing a cast member's full canon sentence, or missing "no text".
-- A reference hash or LoRA version that doesn't match the pin.
-- More than three named characters in one panel (split the panel, or put the rest in the background as unnamed figures).
-- More than six panels on a page, or a balloon with no speaker in the panel.
+- An issue replacing a series description or never list.
+- `refs` naming a sheet that doesn't exist, and cast with no sheet yet.
+- A name from `names:` inside a prompt.
 
-### What the checks flag after painting
+It also prints every prompt, and reading them before a run is the best check of all.
 
-- **Face match:** a face embedding of each character in the take, compared with their reference grid. Below the threshold, the take is flagged.
-- **Costume colour:** the main colours inside each character's cut-out, compared with their swatches (Arin's blue and red, Vesper's black and magenta) by colour distance.
-- **Stray text:** OCR on every take; any readable letters fail it, since all words are lettered separately.
-- **Style:** each take compared with the average of the approved pilot panels, so a take that comes out photographic or 3D is caught.
-- **Count:** the number of people detected against the number in the cast line.
+### After painting
 
-The report shows each flagged take beside the reference it failed, with the reason. A flagged panel never reaches the page unless you pick it yourself.
+- Every take's faces are scored against the cards; the best take is picked, the same face twice is penalised, and weak faces are listed for the face fix.
+- `out/report.txt` lists panels where lettering covers too much.
+- Not automatic yet: costume colours against the swatches, stray text and style. These stay a human check in the studio, and would make good Comic Studio additions.
 
 ## Repo and page spec
 
 ### Where the files live
 
-Scripts, the series file, approved reference grids and the chosen panels go in git; the takes, LoRA files and raw renders stay on your laptop in `sprite-tools/comics/`, because they run to gigabytes. Big binaries that must be shared (approved grids, final pages) go through Git LFS.
+The project lives in the Laternfall repo at `comics/first-flame/`: the canon, the sheet descriptions, the bible, the sheet jobs and the issue scripts. Copy it into Comic Studio's `comics/` folder to paint. Takes, chosen sheets, face cards and built pages stay on your laptop in Comic Studio's folder, because they run to gigabytes; approved sheets and finished pages can be committed later.
 
 ```text
-comics/
-  series.yaml              canon, eras, places, style, pins
-  refs/
-    ARIN@12/grid.png       approved grid (hash pinned)
-    ARIN@19/grid.png
-    VESPER/grid.png
-    places/brightwater-square-dusk.png
-  issues/
-    01-two-halves/
-      issue.yaml           pages, panels, words
-      continuity.yaml      state at each panel
-      picks/               the chosen take per panel
-      pages/               layered .ora and .psd
-      out/                 PDFs, CBZ, web reader
-  tools/
-    comic.py               build, check, import-layout
-    checks/                face, colour, OCR, style
+comics/first-flame/
+  project.yaml            the series canon: style, negative, characters, places, cast_avoid, names
+  README.md               setup and the order of work
+  _cast/
+    cast.json             what each of the 79 reference sheets shows
+    comic-bible.md        the series bible the studio shows (press B)
+    jobs/                 the sheet paintings, stages A to I
+    sheets/ sheet-takes/ cards/      made on your laptop
+  01-two-halves/
+    issue.yaml            the pilot script: cover, 8 pages, 32 panels, back-cover ad
+    panels/ out/ edits.json          made on your laptop
 ```
 
-### series.yaml (short example)
+### One panel of the pilot
 
 ```yaml
-series: "Lanternfall: The First Flame"
-style: v1
-workflow: { file: klein-comic_api.json, sha256: "..." }
-characters:
-  SELENE@15:
-    canon: >-
-      exactly one girl of fifteen, long dark-red hair to her waist, pale skin,
-      a plum dress with a high collar, a silver crescent hairpin on her LEFT side,
-      grey-violet eyes, always looking slightly upward
-    swatches: ["#a03a2a", "#3a2a5a", "#c0c0d0"]
-    issues: [6, 7]
-    ref: { grid: refs/SELENE@15/grid.png, sha256: "..." }
-    lora: { file: selene15_v1.safetensors, weight: 0.8 }
-  VESPER:
-    from: SELENE@15
-    canon: >-
-      exactly one young woman of twenty-two, the same face as Selene, dark-red
-      hair under a black hood lined with magenta, a black crescent hairpin on
-      her LEFT side, black robe, holding a dark crescent-topped rod
-    issues: [9, 10]
-places:
-  ember-clearing:
-    canon: >-
-      a clearing in a dark fantasy forest, a tall iron lantern on a stone plinth
-      in the middle, glowing green spore-mushrooms around its base
-    plates: { night: refs/places/ember-clearing-night.png }
+- art: "medium shot: the younger brother walks singing down a narrow street, and the darkness follows at his heels, curling around his bare feet like a big sleeping dog"
+  cast: [ORUN@young, NIGHT]
+  place: white_city
+  mood: "deep blue night, a faint ice-blue glow around him"
+  say: ["ORUN~@0.4: Hush now, hush. The dark is only resting."]
 ```
 
-### issue.yaml (one panel)
+No looks, no style and no names in it: those come from `project.yaml`. Balloons name the speaker (`ORUN`), and `@0.4` aims the tail; the studio lets you drag it anywhere.
 
-```yaml
-number: 7
-title: The Night Mother Died
-light: fire orange against Hollow-black
-pages:
-  - id: p07
-    layout: 4-grid
-    panels:
-      - id: p07_2
-        cast: [SELENE@15]
-        extras: "no one else in the panel"
-        place: ember-clearing
-        time: night
-        shot: medium, low angle
-        action: >-
-          Selene stands at the edge of the clearing, reaching toward a hand made
-          of shadow that offers her something glowing
-        continuity: [lantern lit but dimming, Selene barefoot, ash in the air]
-        takes: 4
-        pick: 3
-        caption: { text: "She only had to take its hand.", x: 0.06, y: 0.05 }
-        say:
-          - { who: HOLLOW, text: "Come home, Selene.", x: 0.62, y: 0.10, style: hollow }
-```
-
-`x` and `y` are fractions of the panel, so a balloon keeps its spot at any size. They are the numbers `import-layout` rewrites when you move a balloon in PhotoCraft.
-
-### Build commands
+### Commands
 
 | Command | What it does |
 | --- | --- |
-| `comic.py check 07` | Validates the issue against the series file and the pins; paints nothing |
-| `comic.py paint 07` | Queues every panel without a pick (4 takes each) for the overnight run |
-| `comic.py paint 07 --only p07_2` | New takes of one panel |
-| `comic.py paint 07 --only p07_2 --layer SELENE` | Repaints one character in one panel |
-| `comic.py report 07` | Scores the takes, pre-picks, writes `takes.png` and `report.txt` |
-| `comic.py pages 07` | Builds the layered `.ora` and `.psd` pages with live lettering |
-| `comic.py import-layout 07` | Reads moved balloons, edited words and layer nudges back into `issue.yaml` |
-| `comic.py export 07` | Print PDF, reader PDF, CBZ, web reader pages, social slides |
+| `python comic.py check comics/first-flame/01-two-halves/issue.yaml` | Prints every prompt and the consistency warnings; paints nothing |
+| Queue `{"cmd": "pipeline", "config": "comics/first-flame/_cast/jobs/A-arc1-people.sheets.json"}` | Paints one stage of sheets |
+| `python sheets.py use comics/first-flame orun_young 2` | Makes take 2 the sheet (or **Use this** in the studio) |
+| `python faces.py cards comics/first-flame/_cast/sheets comics/first-flame/_cast/cards` | Face ID cards from the chosen character sheets |
+| Queue `{"cmd": "pipeline", "config": "comics/first-flame/01-two-halves/issue.yaml", "skip_finalize": true}` | Paints every panel without art, three takes each |
+| `python faces.py plan comics/first-flame/01-two-halves` | Picks takes by likeness and lists weak faces |
+| `python comic.py build comics/first-flame/01-two-halves/issue.yaml --quick` | Builds the pages for the studio |
+| `Edit comic.bat` | Opens the studio |
+| `python comic.py build comics/first-flame/01-two-halves/issue.yaml` | The final build, with print and reader PDFs |
 
 ## Game tie-ins
 
@@ -1213,7 +1160,7 @@ The comic should send readers to the game and give players a reason to read the 
 
 ## Schedule
 
-The pilot takes longest because it sets the look and trains the style LoRA; after that, an issue takes one night of painting plus two or three evenings of picking, fixing and lettering, so a two-week release pace leaves slack. Arc II's reference sheets (the heroes as children, Davin, Rowena, Vesper) are made while Arc I is still coming out.
+The pilot takes longest because it sets the look: the Arc I sheets (stages A to E) take a few overnight runs plus your choosing, then the pilot paints in one night. After that an issue takes one night of painting plus two or three evenings in the studio, so a two-week release pace leaves slack. Arc II's sheets (stages F to I) are made while Arc I is coming out.
 
 ```mermaid
 gantt
@@ -1222,8 +1169,8 @@ gantt
   axisFormat %b %d
   section Setup
   Bible + Arc I sheets      :2026-12-14, 2026-12-20
-  LoRAs (rented GPU)        :2026-12-21, 2026-12-27
-  Pilot, issue 1            :2026-12-28, 2027-01-09
+  Pilot painted             :2026-12-21, 2026-12-27
+  Pilot in the studio       :2026-12-28, 2027-01-09
   Issue 1 out               :milestone, 2027-01-10, 0d
   section Arc I
   Issues 2-5, biweekly      :2027-01-11, 2027-03-06
@@ -1236,12 +1183,12 @@ gantt
 
 | When | Milestone | Done when |
 | --- | --- | --- |
-| Dec 14–20 | Series bible and Arc I sheets | You've approved every Arc I grid and place plate, and `comic.py check` passes on the series file |
-| Dec 21–27 | LoRAs | Style LoRA (trained on test panels) and character LoRAs for Ozymar, Orun, Ione's ancestor; versions pinned |
-| Dec 28–Jan 9 | Pilot: issue 1 | All 8 pages pass the checks; you've moved balloons in PhotoCraft and `import-layout` round-trips cleanly |
+| Dec 14–20 | Bible and Arc I sheets | You've chosen every Arc I sheet (stages A to E) and built the face cards |
+| Dec 21–27 | Pilot painted | `comic.py check` is clean; issue 1 painted, three takes a panel, picked by likeness |
+| Dec 28–Jan 9 | Pilot in the studio | Every page reviewed, balloons placed, weak panels repainted, PDFs built |
 | Jan 10 | Issue 1 out | itch companion page, devlog, site page and reader shelf live |
-| Jan 24 – Mar 7 | Issues 2–5 | One every two weeks; retrain the style LoRA on the pilot's approved panels after #2 |
-| Feb 22 – Mar 6 | Arc II sheets | The heroes at their younger ages, Davin, Rowena, Vesper, Kestrel at 14 approved and pinned |
+| Jan 24 – Mar 7 | Issues 2–5 | One every two weeks |
+| Feb 22 – Mar 6 | Arc II sheets | Stages F to I chosen and carded |
 | Mar 21 – May 16 | Issues 6–10 | #10's last page matches the game's opening scene; "Read the prequel" added to the title screen |
 
 The dates assume weekend and evening work. Any issue can slip a week without moving the rest, because nothing in one issue's files depends on the next.
@@ -1253,7 +1200,7 @@ The dates assume weekend and evening work. Any issue can slip a week without mov
 - [ ] **Approve the new canon** in the story bible (Davin and Rowena dying the same night, Kestrel at 14, the Astral Wyrm, the heroes' ages, the two narrators). Everything in Arc II leans on it.
 - [ ] **Kestrel: girl or boy?** Decided: a boy. The canon sentence says so.
 - [ ] **One art look for game and comic, or two?** Sharing reference grids with the game's ComfyUI art replacement saves a lot of work, but only if the game's art bible is settled first. If it isn't, the comic's pilot can set it.
-- [ ] **Where the comic lives:** a `comics/` folder in the Laternfall repo (one place, but the repo grows), or a separate `Lanternfall-Comic` repo linked from the game (cleaner; the in-game reader loads from its Pages site).
+- [ ] **Where the comic lives:** decided, `comics/first-flame/` in the Laternfall repo, as a Comic Studio project.
 - [ ] **Release pace:** every two weeks as planned, or weekly once the pipeline is proven.
 - [ ] **Free, or pay-what-you-want** on itch, like your games.
 
@@ -1261,12 +1208,12 @@ The dates assume weekend and evening work. Any issue can slip a week without mov
 
 | Risk | What it would look like | Plan |
 | --- | --- | --- |
-| 8 GB of video memory | Qwen-Image-Edit turnarounds and LoRA training won't run on the laptop | Rent a GPU for those two jobs only; all panel painting stays local on klein 4B |
-| Faces blending in group shots | Arin gets Lyra's hair in a two-shot | Two-pass painting with masks, at most three named characters a panel, face checks |
-| Text in the art | Gibberish letters on a sign or a book | "No text" in every prompt and negative, OCR check, signs lettered as layers |
-| Hands and props | Six fingers; the staff in the wrong hand | Props named with LEFT or RIGHT, hands kept small or out of frame in close-ups, extra takes |
-| Cut-outs with rough edges | A halo around a character's layer | Paint the full panel first and cut characters out of it, so a bad edge never shows on the flat page |
-| Style creep over ten issues | Arc II looking glossier than Arc I | Pinned workflow and LoRA versions; the style check against the pilot's panels |
-| Model licences | A model whose licence doesn't allow released work | Apache-licensed models only, as your setup already requires; the licence noted beside each model in `series.yaml` |
+| 8 GB of video memory | Slow runs, or Qwen jobs running out of memory | MOSS-Image runs well on the laptop; Qwen (drawn-from sheets, face fixes) uses the int8 model Comic Studio already sets up. Rent a GPU only if a stage is too slow |
+| Faces blending in group shots | Arin gets Lyra's hair in a two-shot | Three takes a panel, likeness picking with the same-face penalty, at most three named people a panel, LEFT and RIGHT named |
+| Text in the art | Gibberish letters on a sign or a book | Names kept out of prompts (`names:` and `check`), "no text" in style and negative, signs lettered instead |
+| Hands and props | Six fingers; the staff in the wrong hand | Props named with a side, never lists, hands small or out of frame in close-ups, extra takes |
+| Style creep over ten issues | Arc II looking glossier than Arc I | One style in `project.yaml`, one workflow file, era words only through `style_extra` |
+| A sheet changing mid-series | Old and new panels of one character don't match | Choose an arc's sheets before it starts; a new version never replaces a sheet unless you choose it; rebuild the face cards after any change |
+| Model licences | A model whose licence doesn't allow released work | Only models whose licence allows released work, as your setup already requires; note each in the project README |
 | Reader reaction to AI art | Pushback in some communities | Say plainly on the itch page and in each issue's credits how it was made, and skip groups that ban AI work, as you do with the games |
 | Time | Picking and lettering taking longer than planned | The two-week pace has slack; each issue stands alone, so one can slip without moving the rest |

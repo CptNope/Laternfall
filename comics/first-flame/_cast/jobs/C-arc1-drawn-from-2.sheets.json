@@ -1,0 +1,17 @@
+{
+ "project": "comics/first-flame",
+ "items": [
+  {
+   "id": "orun_turning",
+   "takes": 3,
+   "from_sheet": "orun_young",
+   "text": ""
+  },
+  {
+   "id": "orun_boy",
+   "takes": 3,
+   "from_sheet": "orun_young",
+   "text": "the same person as a boy of eight, no crown"
+  }
+ ]
+}
