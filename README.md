@@ -21,6 +21,7 @@ A classic 16-bit-style JRPG where **every pixel and every note is generated in c
 | 📰 **[Read the write-up](https://jeremyanderson.tech/project/lanternfall-browser-jrpg/)** | How it was made, on jeremyanderson.tech |
 | 📖 **[Game guide](docs/GAME_GUIDE.md)** | Walkthrough, every monster, item, quest, fish and recipe |
 | 🗺️ **[Roadmap](ROADMAP.md)** | What's planned next |
+| 📚 **[Prequel comic plan](comics/PLAN.md)** | *The First Flame*: ten issues, the design bible, and how the art is made |
 | 📝 **[Changelog](CHANGELOG.md)** | What changed in each version |
 | 🛠️ **[Docs for developers](#documentation)** | Architecture, modding, testing |
 
