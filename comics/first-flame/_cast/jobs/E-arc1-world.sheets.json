@@ -1,0 +1,149 @@
+{
+ "project": "comics/first-flame",
+ "items": [
+  {
+   "id": "astral_wyrm",
+   "mode": "paint",
+   "kind": "creature",
+   "takes": 2
+  },
+  {
+   "id": "hollow_knight",
+   "mode": "paint",
+   "kind": "creature",
+   "takes": 2
+  },
+  {
+   "id": "crown_halves",
+   "mode": "paint",
+   "kind": "prop",
+   "takes": 2
+  },
+  {
+   "id": "hollow_crown",
+   "mode": "paint",
+   "kind": "prop",
+   "takes": 2
+  },
+  {
+   "id": "lamplighter_flame",
+   "mode": "paint",
+   "kind": "prop",
+   "takes": 2
+  },
+  {
+   "id": "sun_seal",
+   "mode": "paint",
+   "kind": "prop",
+   "takes": 2
+  },
+  {
+   "id": "aurora",
+   "mode": "paint",
+   "kind": "prop",
+   "takes": 2
+  },
+  {
+   "id": "lastlight_lamp",
+   "mode": "paint",
+   "kind": "prop",
+   "takes": 2
+  },
+  {
+   "id": "lantern",
+   "mode": "paint",
+   "kind": "prop",
+   "takes": 2
+  },
+  {
+   "id": "place_white_city",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_coronation_hall",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_black_tower",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_hilltop",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_nerith",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_observatory",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_crater",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_lastlight",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_desert_capital",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_tomb",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_aerie",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_ember_site",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_tide_site",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_stone_site",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_dawn_site",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  }
+ ]
+}

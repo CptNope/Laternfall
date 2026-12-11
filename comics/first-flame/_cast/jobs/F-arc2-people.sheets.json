@@ -1,0 +1,59 @@
+{
+ "project": "comics/first-flame",
+ "items": [
+  {
+   "id": "arin_12",
+   "takes": 3,
+   "mode": "paint",
+   "kind": "character"
+  },
+  {
+   "id": "lyra_11",
+   "takes": 3,
+   "mode": "paint",
+   "kind": "character"
+  },
+  {
+   "id": "kestrel_14",
+   "takes": 3,
+   "mode": "paint",
+   "kind": "character"
+  },
+  {
+   "id": "oswin_younger",
+   "takes": 3,
+   "mode": "paint",
+   "kind": "character"
+  },
+  {
+   "id": "maren",
+   "takes": 3,
+   "mode": "paint",
+   "kind": "character"
+  },
+  {
+   "id": "vane",
+   "takes": 3,
+   "mode": "paint",
+   "kind": "character"
+  },
+  {
+   "id": "ivy",
+   "takes": 3,
+   "mode": "paint",
+   "kind": "character"
+  },
+  {
+   "id": "mittens",
+   "takes": 3,
+   "mode": "paint",
+   "kind": "creature"
+  },
+  {
+   "id": "hollow_shadow",
+   "takes": 3,
+   "mode": "paint",
+   "kind": "creature"
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+# Lanternfall: The First Flame #1 -- Two Halves of One Crown (the pilot).
+#
+# Looks, places, style and negative words come from ../project.yaml (the series canon): don't add
+# them here. Art lines use no names (the model paints names as text); names live in captions and
+# balloons. Run `python comic.py check comics/first-flame/01-two-halves/issue.yaml` before painting.
+
+series: "LANTERNFALL: THE FIRST FLAME"
+number: 1
+title: "Two Halves of One Crown"
+publisher: "JEREMY ANDERSON TECH"
+author: "Jeremy Anderson"
+month: "JAN"
+price: "FREE"
+
+# Arc I: the age of kings. Added to the series look for this issue only.
+style_extra: "ancient kingdom, timeless mythic age, white sandstone and gold"
+negative_extra: "glass lanterns, iron street lamps, thatched roofs, buttons, boots, hats"
+
+cover:
+  art: "the two brothers stand back to back on a white stone terrace, the older one on the LEFT in warm gold daylight, the younger one on the RIGHT in deep indigo starlight, the picture split down the middle between day and night, each wearing half of one crown"
+  cast: [OZYMAR@young, ORUN@young]
+  place: white_city
+  mood: "gold noon on the left half, indigo night full of stars on the right half"
+  blurb: ["BEFORE THE LANTERNS,", "THERE WAS ONE CROWN."]
+  burst: ["THE", "PREQUEL!"]
+  tagline: "The story before Lanternfall begins."
+
+pages:
+  # ---------------------------------------------------------------- 1. Two boys on a hill (memory)
+  - layout: wide-2
+    panels:
+      - art: "very wide shot: two small boys sit side by side on a flat stone beside an old twisted tree on a grassy hilltop, seen from behind, looking up at a sky thick with stars; a white city glows far below"
+        cast: [OZYMAR@boy, ORUN@boy]
+        place: hilltop
+        mood: "faded memory, softer lines, muted colour, starlight"
+        caption: ["Before the Lanterns, there was one crown.", "And before the crown, two boys on a hill."]
+      - art: "medium shot: the older boy on the LEFT points up at the brightest star, grinning; the younger boy on the RIGHT laughs"
+        cast: [OZYMAR@boy, ORUN@boy]
+        place: hilltop
+        mood: "faded memory, softer lines, muted colour, starlight"
+        say: ["OZYMAR@0.3: That one's mine. The bright one."]
+      - art: "close-up: the younger boy looks down at the dark grass, where the darkness at his feet curls up like a sleeping dog; he is smiling at it"
+        cast: [ORUN@boy, NIGHT]
+        place: hilltop
+        mood: "faded memory, softer lines, muted colour, starlight"
+        say: ["ORUN@0.6: I'll take the dark ones, then. Somebody should."]
+
+  # ---------------------------------------------------------------- 2. The city of one crown
+  - layout: wide-2-wide
+    panels:
+      - art: "very wide establishing shot: a city of white sandstone terraces climbing a hill above a slow river at noon, crowds on the wide stairways, long banners showing a gold sun and a silver crescent side by side"
+        place: white_city
+        mood: "bright gold noon"
+        caption: "Twenty years later, the whole city came to see them crowned."
+      - art: "medium shot from behind a crowd of courtiers in white and gold: a round white hall with a dome open to the sky, two empty thrones side by side on a low dais, one gold and one silver"
+        place: coronation_hall
+        mood: "bright noon light pouring through the open dome"
+      - art: "medium shot: the keeper of the royal household stands at the hall's edge holding her staff with its little fire bowl, watching the dais with a quiet smile"
+        cast: [IONE@first]
+        place: coronation_hall
+        mood: "warm noon light"
+        caption: "My mother's mother's mother kept their household. This is her account."
+      - art: "wide shot: the two brothers walk up the dais steps side by side toward the two thrones, the older one broad and bearded on the LEFT, the younger one slender on the RIGHT, the crowd bowing"
+        cast: [OZYMAR@young, ORUN@young]
+        place: coronation_hall
+        mood: "bright noon light, a ceremony"
+
+  # ---------------------------------------------------------------- 3. Two halves
+  - layout: grid
+    panels:
+      - art: "close-up: two hands lift the two halves of one crown from a cushion of white silk: a gold band with sun rays and a silver band with a crescent moon"
+        cast: [CROWN-HALVES]
+        place: coronation_hall
+        mood: "noon light gleaming on gold and silver"
+        caption: "One crown, made in two halves."
+      - art: "medium shot: the older brother lowers the gold half with sun rays onto his own head, proud and certain"
+        cast: [OZYMAR@young]
+        place: coronation_hall
+        mood: "noon light, gold glow around him"
+        caption: "The day for the elder."
+      - art: "medium shot: the younger brother settles the silver half with the crescent onto his head, eyes lowered, a small private smile"
+        cast: [ORUN@young]
+        place: coronation_hall
+        mood: "a cool shadow from a column falls across him"
+        caption: "The night for the younger."
+      - art: "wide shot from the dais: the crowd cheers and throws white petals toward the older brother on the LEFT; the younger brother on the RIGHT stands a step back, half in shadow"
+        cast: [OZYMAR@young, ORUN@young]
+        place: coronation_hall
+        mood: "bright noon, petals in the air"
+        sfx: "HURRAAH"
+        sfx_at: tr
+
+  # ---------------------------------------------------------------- 4. The singer of the night
+  - layout: wide-2-2
+    panels:
+      - art: "very wide shot: the white city at night under a sky thick with stars, fire bowls glowing on the terraces, a single slender figure in slate-blue robes walking a long stairway"
+        cast: [ORUN@young]
+        place: white_city
+        mood: "deep blue night, warm fire bowls, starlight"
+        caption: "At night the younger brother walked the city, and sang."
+      - art: "medium shot: the younger brother walks singing down a narrow street, and the darkness follows at his heels, curling around his bare feet like a big sleeping dog"
+        cast: [ORUN@young, NIGHT]
+        place: white_city
+        mood: "deep blue night, a faint ice-blue glow around him"
+        say: ["ORUN~@0.4: Hush now, hush. The dark is only resting."]
+      - art: "medium shot through an open window: two small children in a bed, their eyes closing, a fire bowl burning low on the sill"
+        place: white_city
+        mood: "deep blue night, the last warm glow of a fire bowl"
+        caption: "Children who could not sleep, slept."
+      - art: "close-up: the younger brother pauses and smiles, the darkness resting its head against his ankle"
+        cast: [ORUN@young, NIGHT]
+        place: white_city
+        mood: "deep blue night, starlight on his face"
+      - art: "wide shot: a stone courtyard at night where people in ash-grey and maroon robes, each holding a staff with a small fire bowl, stand in a half circle around the younger brother, listening"
+        cast: [ORUN@young]
+        place: white_city
+        mood: "deep blue night, a ring of small warm flames"
+        caption: "His household learned the song too."
+
+  # ---------------------------------------------------------------- 5. Three voices
+  - layout: stack-3
+    panels:
+      - art: "wide shot: the keeper of the household stands with two others in ash-grey and maroon robes in a stone courtyard at night, all three singing, their small fire bowls raised"
+        cast: [IONE@first]
+        place: white_city
+        mood: "deep blue night, three small warm flames"
+        caption: "A song for three voices, for nights that would not end."
+      - art: "medium shot: the three singers seen side by side, the first lifting her flame high like a sunrise, the second holding hers steady, the third lowering hers like a sunset"
+        cast: [IONE@first]
+        place: white_city
+        mood: "deep blue night, warm flames at three heights"
+        say: [["IONE@0.2: Dawn...", "SINGER@0.5: ...flame...", "SINGER@0.8: ...dusk."]]
+      - art: "close-up: the keeper of the household lowers her flame and looks toward a dark tower at the edge of the city, uneasy"
+        cast: [IONE@first]
+        place: white_city
+        mood: "deep blue night, her face lit from below by the small flame"
+        caption: "We sang it for fun, then. We had no idea what it was for."
+
+  # ---------------------------------------------------------------- 6. Who got the bigger half
+  - layout: wide-2-wide
+    panels:
+      - art: "wide shot: the two brothers lean on a white stone balcony at sunset, laughing, the city below turning gold and blue"
+        cast: [OZYMAR@young, ORUN@young]
+        place: white_city
+        mood: "sunset, gold on one side and blue on the other"
+        caption: "They argued about it for years."
+      - art: "medium shot: the older brother on the LEFT jabs a finger at the younger, grinning"
+        cast: [OZYMAR@young, ORUN@young]
+        place: white_city
+        mood: "sunset"
+        say: ["OZYMAR@0.25: The day is longer. I got the bigger half."]
+      - art: "medium shot: the younger brother on the RIGHT shrugs, smiling, the first stars coming out behind him"
+        cast: [ORUN@young]
+        place: white_city
+        mood: "dusk, the first stars"
+        say: ["ORUN@0.7: In winter, the night is."]
+      - art: "wide shot: the older brother claps the younger on the shoulder as the sun sets between them"
+        cast: [OZYMAR@young, ORUN@young]
+        place: white_city
+        mood: "the last of the sunset"
+        say: ["OZYMAR@0.3: You take the night, Orun. You're better at it."]
+
+  # ---------------------------------------------------------------- 7. The years
+  - layout: grid-6
+    panels:
+      - art: "wide shot: gold domes rising over the white city by day, scaffolds and builders everywhere"
+        place: white_city
+        mood: "bright gold daylight"
+        caption: "The days grew grand."
+      - art: "medium shot: the older brother on a gold throne, older now, receiving envoys who kneel with gifts"
+        cast: [OZYMAR@young]
+        place: coronation_hall
+        mood: "bright daylight"
+      - art: "wide shot: the white city at night, fewer fire bowls lit, the stars sharp and cold"
+        place: white_city
+        mood: "deep blue night, cold"
+        caption: "The nights grew long."
+      - art: "medium shot: the younger brother alone on a stairway at night, thinner, not singing, the silver crescent crown on his head a little larger than before"
+        cast: [ORUN@young]
+        place: white_city
+        mood: "deep blue night, no warm light near him"
+      - art: "medium shot: the keeper of the household waits by a fire bowl at night, looking up at a dark tower with one lit window"
+        cast: [IONE@first]
+        place: white_city
+        mood: "deep blue night, one warm fire bowl"
+        caption: "He sang less. Then not at all."
+      - art: "very wide shot: a tall slender black stone tower at the edge of the white city, one high window lit with a cold blue light"
+        place: black_tower
+        mood: "deep blue night, cold blue window light"
+
+  # ---------------------------------------------------------------- 8. The whisper
+  - layout: stack-3
+    panels:
+      - art: "wide shot: a round bare room at the top of a black tower, the younger brother sitting alone on a single high-backed throne, a silver crescent crown on his head that is clearly too big for him"
+        cast: [ORUN@young]
+        place: black_tower
+        mood: "cold blue moonlight through one high window, deep shadow everywhere else"
+        caption: "A king alone in a black tower, under a crown far too big for him."
+      - art: "close-up: the oversized silver crescent crown on his head, a faint violet glow in its metal, the shadows of the room leaning toward it"
+        cast: [ORUN@young, NIGHT]
+        place: black_tower
+        mood: "cold blue moonlight, a thin violet glow"
+        say: ["CROWN~@0.5: ...all of it..."]
+      - art: "extreme close-up: the younger brother's face, and for one moment both his eyes are completely black with violet pinpricks"
+        cast: [ORUN@young]
+        place: black_tower
+        mood: "cold blue light, flat black eyes, violet pinpricks"
+        caption: "The crown had started to whisper."
+
+back:
+  type: ad
+  headline: ["PLAY THE", "GAME!"]
+  burst: ["Free", "to play!"]
+  bullets: ["Relight the Lanterns.", "Meet the heroes from Arc II.", "Plays in your browser."]
+  tag: "The story continues in Lanternfall."
+  cta: "Play free"
+  url: "https://cptnope.itch.io/lanternfall"
+  footer: "Lanternfall: The First Flame continues in issue 2."

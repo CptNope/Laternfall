@@ -1,0 +1,29 @@
+{
+ "project": "comics/first-flame",
+ "items": [
+  {
+   "id": "vesper",
+   "takes": 3,
+   "from_sheet": "selene_15",
+   "text": "the same girl seven years older"
+  },
+  {
+   "id": "davin",
+   "takes": 3,
+   "from_sheet": "arin_19",
+   "text": "his father, thirty years older, same hair and nose"
+  },
+  {
+   "id": "rowena",
+   "takes": 3,
+   "from_sheet": "lyra_18",
+   "text": "her mother, twenty years older"
+  },
+  {
+   "id": "mira",
+   "takes": 3,
+   "from_sheet": "arin_19",
+   "text": "his mother"
+  }
+ ]
+}

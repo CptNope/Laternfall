@@ -1,0 +1,372 @@
+# Lanternfall: The First Flame -- series canon for Comic Studio.
+#
+# Every issue in this folder starts from this file: the look, the negative words, who looks like what,
+# the places and the names the model must never see. Change a description here, never in an issue,
+# so issue 7 is painted from the same words as issue 1. `python comic.py check <issue>` lists any
+# issue that replaces one. The words come from the design bible in ../PLAN.md; keep both in step.
+#
+# Cast names: one name per look (ARIN@12, ARIN@19). Their sheets are the names in lower case
+# (arin_12.png in _cast/sheets/), so panels need no refs:. Props and creatures are cast too, so their
+# words and sheets come with them. NIGHT, KINGS@FIRST and ROAD-MONSTERS have no sheet.
+
+name: 'Lanternfall: The First Flame'
+canon_version: 1
+engine: moss
+takes: 3
+headroom: true
+style: >-
+  comic book panel art, a warm storybook fantasy adventure comic, clean confident black ink outlines with
+  varied line weight, flat cel colours with soft painted shading, glowing warm lantern light against deep
+  blue night, 1990s fantasy comic look, detailed backgrounds, no text, no letters, no speech balloons,
+  no captions, no sound effects, no panel borders
+negative: >-
+  text, letters, words, signature, watermark, logo, speech bubble, caption box, sound effect lettering,
+  panel borders, multiple panels, comic page layout, photorealistic, 3D render, anime style, manga, chibi,
+  glossy digital painting, extra fingers, deformed hands, different face, inconsistent costume, writing
+  on clothing, signs with words, modern clothing
+
+# Who and what, word for word in every panel they are in.
+characters:
+  ARIN@12: >-
+    exactly one boy of twelve, slight and small for his age, fair peach skin with freckles across his
+    nose, bright brown eyes, spiky chestnut-brown hair sticking up in every direction, a royal-blue tunic
+    one size too big with the sleeves rolled to the elbow, a brown belt, brown trousers, scuffed brown
+    boots, and a worn leather satchel with a gold buckle worn across his body so it hangs on his LEFT
+    hip
+  ARIN@19: >-
+    exactly one young man of nineteen, lean and athletic, fair peach skin, determined brown eyes, spiky
+    chestnut-brown hair, a royal-blue tunic with gold trim at the collar and hem, a red cape fastened
+    at the throat with a round gold clasp, a brown belt, brown trousers and boots, a worn leather satchel
+    with a gold buckle on his LEFT hip, and a short steel sword in his RIGHT hand
+  LYRA@11: >-
+    exactly one girl of eleven, small and wiry, pale peach skin with a few freckles, green eyes, long
+    copper-red hair in a loose braid over her RIGHT shoulder, eyebrows slightly singed, a purple apprentice
+    robe far too big for her with the cuffs scorched black and thin gold piping, a brown rope belt, brown
+    boots, no hat
+  LYRA@18: >-
+    exactly one young woman of eighteen, slim, pale peach skin, green eyes, long copper-red hair loose
+    past her shoulders, a tall pointed purple witch hat with a gold band and a bent tip, a purple robe
+    with gold trim and a gold sash, brown boots, and a plain wooden staff in her RIGHT hand
+  SELENE@15: >-
+    exactly one girl of fifteen, tall and very thin, pale peach skin, grey-violet eyes, long straight
+    dark-red hair to her waist with a silver crescent hairpin on her LEFT side, a plum-purple dress with
+    a high collar and magenta trim at the cuffs and hem, soft dark slippers
+  VESPER: >-
+    exactly one young woman of twenty-two with the same face as the girl in the reference, pale skin,
+    pale pink glowing eyes, long straight dark-red hair falling from under a deep black hood lined with
+    magenta, a black crescent hairpin on her LEFT side, a long black robe with magenta trim and a high
+    collar, and a black staff topped with a pale pink crescent in her RIGHT hand
+  KESTREL@14: >-
+    exactly one wiry teenage boy of fourteen, tan-brown skin, sharp dark eyes, black hair pulled into
+    a high ponytail, a smudge of soot on his LEFT cheek, a forest-green hooded jacket with the hood down
+    and patched elbows, grey patched trousers rolled at the ankle, bare feet, and a ring of lockpicks
+    on a cord around his neck
+  OSWIN@younger: >-
+    exactly one broad-shouldered man in his early forties, light tan skin, kind blue-grey eyes, completely
+    bald, a short neat grey beard, a long white priest's robe with sea-blue trim and a sea-blue sash,
+    a small brass bell hanging on his LEFT hip, simple sandals
+  DAVIN: >-
+    exactly one man of about fifty, tall and lean, weathered fair skin with laugh lines, brown eyes, spiky
+    chestnut-brown hair going grey at the temples, a short stubbly beard, a long dark-blue lamplighter's
+    coat with brass buttons, a brown wool scarf, brown boots, a long wooden lighting pole with a brass
+    hook in his RIGHT hand, and a thick leather ledger with brass corners under his LEFT arm
+  ROWENA: >-
+    exactly one woman of about forty, tall, pale peach skin, green eyes, long copper-red hair in a loose
+    knot, a deep purple robe embroidered with small orange flames along the hem, a gold sash, a wooden
+    staff topped with a curled ember-orange crystal in her RIGHT hand, and a red leather book hanging
+    from her belt on her LEFT hip
+  MIRA: >-
+    exactly one woman in her late thirties, average height, fair peach skin, warm brown eyes, long chestnut-brown
+    hair tied back loosely, a rust-red long-sleeved dress with a white apron dusted with flour, simple
+    brown shoes
+  MAREN: >-
+    exactly one old woman in her seventies, small and slightly stooped, pale weathered skin, sharp grey
+    eyes, white hair in a tidy bun, a purple robe with gold trim, a knitted grey shawl, and a gnarled
+    walking stick in her RIGHT hand
+  VANE: >-
+    exactly one man of about fifty, broad and heavy-set, pale olive skin, narrow dark eyes, slicked-back
+    grey hair and a sharp grey goatee, a dark brown armoured long coat with gold buckles and a high collar,
+    black gloves, a short curved blade on his LEFT hip, and a small round buckler slung on his back
+  IVY: >-
+    exactly one old woman, small, pale skin, grey-white hair in a bun, a lavender robe with a cream collar,
+    a wooden whistle on a cord around her neck, holding up a lantern with pale moths circling it
+  MITTENS: >-
+    exactly one small orange tabby cat with a white chin, green eyes, a crooked tail tip and an expression
+    of mild contempt
+  OZYMAR@young: >-
+    exactly one tall man of thirty, broad-shouldered and regal, warm bronze skin, dark amber eyes, short
+    black hair and a short black beard, long dark bronze robes embroidered with gold sun rays, a gold
+    sash, sandals, a broad gold-hilted sword on his LEFT hip, and on his head the sun half of a crown:
+    a gold band with straight sun rays rising on one side only
+  OZYMAR@old: >-
+    exactly one old king of about sixty, still broad but heavier, warm bronze skin, deep lines around
+    dark amber eyes, a long grey beard to his chest, short grey hair, faded dark bronze robes with frayed
+    gold embroidery, the gold sun half-crown dulled and dented, and a plain iron lantern held in his RIGHT
+    hand
+  ORUN@young: >-
+    exactly one slender man of twenty-six, warm bronze skin, the same face as his older brother but softer
+    and beardless, grey eyes, long straight black hair past his shoulders, long slate-blue robes embroidered
+    with small silver stars, a silver sash, bare feet, and on his head the crescent half of a crown: a
+    silver band with a crescent moon rising on one side only
+  ORUN@turning: >-
+    exactly one slender man with the same face as the reference, his bronze skin turning ash-grey at the
+    edges, dark shadows under eyes that are going black, long black hair, slate-blue robes darkening to
+    black at the hem, and the silver crescent crown grown larger and turning gold, too big for his head
+  ORUN@hollow: >-
+    exactly one tall gaunt figure with the same face as the reference gone ash-grey and hollow-cheeked,
+    eyes completely black with violet pinpricks, long black hair drifting as if underwater, a void-black
+    robe whose edges spread like folded wings, a huge jagged gold crown far too big for his head, three
+    violet orbs circling him, and a long black sword in his RIGHT hand
+  HOLLOW@shadow: >-
+    a vast silhouette of void-black smoke in the rough shape of a crowned king, no detail inside it, only
+    the outline of a jagged gold crown and two violet pinpricks for eyes, with a thin violet rim of light
+    along its edges
+  NEREUS: >-
+    exactly one old king, tall and thin, pale skin with a faint sea-green tint, long white hair and beard
+    to his waist, a crown of branching red coral, deep teal robes trimmed with pearls, a driftwood staff
+    in his RIGHT hand
+  YSOLDE: >-
+    exactly one young priestess of about twenty-five, slender, pale skin with a faint sea-blue tint, calm
+    pale-green eyes, long straight silver-white hair, a deep teal robe with tide-green trim, and a circlet
+    of small white shells
+  IONE@first: >-
+    exactly one woman of about thirty, sturdy, light peach skin, calm brown eyes, ash-grey hair in a tight
+    bun, a maroon robe with ember-orange trim, a short iron mace on her LEFT hip, and a tall staff in
+    her RIGHT hand with a small brass fire bowl hanging from its hook, an open flame in it
+  SULTANA@first: >-
+    exactly one woman of about thirty-five, tall and composed, warm brown skin, dark eyes lined with kohl,
+    long black hair under a sheer teal veil edged in gold, teal desert robes with gold embroidery, gold
+    bangles on both wrists, and a round gold seal shaped like a blazing sun on a cord around her neck
+  KINGS@first: >-
+    four crowned rulers in long robes, one in ember orange, one in tide teal, one in stone grey, one in
+    pale dawn gold, their faces half in shadow
+  OZYMAR@boy: >-
+    exactly one sturdy boy of about ten, warm bronze skin, dark amber eyes, short black hair, a plain
+    cream tunic with a bronze-coloured sash, bare feet
+  ORUN@boy: >-
+    exactly one slight boy of about eight, warm bronze skin, grey eyes, black hair to his shoulders, a
+    plain slate-blue tunic, bare feet
+  SHADOW-HAND: >-
+    a long slender hand made of void-black smoke with a thin violet rim, its fingers far too long, palm
+    open and turned upward, holding a small warm glow
+  ASTRAL-WYRM: >-
+    a vast winged dragon made of the night sky, a long serpentine deep-navy body speckled with tiny stars,
+    four clawed legs, two wide translucent wings like nebula clouds, a long trailing tail, and pale ice-blue
+    glowing eyes and edges
+  HOLLOW-KNIGHT: >-
+    a tall knight in dull purple-black plate armour, a closed helm with a narrow eye slit glowing violet,
+    a black kite shield and a straight black sword, no face or skin visible anywhere
+  LAMP-EATER: >-
+    a tall ragged shape of grey-black smoke with long thin arms and a wide round mouth like a hole, with
+    no eyes; every flame near it leans toward its mouth and goes out
+  WISP: >-
+    a small floating flame of pale blue light with a darker blue core and a short wavering tail
+  GLOOMCAP: >-
+    a squat mushroom creature as tall as a man, a broad purple cap spotted with pale lilac, a grumpy face
+    under the cap, stubby legs, and glowing lime-green spores drifting from its gills
+  LANTERNMOTH: >-
+    a big pale cream moth with soft feathery antennae, broad wings patterned like old lamp glass, and
+    a faint warm glow in its body
+  ROAD-MONSTERS: >-
+    small round slimes, bats with ragged wings, and short green goblins with crude spears
+  CROWN-HALVES: >-
+    the sun half: a gold band with straight sun rays rising on one side only; the crescent half: a silver
+    band with a crescent moon rising on one side only; when set side by side they form one round crown,
+    half gold and half silver
+  HOLLOW-CROWN: >-
+    a huge jagged crown of gold far too big for any head, cracked through, its spikes uneven, with a faint
+    pink-violet glow in the cracks
+  LAMPLIGHTER-FLAME: >-
+    a small warm flame the size of a candle flame floating just above an open palm, gold at the core and
+    orange at the edge, casting light on the face above it but not burning the skin
+  DAVINS-POLE: >-
+    a long wooden lighting pole as tall as a man, with a brass hook and a small brass snuffer cone at
+    the top
+  LEDGER: >-
+    a thick brown leather book with brass corners and a leather strap, its pages filled with tiny unreadable
+    scribble marks
+  ROADSIDE-LAMP: >-
+    a small iron lamp on a wooden post, four glass panes and a little peaked iron roof, a warm flame inside
+  GRIMOIRE: a red leather book with a gold flame emblem on the cover and a brass clasp
+  HEARTHSTAFF: >-
+    a wooden staff topped with a curled ember-orange crystal held in carved wooden fingers
+  CRESCENT-ROD: a black staff topped with a pale pink crescent that glows faintly
+  SUN-SEAL: a round gold disc shaped like a blazing sun, big enough to fill two hands
+  AURORA: >-
+    a wooden skyship with a gold-painted hull, three white sails spread like wings, and a sun-shaped figurehead
+    at the bow
+  LASTLIGHT-LAMP: >-
+    a small brass lantern hanging from the hook of a tall staff, with a flame that burns ember orange
+  KESTRELS-LOCKPICKS: a ring of thin steel picks on a cord
+  OSWINS-BELL: a small brass hand bell
+  IVYS-MOTH-WHISTLE: a carved wooden whistle
+  VANES-MARKER: a brass token stamped with a key
+  LANTERN: >-
+    a tall four-sided iron lantern taller than a man, with a pointed iron cap and a ring at the top, thick
+    panes of old glass, standing on a carved stone plinth
+  NIGHT: >-
+    void-black darkness like ink in water, with a thin violet rim of light along its edges
+
+# Added to the negative prompt of every panel the character is in.
+cast_avoid:
+  ARIN@12: cape, sword, armour, gold trim on the tunic, adult proportions
+  ARIN@19: helmet, beard, shield, a second weapon
+  LYRA@11: witch hat, staff, dark-red hair (that's Selene's colour)
+  LYRA@18: >-
+    black hat, broom, a crystal on the staff (that is her mother's staff, which she gets later in the
+    game)
+  SELENE@15: hood, black clothing, staff, copper hair
+  VESPER: any warm colour on her, a smile with teeth, the silver hairpin
+  KESTREL@14: dagger (later), shoes, armour
+  OSWIN@younger: mace, armour, hood, hair on the head
+  DAVIN: cape, sword, hat
+  ROWENA: witch hat, black clothing
+  MIRA: robe, staff, jewellery
+  VANE: helmet, cape
+  OZYMAR@young: a full crown, silver, blue light
+  ORUN@young: beard, gold, warm light on him
+  ORUN@hollow: warm light on his face, silver, a smile
+  OZYMAR@boy: crown, beard, sword
+  ORUN@boy: crown, gold
+  ASTRAL-WYRM: fire, red or orange, scales drawn like a reptile's
+
+# Settings: a panel uses one with place: <key>. Their sheets are place_<key>.png.
+places:
+  white_city: >-
+    a city of white sandstone terraces climbing a hill above a slow river, flat-roofed houses, wide stairways,
+    palm and cypress trees, tall slender towers with gold tops, and long banners showing a gold sun and
+    a silver crescent side by side
+  coronation_hall: >-
+    a round hall of white stone with a dome open to the sky, tall columns, gold mosaic floor, and two
+    thrones side by side on a low dais, one of gold, one of silver
+  black_tower: >-
+    a tall slender tower of black stone at the edge of a white city, one high window lit with a cold blue
+    light, and at its top a round bare room with a single high-backed throne
+  hilltop: >-
+    a grassy hilltop above a white city at night, one old twisted tree and a flat stone, under a sky thick
+    with stars
+  nerith: >-
+    a temple city of pale coral-pink stone on a sea cliff, round domes, carved shell arches, great doors
+    of black coral carved with faces, and coral lamps glowing sea-green along every stair
+  observatory: >-
+    a pale stone observatory on a small rocky island in a cold sea, a great dome carved with constellations,
+    and inside it a huge lens of brass and crystal on a ring above a round stone brazier in the centre
+    of the floor
+  crater: >-
+    a deep round crater on a bare ash-grey island, thick grey mist pouring over its rim
+  lastlight: >-
+    a ring of low stone huts around a great stone brazier whose fire never goes out, inside a dome of
+    golden light on the sea floor, with fish and kelp drifting just outside the light
+  desert_capital: >-
+    a palace of sand-coloured stone with gold domes beside an oasis of palm groves, in a red desert
+  tomb: >-
+    a great stone door half buried in sand at the foot of a red mesa, with a round hollow in its centre
+    shaped like a blazing sun
+  aerie: >-
+    villages of wood and rope built on top of tall red mesas, long wind-banners, rope bridges between
+    the mesas
+  brightwater: >-
+    a small farming village green with cobbled edges, timber-framed houses with thatched roofs, a round
+    stone well in the centre, an inn with a hanging sign, a long stone hall with a slate roof and a tall
+    arched window facing the green, and iron street lamps on wooden posts
+  lamplighters_hall: >-
+    a long wooden hall with a high beamed ceiling, shelves of old leather ledgers from floor to ceiling,
+    a long table, a big stone fireplace, and the tall arched window looking out on the village green
+  miras_house: >-
+    a timber-framed house with a red door and a flower box, inside a warm kitchen with a big hearth, a
+    scrubbed wooden table, copper pots and bread on the side
+  rowenas_cottage: >-
+    a small stone cottage on the edge of a village, a crooked chimney, purple shutters, bundles of herbs
+    hanging by the door, a black scorch mark on one wall, and a low flat roof a girl could sit on
+  road_lamps: >-
+    a dirt road between green fields and low stone walls, with a small iron roadside lamp on a wooden
+    post: four glass panes and a little peaked roof
+  whisperwood: >-
+    an old dense forest of twisted oaks and ferns, moss on everything, paths made of roots
+  ember_clearing: >-
+    a round clearing at the heart of an old dense forest of twisted oaks and ferns, moss on everything,
+    a tall iron lantern on a mossy stone plinth in the middle
+  ember_caves: >-
+    a cave mouth in rocky hills, glowing orange from inside, with a curtain of fire across the entrance
+    and carved marks above it
+  ironhold: >-
+    a mining town of grey stone and black iron built into a mountainside, smoking chimneys, forge-red
+    light in the windows, a jail with a heavy iron door, and great iron gates sealing a tunnel into the
+    mountain
+  undercity: >-
+    tunnels and old cellars beneath a mining town turned into a hidden town, rope bridges, stacked crates,
+    candle stubs in bottles, and a guild hall with a long table covered in stolen purses
+  port_halden: >-
+    a harbour town of whitewashed houses with blue roofs, wooden piers and fishing boats, gulls, and a
+    small chapel of grey stone with a bell tower facing the sea
+  void: >-
+    a black nowhere with no floor and no stars, the only light coming faintly from the girl standing in
+    it, and far away two violet pinpricks
+  spire_top: >-
+    the open top of a black glass spire under a starless sky, a pale gold lantern burning at the centre,
+    the grey sea far below
+  ember_site: >-
+    a clearing in a young forest of thin oaks, ferns and moss, a stone plinth in the middle
+  tide_site: >-
+    a shrine of sea-worn stone on a rocky shore, steps leading down into the water, sealed by a standing
+    curtain of seawater that shimmers like glass
+  stone_site: >-
+    rough-hewn shafts deep inside a mountain, tunnels lit by ember-red light, cart rails
+  dawn_site: >-
+    a tall spire of black glassy stone on a bleak grey island, a door of black glass with a keyhole shaped
+    like a rising sun, and at its very top an open platform where a lantern burns pale gold
+
+sheet_ids:
+  NIGHT: ''
+  KINGS@FIRST: ''
+  ROAD-MONSTERS: ''
+
+# Never in a prompt: the model paints names as text. Keep them in captions and balloons.
+names:
+- Lanternfall
+- First Flame
+- Arin
+- Lyra
+- Selene
+- Vesper
+- Kestrel
+- Oswin
+- Davin
+- Rowena
+- Mira
+- Maren
+- Vane
+- Mittens
+- Pip
+- Ozymar
+- Orun
+- Nereus
+- Ysolde
+- Ione
+- Imara
+- Tessaly
+- Wren
+- Brann
+- Hesper
+- Brightwater
+- Whisperwood
+- Nerith
+- Lastlight
+- Mirage
+- Aerie
+- Ironhold
+- Emberdeep
+- Port Halden
+- Halden
+- Sunscar
+- Frostmere
+- Starfall
+- Crownfall
+- Hollow Spire
+- Isle of Dusk
+- Ashen Order
+- Ashen Isle
+- Aurora
+- Gloomcap
+- Lamp-Eater
+- Astral Wyrm
