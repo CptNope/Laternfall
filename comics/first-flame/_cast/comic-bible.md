@@ -196,8 +196,17 @@ The brothers read as brothers at a glance: the same bronze skin, nose and jaw; O
 **`IVY`** → sheet `ivy` · character · issues 6
 - **Colours:** hair `#d8d8d0` · robe `#6a5a8a` · collar `#ffe9a8`
 
-**`MITTENS`** → sheet `mittens` · creature · issues 6, 7, 10
-- **Continuity:** a half-grown kitten in issues 6 and 7, a grown cat in issue 10. She bites.
+**`MITTENS`** → sheet `mittens` · creature · issues 10
+- **Continuity:** the grown cat in issue 10. She bites.
+
+**`MITTENS@KITTEN`** → sheet `mittens_kitten` · creature · issues 6
+- **Looks:** a half-grown orange tabby kitten with a white chin, green eyes, oversized paws and a crooked tail tip.
+- **Continuity:** Mittens seven years before the game; she becomes `MITTENS` in issue 10.
+
+**`PIP`** → sheet `pip` · character · issues 10
+- **Looks:** a small boy of about nine, light tan skin, a gap-toothed grin, spiky sandy-brown hair, a mustard-yellow tunic with patched elbows, brown shorts, scuffed sandals.
+- **Never** (in `cast_avoid`): sword, armour, cape, hat
+- **Continuity:** the boy who runs to Arin at the end of issue 10 (the game's opening line).
 
 **`HOLLOW@shadow`** → sheet `hollow_shadow` · creature · issues 7, 9, 10
 - **About:** In Arc II he is chained beneath the world, so he never appears in the flesh. He shows up as a shape in the dark:
@@ -341,13 +350,13 @@ Queue one with `{"cmd": "pipeline", "config": "comics/first-flame/_cast/jobs/<jo
 What changes inside the story. Put the state that applies in each panel's `notes` (or `mood` for light).
 
 - Issue 1: Orun's crescent crown grows a little larger across pages 7–8; his eyes go black for one panel only (p08_3).
-- Issue 2: `ORUN@young` → `ORUN@turning` (pages 1–3) → `ORUN@hollow`. Ozymar's sun half-crown cracks on page 3.
+- Issue 2: `ORUN@turning` (pages 1–2) → `ORUN@hollow` from page 3. Ozymar's sun half-crown cracks on page 3.
 - Issue 3: one star of the Lamplighter constellation goes dark; the observatory door's carving loses one star from then on.
 - Issue 4: the four Lanterns are lit in order: Ember, Tide, Stone, Dawn. Glass lanterns exist from here on.
-- Issue 6: roadside lamps lit, with moths; Lyra's eyebrows singed from page 5; Mittens is a half-grown kitten.
-- Issue 7: lamps go dark in order on page 6; no lanternmoths after; Rowena's cottage burnt. Her grimoire is already with Mira (given in issue 6).
-- Issue 9: Selene at 15 in the void (pages 1–4), then `VESPER` from page 5.
-- Issue 10: Ember Lantern lit until page 5, smothered in lime-green spores and dark from page 6; Mittens grown; Mira has a few grey strands.
+- Issue 6: roadside lamps lit, with moths; Lyra's eyebrows singed from page 4; Mittens is a half-grown kitten (`MITTENS@KITTEN`, page 7).
+- Issue 7: lamps go dark in order on page 5; no lanternmoths after; Rowena's cottage burnt. Her grimoire is already with Mira (given in issue 6).
+- Issue 9: Selene at 15 in the void (pages 1–3), then `VESPER` from page 4.
+- Issue 10: Ember Lantern lit until page 4, smothered in lime-green spores and dark from page 5; Mittens grown; Mira has a few grey strands.
 
 ## Lettering
 

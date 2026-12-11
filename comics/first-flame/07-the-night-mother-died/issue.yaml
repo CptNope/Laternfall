@@ -1,0 +1,227 @@
+# Lanternfall: The First Flame #7 -- The Night Mother Died.
+# Looks, places, style and negatives come from ../project.yaml. No names in art lines; names live in captions and balloons.
+
+series: 'LANTERNFALL: THE FIRST FLAME'
+number: 7
+title: The Night Mother Died
+publisher: JEREMY ANDERSON TECH
+author: Jeremy Anderson
+month: APR
+price: FREE
+style_extra: quiet farming kingdom, lived-in and worn, timber and thatch, iron and glass lamps
+negative_extra: gold domes, palm trees, sandals on villagers, armour on villagers
+cover:
+  art: a teenage girl with long dark-red hair stands at the edge of a dark forest clearing reaching toward a long hand of black smoke that offers her a small warm glow, a dimming iron lantern behind her
+  cast:
+  - SELENE@15
+  - SHADOW-HAND
+  - LANTERN
+  place: ember_clearing
+  mood: fire orange against flat black
+  blurb:
+  - THE NIGHT THAT
+  - BROKE THEM ALL.
+  burst:
+  - ISSUE
+  - 7!
+  tagline: It only asked her to take its hand.
+pages:
+- layout: wide-2-wide
+  panels:
+  - art: 'very wide shot: at midnight the sky above an old forest beyond the village turns flat void black with a violet rim, swallowing the stars'
+    cast:
+    - NIGHT
+    place: brightwater
+    mood: flat black with violet rim
+    notes: roadside lamps lit, two or three pale moths sleeping on each lamp
+    caption: At midnight, the sky over Whisperwood went hollow.
+  - art: 'medium shot: the lamplighter in his long coat runs out of the long stone hall with his hooked pole'
+    cast:
+    - DAVIN
+    - DAVINS-POLE
+    place: brightwater
+    mood: night, alarm
+  - art: 'medium shot: the copper-haired mother in her flame-embroidered robe runs with her crystal-topped staff'
+    cast:
+    - ROWENA
+    - HEARTHSTAFF
+    place: brightwater
+    mood: night, alarm
+  - art: 'wide shot: the two of them run side by side down the road toward the black forest'
+    cast:
+    - DAVIN
+    - ROWENA
+    place: road_lamps
+    mood: night, warm lamps behind them
+    notes: roadside lamps lit, two or three pale moths sleeping on each lamp
+- layout: grid
+  panels:
+  - art: 'wide shot: a cave mouth in rocky hills glowing orange; the mother sends a stream of fire from her staff into it and a curtain of flame rises across the entrance'
+    cast:
+    - ROWENA
+    - HEARTHSTAFF
+    place: ember_caves
+    mood: orange fire
+    say:
+    - 'ROWENA@0.3: Only my daughters'' flame may pass.'
+  - art: 'wide shot: the two reach the round clearing; the tall iron lantern on its mossy plinth is dimming, darkness pressing in from the trees'
+    cast:
+    - DAVIN
+    - ROWENA
+    - LANTERN
+    - NIGHT
+    place: ember_clearing
+    mood: dimming orange flame against black
+  - art: 'medium shot: the lamplighter holds a small flame in his open palm toward the lantern'
+    cast:
+    - DAVIN
+    - LAMPLIGHTER-FLAME
+    place: ember_clearing
+    mood: warm flame against black
+  - art: 'medium shot: the mother raises her staff, its crystal blazing'
+    cast:
+    - ROWENA
+    - HEARTHSTAFF
+    place: ember_clearing
+    mood: bright orange fire against black
+    sfx: FWOOM
+- layout: wide-2-2
+  panels:
+  - art: 'wide shot: back in the village, a spark from the hearth catches the cottage with purple shutters; flames climb the wall'
+    place: rowenas_cottage
+    mood: orange fire at night
+    sfx: CRACKLE
+  - art: 'medium shot: the woman in the rust-red dress pulls the small copper-haired girl out of the smoke'
+    cast:
+    - MIRA
+    - LYRA@11
+    place: rowenas_cottage
+    mood: orange firelight, smoke
+  - art: 'medium shot: the small girl, sooty and crying, reaches back toward the burning house'
+    cast:
+    - LYRA@11
+    place: rowenas_cottage
+    mood: orange firelight
+    say:
+    - 'LYRA@0.4: Selene! Where''s Selene?'
+  - art: 'medium shot: the dark-haired teenage girl walks alone along the dark road away from the fire, head tilted as if listening'
+    cast:
+    - SELENE@15
+    place: road_lamps
+    mood: night, fire glow far behind
+    notes: roadside lamps lit, two or three pale moths sleeping on each lamp
+  - art: 'close-up: the dark-haired girl listens, eyes half closed'
+    cast:
+    - SELENE@15
+    mood: cold night
+    say:
+    - 'HOLLOW~@0.7: Selene. Come here. I can help.'
+- layout: splash
+  panels:
+  - art: 'wide shot: in the clearing, the lamplighter and the mother, seen as silhouettes, stand back to back pouring light from flame and staff into the lantern as a wall of black darkness breaks over them, their light pushing it back with a hard bright edge'
+    cast:
+    - DAVIN
+    - ROWENA
+    - LANTERN
+    - NIGHT
+    place: ember_clearing
+    mood: blinding orange-gold light against flat black
+    caption:
+    - They held the Ember Lantern together.
+    - His flame. Her fire.
+- layout: wide-3-wide
+  panels:
+  - art: 'very wide shot: along the four dark roads, the small roadside lamps go out one after another'
+    place: road_lamps
+    mood: night, lights going out
+    notes: the twelve lamps going dark in order, west road first
+  - art: 'medium shot: a tall ragged shape of grey-black smoke with a wide round mouth leans over a roadside lamp; the flame leans toward its mouth'
+    cast:
+    - LAMP-EATER
+    - ROADSIDE-LAMP
+    place: road_lamps
+    mood: black night, one dying flame
+  - art: 'medium shot: the lamp''s glass goes cold and grey'
+    cast:
+    - ROADSIDE-LAMP
+    place: road_lamps
+    mood: black night
+    notes: roadside lamps dark, cold grey glass, no moths anywhere
+  - art: 'medium shot: a cloud of pale glowing moths flees across the fields into the forest'
+    cast:
+    - LANTERNMOTH
+    place: road_lamps
+    mood: night, moths glowing faintly
+  - art: 'wide shot: the whole road dark from end to end'
+    place: road_lamps
+    mood: black night
+    notes: roadside lamps dark, cold grey glass, no moths anywhere
+    caption: Every lamp on every road went out. The lanternmoths left that night.
+- layout: wide-2-wide
+  panels:
+  - art: 'wide shot: the dark-haired girl reaches the edge of the clearing, barefoot and muddy; the lantern burns low and the clearing is empty'
+    cast:
+    - SELENE@15
+    - LANTERN
+    place: ember_clearing
+    mood: dim orange glow, black around
+    notes: her slippers muddy, ash drifting
+  - art: 'medium shot: from the darkness between the trees, a long slender hand of black smoke reaches out, palm up, holding a small warm glow'
+    cast:
+    - SHADOW-HAND
+    place: ember_clearing
+    mood: black with a thin violet rim, one small warm glow
+  - art: 'close-up: the girl''s face, tears on her cheeks, lit by the glow in the hand'
+    cast:
+    - SELENE@15
+    place: ember_clearing
+    mood: small warm glow on her face
+    say:
+    - 'HOLLOW~@0.7: I can bring her back. Take my hand.'
+  - art: 'wide shot: the girl steps forward and her hand meets the hand of smoke'
+    cast:
+    - SELENE@15
+    - SHADOW-HAND
+    place: ember_clearing
+    mood: black swallowing the warm glow
+    caption: She only had to take its hand.
+- layout: stack-2
+  panels:
+  - art: 'wide shot at grey dawn: the village green, the long stone hall, a burnt cottage in the distance still smoking, every lamp dark'
+    place: brightwater
+    mood: cold grey dawn
+    notes: roadside lamps dark, cold grey glass, no moths anywhere
+  - art: 'medium shot: the woman in the rust-red dress holds the sooty copper-haired girl on the step of the long stone hall'
+    cast:
+    - MIRA
+    - LYRA@11
+    place: brightwater
+    mood: cold grey dawn
+- layout: splash
+  panels:
+  - art: 'wide shot at dawn: the boy with spiky chestnut hair sits alone on the edge of the village well, hugging a thick leather ledger to his chest'
+    cast:
+    - ARIN@12
+    - LEDGER
+    place: brightwater
+    mood: cold pale dawn
+    notes: roadside lamps dark, cold grey glass, no moths anywhere
+    caption:
+    - He never came home.
+    - Selene disappeared seven years ago. The night your mother died.
+back:
+  type: ad
+  headline:
+  - PLAY THE
+  - GAME!
+  burst:
+  - Free
+  - to play!
+  bullets:
+  - Relight the Lanterns.
+  - Meet the heroes of Brightwater.
+  - Plays in your browser.
+  tag: The story continues in Lanternfall.
+  cta: Play free
+  url: https://cptnope.itch.io/lanternfall
+  footer: 'Next: Small Lights.'

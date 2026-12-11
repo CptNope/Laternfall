@@ -1,0 +1,195 @@
+# Lanternfall: The First Flame #4 -- A Cage of Light.
+# Looks, places, style and negatives come from ../project.yaml. No names in art lines; names live in captions and balloons.
+
+series: 'LANTERNFALL: THE FIRST FLAME'
+number: 4
+title: A Cage of Light
+publisher: JEREMY ANDERSON TECH
+author: Jeremy Anderson
+month: FEB
+price: FREE
+style_extra: ancient kingdom, timeless mythic age, white sandstone and gold
+negative_extra: iron street lamps, thatched roofs, buttons, boots, hats
+cover:
+  art: four tall iron lanterns burning in four colours, ember orange, sea green, deep red and pale gold, arranged in a ring around a vast crowned shadow being pulled down into the earth
+  cast:
+  - LANTERN
+  - ORUN@hollow
+  - NIGHT
+  mood: four lantern colours against black
+  blurb:
+  - FOUR FLAMES.
+  - ONE CAGE.
+  burst:
+  - ISSUE
+  - 4!
+  tagline: He built it for his brother.
+pages:
+- layout: wide-2-wide
+  panels:
+  - art: 'very wide shot: a young forest of thin oaks, the older brother setting a tall iron lantern on a stone plinth in a clearing, its glass lighting warm orange'
+    cast:
+    - OZYMAR@young
+    - LANTERN
+    place: ember_site
+    mood: warm orange lantern light in a dark wood
+    caption: Ember. In a young wood that would grow old around it.
+  - art: 'close-up: the lantern''s warm orange flame behind thick glass, oak leaves carved on the plinth'
+    cast:
+    - LANTERN
+    place: ember_site
+    mood: warm orange glow
+  - art: 'medium shot: the keeper of the household watches from the trees, her small fire bowl lit'
+    cast:
+    - IONE@first
+    place: ember_site
+    mood: warm orange glow
+  - art: 'wide shot: void-black darkness at the edge of the trees recoils from the orange light'
+    cast:
+    - NIGHT
+    place: ember_site
+    mood: orange light pushing back black
+- layout: grid
+  panels:
+  - art: 'wide shot: priests in teal robes carry a tall iron lantern down sea-worn steps into the water at a shore shrine'
+    cast:
+    - LANTERN
+    place: tide_site
+    mood: sea-green glow, grey sea
+    caption: Tide. Lowered by the last priests of a drowned city.
+  - art: 'medium shot: the lantern glowing sea green behind a standing curtain of seawater that shimmers like glass'
+    cast:
+    - LANTERN
+    place: tide_site
+    mood: sea-green light
+  - art: 'close-up: a priest in teal with tears on his face, holding a dark coral lamp'
+    place: tide_site
+    mood: sea-green light
+  - art: 'medium shot: the older brother on the rocks, head bowed'
+    cast:
+    - OZYMAR@young
+    place: tide_site
+    mood: grey sea light
+- layout: grid
+  panels:
+  - art: 'wide shot: miners carry a tall iron lantern down rough tunnels deep inside a mountain'
+    cast:
+    - LANTERN
+    place: stone_site
+    mood: deep red-orange light
+    caption: Stone. Carried down into the deep.
+  - art: 'medium shot: the lantern burning deep red-orange on a plinth carved with picks and stone blocks'
+    cast:
+    - LANTERN
+    place: stone_site
+    mood: deep red-orange glow
+  - art: 'close-up: a miner''s dusty face lit red from below, in awe'
+    place: stone_site
+    mood: red-orange glow
+  - art: 'medium shot: the older brother lays his hand on the plinth'
+    cast:
+    - OZYMAR@young
+    place: stone_site
+    mood: red-orange glow
+- layout: wide-2-wide
+  panels:
+  - art: 'very wide shot: a tall spire of black glassy stone on a bleak grey island, a small figure climbing its stair'
+    cast:
+    - OZYMAR@young
+    place: dawn_site
+    mood: grey dawn light
+    caption: Dawn. Where the lock had to be.
+  - art: 'medium shot: a door of black glass with a keyhole shaped like a rising sun'
+    place: dawn_site
+    mood: grey light on black glass
+  - art: 'medium shot: at the top of the spire, the older brother sets a tall iron lantern down; it lights pale gold'
+    cast:
+    - OZYMAR@young
+    - LANTERN
+    place: spire_top
+    mood: pale gold light
+  - art: 'wide shot: pale gold light spreading across a grey sea from the top of the black spire'
+    place: dawn_site
+    mood: pale gold over grey
+- layout: splash
+  panels:
+  - art: 'very wide view from high above a dark land: four small lights far apart, ember orange, sea green, deep red and pale gold, joined by lines of light that drag a vast crowned shadow down beneath the earth'
+    cast:
+    - ORUN@hollow
+    - NIGHT
+    mood: four lantern colours against black
+    caption:
+    - Four flames.
+    - A cage of light around the whole world.
+- layout: wide-2
+  panels:
+  - art: 'wide shot: a deep round crater on a bare ash-grey island, grey mist pouring over the rim, people in ash-grey and maroon robes with fire bowls standing along the edge'
+    cast:
+    - IONE@first
+    place: crater
+    mood: grey mist, small warm flames
+    caption: He showed us where the crown would one day fall.
+  - art: 'medium shot: the older brother speaks to the keeper of the household at the crater''s edge'
+    cast:
+    - OZYMAR@young
+    - IONE@first
+    place: crater
+    mood: grey mist
+    say:
+    - 'OZYMAR@0.3: Watch it. For as long as it takes.'
+  - art: 'medium shot: the keeper kneels and raises her fire bowl high, swearing'
+    cast:
+    - IONE@first
+    place: crater
+    mood: grey mist, one warm flame
+    say:
+    - 'IONE@0.6: We will keep the fire.'
+- layout: wide-2-wide
+  panels:
+  - art: 'very wide shot: a dome of golden light settles over a ring of stone huts and a great stone brazier as the sea closes over it'
+    place: lastlight
+    mood: golden light under dark water
+    caption: He sealed us beneath the sea, in a bubble of his own light.
+  - art: 'medium shot: inside the golden dome, people in ash-grey robes look up at fish and kelp drifting outside the light'
+    place: lastlight
+    mood: golden light, deep blue water beyond
+  - art: 'medium shot: the keeper lights the great stone brazier from her small brass lantern'
+    cast:
+    - IONE@first
+    - LASTLIGHT-LAMP
+    place: lastlight
+    mood: ember orange fire
+  - art: 'wide shot: the great brazier burning bright in the middle of the stone huts'
+    place: lastlight
+    mood: ember orange fire inside gold light
+    caption: Its fire has not gone out since.
+- layout: stack-2
+  panels:
+  - art: 'wide shot: the keeper writes in a large book by the brazier with a quill'
+    cast:
+    - IONE@first
+    place: lastlight
+    mood: warm firelight
+    notes: the pages show only unreadable scribble marks
+    caption: And I began this record.
+  - art: 'close-up: a book page filled with tiny unreadable scribble marks, lit by fire'
+    place: lastlight
+    mood: warm firelight
+    notes: no readable letters anywhere
+    caption: So that someone, someday, would know what the Lanterns were for.
+back:
+  type: ad
+  headline:
+  - PLAY THE
+  - GAME!
+  burst:
+  - Free
+  - to play!
+  bullets:
+  - Relight the Lanterns.
+  - Meet the heroes of Brightwater.
+  - Plays in your browser.
+  tag: The story continues in Lanternfall.
+  cta: Play free
+  url: https://cptnope.itch.io/lanternfall
+  footer: 'Next: Bound Beneath the Sand.'

@@ -1,0 +1,183 @@
+# Lanternfall: The First Flame #8 -- Small Lights.
+# Looks, places, style and negatives come from ../project.yaml. No names in art lines; names live in captions and balloons.
+
+series: 'LANTERNFALL: THE FIRST FLAME'
+number: 8
+title: Small Lights
+publisher: JEREMY ANDERSON TECH
+author: Jeremy Anderson
+month: APR
+price: FREE
+style_extra: quiet farming kingdom, lived-in and worn, timber and thatch, iron and glass lamps
+negative_extra: gold domes, palm trees, sandals on villagers, armour on villagers
+cover:
+  art: a wiry teenage boy with a high black ponytail and a green hooded jacket picks a heavy lock with a fish bone in a candlelit tunnel, a bald grey-bearded priest ringing a bell on a foggy pier in an inset
+  cast:
+  - KESTREL@14
+  - OSWIN@younger
+  place: undercity
+  mood: forge red and fog grey
+  blurb:
+  - THE SAME NIGHT,
+  - FAR AWAY.
+  burst:
+  - ISSUE
+  - 8!
+  tagline: Two more lights in the dark.
+pages:
+- layout: wide-2
+  panels:
+  - art: 'very wide shot: a mining town of grey stone and black iron built into a mountainside at midnight; every street lamp fails at once'
+    place: ironhold
+    mood: sudden darkness, forge red in windows
+    caption: The same night, in Ironhold, every lamp failed at once.
+  - art: 'medium shot: stocky dwarf miners with braided red beards look up from a dark street, lanterns dead in their hands'
+    place: ironhold
+    mood: forge red glow
+  - art: 'medium shot: guards in steel helms run past a heavy iron jail door'
+    place: ironhold
+    mood: forge red glow
+- layout: wide-2-wide
+  panels:
+  - art: 'very wide shot: candlelit tunnels and cellars beneath the town turned into a hidden town of rope bridges and crates'
+    place: undercity
+    mood: candlelight
+    caption: Below it, nobody noticed. It was always dark down there.
+  - art: 'medium shot: the wiry teenage boy counts stolen purses at a long table in the guild hall'
+    cast:
+    - KESTREL@14
+    place: undercity
+    mood: candlelight
+  - art: 'medium shot: a heavy-set man with slicked grey hair, a sharp goatee and a dark armoured coat looms over the table'
+    cast:
+    - VANE
+    place: undercity
+    mood: candlelight, hard shadows
+    say:
+    - 'VANE@0.3: Take the little ones out tonight. Dark streets, full pockets.'
+  - art: 'wide shot: thin children in patched clothes wait by the door, frightened'
+    place: undercity
+    mood: candlelight
+- layout: grid
+  panels:
+  - art: 'close-up: the teenage boy''s face, jaw set'
+    cast:
+    - KESTREL@14
+    place: undercity
+    mood: candlelight
+    say:
+    - 'KESTREL@0.4: No. Not them. Not tonight.'
+  - art: 'medium shot: the guildmaster leans in, smiling coldly'
+    cast:
+    - VANE
+    place: undercity
+    mood: hard shadows
+    say:
+    - 'VANE@0.3: Seven years of room, board and education, and this is how you pay me?'
+  - art: 'medium shot: the boy backs toward a heavy back door'
+    cast:
+    - KESTREL@14
+    - KESTRELS-LOCKPICKS
+    place: undercity
+    mood: candlelight
+  - art: 'close-up: his hands pick the heavy lock with a fish bone'
+    cast:
+    - KESTREL@14
+    place: undercity
+    mood: candlelight
+    sfx: click
+- layout: wide-2
+  panels:
+  - art: 'wide shot: the boy slips out through the back door into a dark alley, the guild hall''s light behind him'
+    cast:
+    - KESTREL@14
+    place: ironhold
+    mood: darkness, one doorway of warm light
+  - art: 'close-up: on the long table, a brass token stamped with a key lies abandoned'
+    cast:
+    - VANES-MARKER
+    place: undercity
+    mood: candlelight
+    caption: He left Vane's marker on the table. Unpaid.
+  - art: 'medium shot: the boy runs barefoot through the dark streets of the mining town'
+    cast:
+    - KESTREL@14
+    place: ironhold
+    mood: darkness, forge glow
+- layout: wide-2-wide
+  panels:
+  - art: 'very wide shot: a harbour town of whitewashed houses with blue roofs in thick fog at night, a little grey stone chapel with a bell tower facing the sea'
+    place: port_halden
+    mood: fog grey, night
+    caption: In Port Halden, a ship had not come home.
+  - art: 'medium shot: a broad bald priest with a short grey beard and a white robe rings a small brass hand bell on the pier'
+    cast:
+    - OSWIN@younger
+    - OSWINS-BELL
+    place: port_halden
+    mood: fog, one lantern
+    sfx: DONG
+  - art: 'medium shot: sailors in blue shirts and white caps wait silently on the pier'
+    place: port_halden
+    mood: fog
+  - art: 'wide shot: the empty foggy sea'
+    place: port_halden
+    mood: grey fog
+- layout: stack-3
+  panels:
+  - art: 'wide shot: the priest asleep in a small chapel room, a candle burning low'
+    cast:
+    - OSWIN@younger
+    place: port_halden
+    mood: candlelight
+  - art: 'wide shot, a dream: tall iron lanterns going dark one by one across a black land'
+    cast:
+    - LANTERN
+    - NIGHT
+    mood: faded memory, softer lines, muted colour, black and violet
+    caption: That night, he dreamed of lanterns going dark.
+  - art: 'close-up: the priest wakes, sweating, in the candlelight'
+    cast:
+    - OSWIN@younger
+    place: port_halden
+    mood: candlelight
+- layout: wide-2
+  panels:
+  - art: 'wide shot: the priest at a small desk, writing a letter by candlelight'
+    cast:
+    - OSWIN@younger
+    place: port_halden
+    mood: candlelight
+    notes: the page shows only scribble marks
+  - art: 'close-up: the folded letter sealed with wax'
+    mood: candlelight
+    caption: He wrote to the elder of a village he had never seen.
+  - art: 'medium shot: an old woman with a white bun opens the letter by a fire'
+    cast:
+    - MAREN
+    place: lamplighters_hall
+    mood: firelight
+    caption: I kept every one he sent. Seven years of them.
+- layout: splash
+  panels:
+  - art: 'very wide shot: dawn over three places at once, a mining town, a foggy harbour and a small village, every street lamp dark'
+    mood: cold grey dawn
+    caption:
+    - Three small lights,
+    - far apart in the dark.
+back:
+  type: ad
+  headline:
+  - PLAY THE
+  - GAME!
+  burst:
+  - Free
+  - to play!
+  bullets:
+  - Relight the Lanterns.
+  - Meet the heroes of Brightwater.
+  - Plays in your browser.
+  tag: The story continues in Lanternfall.
+  cta: Play free
+  url: https://cptnope.itch.io/lanternfall
+  footer: 'Next: Herald.'

@@ -1,0 +1,70 @@
+{
+ "project": "comics/first-flame",
+ "items": [
+  {
+   "id": "place_brightwater",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_lamplighters_hall",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_miras_house",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_rowenas_cottage",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_road_lamps",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_whisperwood",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_ember_clearing",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_ember_caves",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_ironhold",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_undercity",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_port_halden",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_void",
+   "mode": "use",
+   "take": 1
+  },
+  {
+   "id": "place_spire_top",
+   "mode": "use",
+   "take": 1
+  }
+ ]
+}

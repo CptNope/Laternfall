@@ -1,0 +1,83 @@
+{
+ "project": "comics/first-flame",
+ "items": [
+  {
+   "id": "place_brightwater",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_lamplighters_hall",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_miras_house",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_rowenas_cottage",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_road_lamps",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_whisperwood",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_ember_clearing",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_ember_caves",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_ironhold",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_undercity",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_port_halden",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_void",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  },
+  {
+   "id": "place_spire_top",
+   "mode": "paint",
+   "kind": "place",
+   "takes": 2
+  }
+ ]
+}

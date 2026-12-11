@@ -1,0 +1,180 @@
+# Lanternfall: The First Flame #9 -- Herald.
+# Looks, places, style and negatives come from ../project.yaml. No names in art lines; names live in captions and balloons.
+
+series: 'LANTERNFALL: THE FIRST FLAME'
+number: 9
+title: Herald
+publisher: JEREMY ANDERSON TECH
+author: Jeremy Anderson
+month: MAY
+price: FREE
+style_extra: quiet farming kingdom, lived-in and worn, timber and thatch, iron and glass lamps
+negative_extra: gold domes, palm trees, sandals on villagers, armour on villagers
+cover:
+  art: a young woman in a black hood lined with magenta holds a black staff topped with a pale pink crescent, standing on the open top of a black glass spire under a starless sky
+  cast:
+  - VESPER
+  - CRESCENT-ROD
+  place: spire_top
+  mood: black and magenta, no warm colour
+  blurb:
+  - SELENE IS GONE.
+  - ''
+  burst:
+  - ISSUE
+  - 9!
+  tagline: Seven years in the dark.
+pages:
+- layout: wide-2
+  panels:
+  - art: 'very wide shot: a black nowhere with no floor and no stars; a teenage girl with long dark-red hair in a plum dress stands on nothing, faintly glowing'
+    cast:
+    - SELENE@15
+    place: void
+    mood: black, her faint glow
+    caption: She woke in a place with no stars.
+  - art: 'medium shot: far away in the dark, two violet pinpricks open'
+    cast:
+    - HOLLOW@shadow
+    place: void
+    mood: black, violet pinpricks
+  - art: 'close-up: the girl, afraid but listening'
+    cast:
+    - SELENE@15
+    place: void
+    mood: faint glow
+    say:
+    - 'HOLLOW~@0.7: Don''t be afraid. I keep my promises.'
+- layout: grid
+  panels:
+  - art: 'wide shot: a vast silhouette of black smoke in the shape of a crowned king bends over the small girl'
+    cast:
+    - HOLLOW@shadow
+    - SELENE@15
+    place: void
+    mood: black, violet rim
+  - art: 'medium shot: the girl raises her hand and a bolt of black shadow leaps from it'
+    cast:
+    - SELENE@15
+    place: void
+    mood: black and violet
+    sfx: SHHK
+  - art: 'medium shot: the girl hushes a small light into darkness with a finger to her lips'
+    cast:
+    - SELENE@15
+    place: void
+    mood: black
+  - art: 'close-up: the girl, older now, eyes tired'
+    cast:
+    - SELENE@15
+    place: void
+    mood: black
+    caption: Each year he promised her mother back.
+- layout: stack-3
+  panels:
+  - art: 'wide shot: the girl alone in the dark, practising, her shadow spell bending back on itself into a ring'
+    cast:
+    - SELENE@15
+    place: void
+    mood: black, faint magenta
+    caption: Each year, a little more of Selene went.
+  - art: 'medium shot: she hides the ring of light in her cupped hands, glancing behind her'
+    cast:
+    - SELENE@15
+    place: void
+    mood: black, a hidden glow
+  - art: 'close-up: her secret smile'
+    cast:
+    - SELENE@15
+    mood: hidden glow
+    caption: She learned his tricks. She kept one for herself.
+- layout: splash
+  panels:
+  - art: 'very wide shot: the open top of a black glass spire under a starless sky; a pale gold lantern burns at the centre; the smoke silhouette of a crowned king looms behind a young woman in a black hood'
+    cast:
+    - HOLLOW@shadow
+    - VESPER
+    - LANTERN
+    place: spire_top
+    mood: black, magenta, one pale gold lantern
+    caption: The Hollow Spire. His prison, for now.
+- layout: wide-2
+  panels:
+  - art: 'medium shot: a black staff topped with a pale pink crescent floats down into her hands'
+    cast:
+    - VESPER
+    - CRESCENT-ROD
+    place: spire_top
+    mood: black and magenta
+  - art: 'close-up: she pins a black crescent into her hair on her LEFT side; the silver one falls away'
+    cast:
+    - VESPER
+    place: spire_top
+    mood: black and magenta
+  - art: 'medium shot: the young woman in the black hood, pink light in her eyes'
+    cast:
+    - VESPER
+    place: spire_top
+    mood: black and magenta
+    say:
+    - 'VESPER@0.4: Selene is gone. I am Vesper, herald of the Hollow King.'
+- layout: wide-2-wide
+  panels:
+  - art: 'very wide shot: from a great height, a small village far away at night, its roads dark'
+    place: brightwater
+    mood: cold night, distant
+    notes: roadside lamps dark, cold grey glass, no moths anywhere
+  - art: 'medium shot: the hooded young woman looks toward it from a cliff, still'
+    cast:
+    - VESPER
+    mood: cold night, magenta edge
+  - art: 'close-up: her hand half-raised toward the village, then lowered'
+    cast:
+    - VESPER
+    mood: cold night
+  - art: 'wide shot: she turns away'
+    cast:
+    - VESPER
+    mood: cold night
+    caption: She looked at Brightwater once. She didn't go.
+- layout: stack-2
+  panels:
+  - art: 'wide shot: the smoke king''s silhouette fills the sky over a black forest, pointing'
+    cast:
+    - HOLLOW@shadow
+    - NIGHT
+    place: whisperwood
+    mood: black and violet
+    say:
+    - 'HOLLOW~@0.5: Three flames remain, and the Night is patient.'
+  - art: 'medium shot: the hooded woman walks into the dark forest, staff in hand'
+    cast:
+    - VESPER
+    - CRESCENT-ROD
+    place: whisperwood
+    mood: black forest, magenta edge
+- layout: splash
+  panels:
+  - art: 'wide shot: the hooded woman stands at the edge of a round clearing where a tall iron lantern burns warm orange on a mossy plinth'
+    cast:
+    - VESPER
+    - LANTERN
+    place: ember_clearing
+    mood: one orange flame against black and magenta
+    caption: The Ember Lantern. Seven years later.
+back:
+  type: ad
+  headline:
+  - PLAY THE
+  - GAME!
+  burst:
+  - Free
+  - to play!
+  bullets:
+  - Relight the Lanterns.
+  - Meet the heroes of Brightwater.
+  - Plays in your browser.
+  tag: The story continues in Lanternfall.
+  cta: Play free
+  url: https://cptnope.itch.io/lanternfall
+  footer: 'Next: The Ember Goes Out.'
