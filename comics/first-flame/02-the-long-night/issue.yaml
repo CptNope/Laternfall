@@ -64,6 +64,7 @@ pages:
     say:
     - 'ORUN@0.6: Brother, it''s whispering. It wants all of it now.'
   - art: 'a huge close-up portrait of one gaunt grey young man''s face seen from the front, from his eyebrows to his chin, both eyes completely black with violet pinpricks, a plain dark background'
+    pick: 4
     avoid: several faces, multiple panels, comic page grid, split frames, second figure, full body
     cast:
     - ORUN@turning
@@ -169,11 +170,14 @@ pages:
     - NIGHT
     mood: flat black with a faint violet rim
     caption: My lord's brother did the only thing he could think of.
-  - art: 'close-up: an open bronze palm, and above it a tiny flame appearing, gold at the core and orange at the edge'
+  - art: 'close-up: the older brother holds out one large open bronze hand toward us, a tiny flame appearing above his palm, gold at the core and orange at the edge, his bearded face lit from below behind it'
+    avoid: woman, women, earrings, long hair, two hands cupped
     cast:
+    - OZYMAR@young
     - LAMPLIGHTER-FLAME
     mood: one small warm flame in blackness
   - art: 'medium shot: the small flame lights the older brother''s face from below, and the darkness flinches back from it with a clean hard edge'
+    pick: 2
     cast:
     - OZYMAR@young
     - LAMPLIGHTER-FLAME
