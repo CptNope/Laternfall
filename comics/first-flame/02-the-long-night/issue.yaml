@@ -1,0 +1,216 @@
+# Lanternfall: The First Flame #2 -- The Long Night.
+# Looks, places, style and negatives come from ../project.yaml. No names in art lines; names live in captions and balloons.
+
+series: 'LANTERNFALL: THE FIRST FLAME'
+number: 2
+title: The Long Night
+publisher: JEREMY ANDERSON TECH
+author: Jeremy Anderson
+month: JAN
+price: FREE
+style_extra: ancient kingdom, timeless mythic age, white sandstone and gold
+negative_extra: glass lanterns, iron street lamps, thatched roofs, buttons, boots, hats
+cover:
+  art: the younger brother, gaunt and grey, rises above a white city at night with a huge gold crown and violet orbs circling him, while the older brother stands small on a rooftop below holding up one tiny flame
+  cast:
+  - ORUN@hollow
+  - OZYMAR@young
+  - LAMPLIGHTER-FLAME
+  place: white_city
+  mood: starless black night, one small warm flame
+  blurb:
+  - THE NIGHT
+  - THAT NEVER ENDED.
+  burst:
+  - ISSUE
+  - 2!
+  tagline: The crown wants everything.
+pages:
+- layout: wide-2-wide
+  panels:
+  - art: 'very wide shot: a white city at night under a sky with no stars at all, every fire bowl on the terraces dark, one cold blue window high in a black tower'
+    place: white_city
+    mood: starless black night
+    caption: He stopped singing.
+  - art: 'medium shot: people in plain linen huddled together on a dark stairway, wrapped in blankets, staring at the east where no sunrise comes'
+    place: white_city
+    mood: starless black night, faint cold blue
+    caption: The night lasted two days. Then three.
+  - art: 'medium shot: the younger brother sits alone in the round bare room on a high-backed throne, his crown grown larger and turning gold, his eyes darkening'
+    cast:
+    - ORUN@turning
+    place: black_tower
+    mood: cold blue moonlight, deep shadow
+  - art: 'wide shot: the older brother climbs a narrow stone stair inside the black tower holding a burning torch, worried'
+    cast:
+    - OZYMAR@young
+    place: black_tower
+    mood: warm torchlight in cold darkness
+- layout: grid
+  panels:
+  - art: 'medium shot: the older brother on the LEFT faces the younger brother on the RIGHT, who sits on the throne, in the round tower room'
+    cast:
+    - OZYMAR@young
+    - ORUN@turning
+    place: black_tower
+    mood: torchlight against cold blue
+    say:
+    - 'OZYMAR@0.25: Brother. The people are freezing.'
+  - art: 'close-up: the younger brother''s grey face, his eyes black, the crown huge on his head'
+    cast:
+    - ORUN@turning
+    place: black_tower
+    mood: cold blue light, violet edge
+    say:
+    - 'ORUN@0.6: Brother, it''s whispering. It wants all of it now.'
+  - art: 'a huge close-up portrait of one gaunt grey young man''s face seen from the front, from his eyebrows to his chin, both eyes completely black with violet pinpricks, a plain dark background'
+    avoid: several faces, multiple panels, comic page grid, split frames, second figure, full body
+    cast:
+    - ORUN@turning
+    place: black_tower
+    mood: flat black, thin violet light
+    say:
+    - 'ORUN@0.5: The day, too.'
+  - art: 'wide shot: a burst of void-black darkness from the throne throws the older brother back toward the stairs, his torch going out'
+    cast:
+    - ORUN@turning
+    - OZYMAR@young
+    - NIGHT
+    place: black_tower
+    mood: darkness swallowing torchlight
+    sfx: WHOOOM
+- layout: wide-2-2
+  panels:
+  - art: 'very wide shot: a gaunt grey king in a huge gold crown with three violet orbs rises above the black tower, darkness pouring from him over the white city'
+    cast:
+    - ORUN@hollow
+    - NIGHT
+    place: white_city
+    mood: starless black, violet glow
+    caption: What came down the tower was not my lord.
+  - art: 'medium shot: a column of faceless knights in purple-black armour marches out of the darkness into a white street'
+    cast:
+    - HOLLOW-KNIGHT
+    place: white_city
+    mood: black night, violet eye slits
+  - art: 'close-up: the older brother looks up in shock as the gold sun-ray half of his crown cracks across'
+    cast:
+    - OZYMAR@young
+    place: white_city
+    mood: violet light from above
+    sfx: KRAK
+  - art: 'medium shot: the keeper of the household leads people in ash-grey and maroon robes, each with a small fire bowl on a staff, toward the river gate'
+    cast:
+    - IONE@first
+    place: white_city
+    mood: black night, a line of small warm flames
+  - art: 'wide shot: the older brother raises his sword against a wall of darkness that swallows every light around him'
+    cast:
+    - OZYMAR@young
+    - NIGHT
+    place: white_city
+    mood: black night, a sword's faint gleam
+- layout: wide-wide-2
+  panels:
+  - art: 'very wide shot: a temple city of pale coral-pink stone on a sea cliff, coral lamps glowing sea-green on every stair, under a black starless sky'
+    place: nerith
+    mood: starless black, sea-green coral glow
+    caption: Far to the south, one city still had light.
+  - art: 'wide shot: the old sea-king stands on the temple steps above a crowd in teal and pearl, raising his driftwood staff'
+    cast:
+    - NEREUS
+    place: nerith
+    mood: sea-green coral light
+  - art: 'medium shot: the old sea-king, worried, looking out at the black sea'
+    cast:
+    - NEREUS
+    place: nerith
+    mood: sea-green coral light
+    say:
+    - 'NEREUS@0.3: When the dark takes everything, who will remember us?'
+  - art: 'medium shot: the young priestess lifts a glowing coral lamp among priestesses in teal robes'
+    cast:
+    - YSOLDE
+    place: nerith
+    mood: sea-green coral light
+- layout: stack-3
+  panels:
+  - art: 'wide shot: the young priestess leads a hymn on the temple steps, the crowd singing with coral lamps raised'
+    cast:
+    - YSOLDE
+    place: nerith
+    mood: sea-green coral light
+    say:
+    - 'YSOLDE~@0.3: Sea, keep us. Sea, remember us.'
+  - art: 'wide shot: the old sea-king kneels at the cliff edge with both hands on the stone, speaking down to the black sea'
+    cast:
+    - NEREUS
+    place: nerith
+    mood: sea-green glow from below
+    say:
+    - 'NEREUS@0.6: Remember us.'
+  - art: 'wide shot: the sea rises like a wall of green glass toward the city, light glowing inside the water'
+    place: nerith
+    mood: sea-green light, black sky
+    sfx: RRRUSH
+- layout: splash
+  panels:
+  - art: 'very wide shot: the whole coral temple city sinking beneath a vast glowing green wave, coral lamps still lit under the water, no people visible'
+    place: nerith
+    mood: glowing sea-green under black sky
+    caption:
+    - The sea remembered them.
+    - It took them to keep.
+- layout: wide-2-wide
+  panels:
+  - art: 'very wide shot: a lone figure on a high cliff in total darkness, the darkness all around him'
+    cast:
+    - OZYMAR@young
+    - NIGHT
+    mood: flat black with a faint violet rim
+    caption: My lord's brother did the only thing he could think of.
+  - art: 'close-up: an open bronze palm, and above it a tiny flame appearing, gold at the core and orange at the edge'
+    cast:
+    - LAMPLIGHTER-FLAME
+    mood: one small warm flame in blackness
+  - art: 'medium shot: the small flame lights the older brother''s face from below, and the darkness flinches back from it with a clean hard edge'
+    cast:
+    - OZYMAR@young
+    - LAMPLIGHTER-FLAME
+    - NIGHT
+    mood: one warm flame against black
+  - art: 'wide shot: people huddled in dark streets look up at a single tiny light on a distant cliff'
+    place: white_city
+    mood: black night, one far-off warm point of light
+- layout: stack-2
+  panels:
+  - art: 'wide shot: the older brother walks down a cliff path holding the small flame, and a long line of people follows him out of the dark'
+    cast:
+    - OZYMAR@young
+    - LAMPLIGHTER-FLAME
+    mood: black night, one warm flame leading
+    caption: The first lamplighter's flame.
+  - art: 'close-up: his hand closes around the flame, light leaking between his fingers'
+    cast:
+    - OZYMAR@young
+    - LAMPLIGHTER-FLAME
+    mood: warm light through fingers, black around
+    caption: One flame could not hold back a king.
+    say:
+    - 'OZYMAR@0.6: It isn''t enough. Not alone.'
+back:
+  type: ad
+  headline:
+  - PLAY THE
+  - GAME!
+  burst:
+  - Free
+  - to play!
+  bullets:
+  - Relight the Lanterns.
+  - Meet the heroes of Brightwater.
+  - Plays in your browser.
+  tag: The story continues in Lanternfall.
+  cta: Play free
+  url: https://cptnope.itch.io/lanternfall
+  footer: 'Next: The Fifth Flame.'

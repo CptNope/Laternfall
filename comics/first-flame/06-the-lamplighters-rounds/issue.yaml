@@ -1,0 +1,244 @@
+# Lanternfall: The First Flame #6 -- The Lamplighter's Rounds.
+# Looks, places, style and negatives come from ../project.yaml. No names in art lines; names live in captions and balloons.
+
+series: 'LANTERNFALL: THE FIRST FLAME'
+number: 6
+title: The Lamplighter's Rounds
+publisher: JEREMY ANDERSON TECH
+author: Jeremy Anderson
+month: MAR
+price: FREE
+style_extra: quiet farming kingdom, lived-in and worn, timber and thatch, iron and glass lamps
+negative_extra: gold domes, palm trees, sandals on villagers, armour on villagers
+cover:
+  art: a tall man in a long dark-blue lamplighter's coat and a small boy with spiky chestnut hair walk a dirt road at dusk, lighting small iron lamps on posts, pale moths circling each lamp
+  cast:
+  - DAVIN
+  - ARIN@12
+  - DAVINS-POLE
+  place: road_lamps
+  mood: warm amber dusk
+  notes: roadside lamps lit, two or three pale moths sleeping on each lamp
+  blurb:
+  - SEVEN YEARS AGO,
+  - THE LAMPS STILL BURNED.
+  burst:
+  - ARC II
+  - BEGINS!
+  tagline: Before the night that changed everything.
+pages:
+- layout: wide-2
+  panels:
+  - art: 'very wide shot: a small farming village green at dusk, timber-framed houses with thatched roofs, a round stone well, iron street lamps coming on one by one'
+    place: brightwater
+    mood: warm amber dusk
+    notes: roadside lamps lit, two or three pale moths sleeping on each lamp
+    caption:
+    - Seven years ago, Brightwater still had a lamplighter.
+    - I was already old. I remember every evening of it.
+  - art: 'medium shot: a tall man in a long dark-blue coat steps out of a long stone hall with a hooked lighting pole, a thick ledger under his arm'
+    cast:
+    - DAVIN
+    - DAVINS-POLE
+    - LEDGER
+    place: brightwater
+    mood: warm amber dusk
+  - art: 'medium shot: a small boy with spiky chestnut hair runs to catch up with him, satchel bouncing'
+    cast:
+    - ARIN@12
+    place: brightwater
+    mood: warm amber dusk
+    say:
+    - 'ARIN@0.6: Wait for me!'
+- layout: wide-2-wide
+  panels:
+  - art: 'very wide shot: the man and the boy walk a dirt road between green fields and low stone walls at dusk, small iron lamps on posts ahead of them'
+    cast:
+    - DAVIN
+    - ARIN@12
+    place: road_lamps
+    mood: warm amber dusk
+    notes: roadside lamps lit, two or three pale moths sleeping on each lamp
+  - art: 'medium shot: the man raises his hooked pole to light the first small roadside lamp; pale moths settle on its warm glass'
+    cast:
+    - DAVIN
+    - DAVINS-POLE
+    - ROADSIDE-LAMP
+    - LANTERNMOTH
+    place: road_lamps
+    mood: warm lamplight
+    notes: the first lamp on the west road
+  - art: 'medium shot: the boy writes a tick in the big ledger with a stub of pencil, tongue out in concentration'
+    cast:
+    - ARIN@12
+    - LEDGER
+    place: road_lamps
+    mood: warm lamplight
+    notes: the ledger pages show only scribble marks
+  - art: 'wide shot: a line of small lit lamps stretching away down the road into the dusk'
+    place: road_lamps
+    mood: warm amber lamplight, deep blue sky
+    notes: roadside lamps lit, two or three pale moths sleeping on each lamp
+    caption: Twelve lamps on four roads. Every night.
+- layout: grid
+  panels:
+  - art: 'medium shot: the boy looks up at the man, puzzled'
+    cast:
+    - ARIN@12
+    - DAVIN
+    place: road_lamps
+    mood: lamplight
+    say:
+    - 'ARIN@0.3: Why do we light these little ones? Nobody''s even out here.'
+  - art: 'medium shot: the man crouches to the boy''s height and smiles'
+    cast:
+    - DAVIN
+    - ARIN@12
+    place: road_lamps
+    mood: lamplight
+    say:
+    - 'DAVIN@0.3: A lamplighter who only lights the big flames has forgotten what the job is for.'
+  - art: 'medium shot: an old woman in a lavender robe holds up a lantern, a cloud of pale moths circling her, and blows a wooden whistle'
+    cast:
+    - IVY
+    - LANTERNMOTH
+    - IVYS-MOTH-WHISTLE
+    place: road_lamps
+    mood: warm lamplight
+    say:
+    - 'IVY@0.7: My moths thank you, lamplighter.'
+  - art: 'close-up: a big pale moth with wings patterned like lamp glass resting on the boy''s finger, glowing faintly'
+    cast:
+    - ARIN@12
+    - LANTERNMOTH
+    place: road_lamps
+    mood: soft warm glow
+- layout: wide-2-2
+  panels:
+  - art: 'wide shot: a small stone cottage with purple shutters and herbs by the door at the edge of the village at dusk'
+    place: rowenas_cottage
+    mood: dusk, warm window light
+  - art: 'medium shot: a small girl with a copper braid in a too-big purple robe yelps as a puff of fire singes her eyebrows'
+    cast:
+    - LYRA@11
+    place: rowenas_cottage
+    mood: a bright puff of orange fire
+    notes: her eyebrows singed from now on
+    sfx: FWOOSH
+  - art: 'medium shot: a tall woman with copper hair in a purple robe embroidered with flames laughs and pats out the smoke'
+    cast:
+    - ROWENA
+    - LYRA@11
+    place: rowenas_cottage
+    mood: warm firelight
+    say:
+    - 'ROWENA@0.3: Smaller, love. Fire listens better to a whisper.'
+  - art: 'wide shot: a thin teenage girl with long dark-red hair sits on the cottage''s low flat roof, looking up at the first stars'
+    cast:
+    - SELENE@15
+    place: rowenas_cottage
+    mood: deep blue dusk, first stars
+  - art: 'medium shot: the dark-haired girl on the roof calls down, head tipped to the sky'
+    cast:
+    - SELENE@15
+    place: rowenas_cottage
+    mood: deep blue dusk
+    say:
+    - 'SELENE@0.3: The Lanterns sing at night. Can''t you hear them?'
+- layout: stack-3
+  panels:
+  - art: 'wide shot: the little girl with singed eyebrows shrugs up at her sister on the roof'
+    cast:
+    - LYRA@11
+    - SELENE@15
+    place: rowenas_cottage
+    mood: dusk
+    say:
+    - 'LYRA@0.3: You always say that.'
+  - art: 'medium shot: the mother looks up at the roof, a flicker of worry on her face'
+    cast:
+    - ROWENA
+    place: rowenas_cottage
+    mood: dusk, warm window light
+  - art: 'wide shot: the three of them through the cottage window, the girls at the table, the mother reading a red book by the fire'
+    cast:
+    - ROWENA
+    - LYRA@11
+    - SELENE@15
+    - GRIMOIRE
+    place: rowenas_cottage
+    mood: warm firelight
+- layout: wide-2
+  panels:
+  - art: 'wide shot: a warm kitchen with a big hearth in a timber house with a red door; a woman in a rust-red dress and white apron opens the door to the copper-haired mother'
+    cast:
+    - MIRA
+    - ROWENA
+    place: miras_house
+    mood: warm hearth light, night outside
+  - art: 'medium shot: the copper-haired mother holds out a red leather book with a gold flame on the cover'
+    cast:
+    - ROWENA
+    - GRIMOIRE
+    place: miras_house
+    mood: warm hearth light
+    say:
+    - 'ROWENA@0.3: Keep this for me. Until the Lanterns are lit again.'
+  - art: 'medium shot: the woman in the apron takes the red book, puzzled'
+    cast:
+    - MIRA
+    - GRIMOIRE
+    place: miras_house
+    mood: warm hearth light
+    say:
+    - 'MIRA@0.6: Rowena, they''re lit. They''ve always been lit.'
+- layout: wide-2-wide
+  panels:
+  - art: 'wide shot: the lamplighter and the boy walk home along the road under a sky full of stars, every lamp behind them glowing'
+    cast:
+    - DAVIN
+    - ARIN@12
+    place: road_lamps
+    mood: night, warm lamps, deep blue sky
+    notes: roadside lamps lit, two or three pale moths sleeping on each lamp
+  - art: 'medium shot: the boy yawns, the man''s hand on his shoulder'
+    cast:
+    - ARIN@12
+    - DAVIN
+    place: road_lamps
+    mood: warm lamplight
+  - art: 'medium shot: a small orange kitten with a white chin sleeps curled on the warm stone of the village well'
+    cast:
+    - MITTENS@KITTEN
+    place: brightwater
+    mood: night, warm lamplight
+  - art: 'very wide shot: the village green at night, every lamp lit, all quiet'
+    place: brightwater
+    mood: night, warm lamplight
+    notes: roadside lamps lit, two or three pale moths sleeping on each lamp
+    caption: That was the last ordinary night.
+- layout: splash
+  panels:
+  - art: 'very wide shot: far off in an old dark forest, a tall iron lantern on a mossy plinth in a round clearing flickers once, its orange flame shrinking'
+    cast:
+    - LANTERN
+    place: ember_clearing
+    mood: dark forest, one orange flame wavering
+    notes: the Ember Lantern dimming for a moment
+    caption: Out in Whisperwood, the Ember Lantern flickered.
+back:
+  type: ad
+  headline:
+  - PLAY THE
+  - GAME!
+  burst:
+  - Free
+  - to play!
+  bullets:
+  - Relight the Lanterns.
+  - Meet the heroes of Brightwater.
+  - Plays in your browser.
+  tag: The story continues in Lanternfall.
+  cta: Play free
+  url: https://cptnope.itch.io/lanternfall
+  footer: 'Next: The Night Mother Died.'

@@ -1,0 +1,217 @@
+# Lanternfall: The First Flame #10 -- The Ember Goes Out.
+# Looks, places, style and negatives come from ../project.yaml. No names in art lines; names live in captions and balloons.
+
+series: 'LANTERNFALL: THE FIRST FLAME'
+number: 10
+title: The Ember Goes Out
+publisher: JEREMY ANDERSON TECH
+author: Jeremy Anderson
+month: MAY
+price: FREE
+style_extra: quiet farming kingdom, lived-in and worn, timber and thatch, iron and glass lamps
+negative_extra: gold domes, palm trees, sandals on villagers, armour on villagers
+cover:
+  art: a young man with spiky chestnut hair, a blue tunic and red cape holds a small flame in his left palm in a dark village square, looking toward a forest where green spores glow and an iron lantern has gone dark
+  cast:
+  - ARIN@19
+  - LAMPLIGHTER-FLAME
+  place: brightwater
+  mood: green spore glow over a dark forest
+  blurb:
+  - THE STORY
+  - BEGINS HERE.
+  burst:
+  - FINAL
+  - ISSUE!
+  tagline: The prequel ends where the game begins.
+pages:
+- layout: wide-2
+  panels:
+  - art: 'very wide shot: the village green at dusk seven years later, the roadside lamps on the roads still dark, the long stone hall lit'
+    place: brightwater
+    mood: amber dusk
+    notes: roadside lamps dark, cold grey glass, no moths anywhere
+    caption: Seven years later.
+  - art: 'medium shot: a young man with spiky chestnut hair and a red cape lights the lamp of the long stone hall with a small flame from his palm'
+    cast:
+    - ARIN@19
+    - LAMPLIGHTER-FLAME
+    place: lamplighters_hall
+    mood: warm flame light
+    caption: Brightwater had a lamplighter again.
+  - art: 'medium shot: the young man looks out at the dark roads'
+    cast:
+    - ARIN@19
+    place: brightwater
+    mood: dusk
+    notes: roadside lamps dark, cold grey glass, no moths anywhere
+- layout: wide-2-wide
+  panels:
+  - art: 'wide shot: a young woman with long copper hair and a pointed purple hat juggles small flames for village children on the green'
+    cast:
+    - LYRA@18
+    place: brightwater
+    mood: warm dusk, little flames
+    notes: her eyebrows long grown back
+  - art: 'medium shot: a small boy with spiky sandy hair chases an orange cat across the green'
+    cast:
+    - PIP
+    - MITTENS
+    place: brightwater
+    mood: dusk
+  - art: 'medium shot: the orange cat bites the boy''s finger; he yelps'
+    cast:
+    - PIP
+    - MITTENS
+    place: brightwater
+    mood: dusk
+    sfx: CHOMP
+  - art: 'wide shot: the young man and the young woman laugh together by the well'
+    cast:
+    - ARIN@19
+    - LYRA@18
+    place: brightwater
+    mood: warm dusk
+- layout: grid
+  panels:
+  - art: 'medium shot: an old woman with a white bun reads a letter by the fire in the long stone hall'
+    cast:
+    - MAREN
+    place: lamplighters_hall
+    mood: firelight
+    notes: the letter shows only scribble marks
+  - art: 'close-up: the old woman frowns'
+    cast:
+    - MAREN
+    place: lamplighters_hall
+    mood: firelight
+    say:
+    - 'MAREN@0.4: Lanterns going dark in his dreams again.'
+  - art: 'medium shot: the woman in the rust-red dress, a few grey strands in her hair, sets down two bowls of stew'
+    cast:
+    - MIRA
+    place: miras_house
+    mood: warm hearth light
+    notes: a few grey strands in her hair
+  - art: 'medium shot: the woman glances at a red leather book with a gold flame on a high shelf'
+    cast:
+    - MIRA
+    - GRIMOIRE
+    place: miras_house
+    mood: warm hearth light
+- layout: wide-2-2
+  panels:
+  - art: 'very wide shot: in the old dark forest, the hooded young woman walks toward the round clearing where the iron lantern burns orange'
+    cast:
+    - VESPER
+    - LANTERN
+    place: ember_clearing
+    mood: one orange flame against black and magenta
+  - art: 'medium shot: she lifts her crescent staff; glowing lime-green spores drift from it'
+    cast:
+    - VESPER
+    - CRESCENT-ROD
+    place: ember_clearing
+    mood: lime-green spore glow
+  - art: 'close-up: lime-green spores settle on the lantern''s glass'
+    cast:
+    - LANTERN
+    place: ember_clearing
+    mood: lime-green and orange
+  - art: 'medium shot: the hooded young woman, cold'
+    cast:
+    - VESPER
+    place: ember_clearing
+    mood: lime-green glow
+    say:
+    - 'VESPER@0.4: It has waited a thousand years. It can wait a little longer.'
+  - art: 'close-up: the orange flame shrinking under the spores'
+    cast:
+    - LANTERN
+    place: ember_clearing
+    mood: dying orange, lime green
+- layout: splash
+  panels:
+  - art: 'very wide shot: the round clearing as the iron lantern goes out, cold grey glass smothered in glowing lime-green spores, darkness rushing in from the trees'
+    cast:
+    - LANTERN
+    - NIGHT
+    place: ember_clearing
+    mood: lime-green spores, flat black
+    notes: the Ember Lantern dark
+    caption: For the first time in a thousand years, the Ember Lantern went out.
+- layout: wide-3-wide
+  panels:
+  - art: 'wide shot: a squat purple mushroom creature with a grumpy face pushes up out of the moss beside the dark lantern, lime spores puffing from it'
+    cast:
+    - GLOOMCAP
+    - LANTERN
+    place: ember_clearing
+    mood: lime-green glow
+  - art: 'medium shot: small pale-blue will-o-wisps rise from the forest floor'
+    cast:
+    - WISP
+    place: whisperwood
+    mood: pale blue glow
+  - art: 'medium shot: small round slimes and ragged bats creep out of the trees onto the road'
+    cast:
+    - ROAD-MONSTERS
+    place: road_lamps
+    mood: night
+    notes: roadside lamps dark, cold grey glass, no moths anywhere
+  - art: 'medium shot: in a barn, a cow turns away from a milk pail'
+    place: brightwater
+    mood: night, lantern light
+  - art: 'wide shot: the sky over the forest turns hollow black with a violet rim, seen from the village green'
+    cast:
+    - NIGHT
+    place: brightwater
+    mood: flat black with violet rim
+    notes: roadside lamps dark, cold grey glass, no moths anywhere
+- layout: wide-2
+  panels:
+  - art: 'wide shot: the young man looks up from the well at the black sky over the forest'
+    cast:
+    - ARIN@19
+    place: brightwater
+    mood: night, flat black sky with violet rim
+  - art: 'medium shot: the small boy with spiky sandy hair runs toward him across the green, pointing back at the forest'
+    cast:
+    - PIP
+    - ARIN@19
+    place: brightwater
+    mood: night
+  - art: 'close-up: the young man''s face, determined, a small flame lighting in his palm'
+    cast:
+    - ARIN@19
+    - LAMPLIGHTER-FLAME
+    place: brightwater
+    mood: one warm flame in darkness
+- layout: splash
+  panels:
+  - art: 'very wide shot: the village green at night, the young man with the red cape standing by the well facing the black sky over the forest, the small boy running up to him, the long stone hall lit behind them'
+    cast:
+    - ARIN@19
+    - PIP
+    place: brightwater
+    mood: night, flat black sky with violet rim, warm windows
+    notes: roadside lamps dark, cold grey glass, no moths anywhere
+    caption: And that is where your story begins.
+    say:
+    - 'PIP@0.6: Arin! Did you see the sky over Whisperwood?!'
+back:
+  type: ad
+  headline:
+  - NOW PLAY
+  - THE GAME!
+  burst:
+  - Free
+  - to play!
+  bullets:
+  - Relight the Ember Lantern.
+  - Find Selene.
+  - Plays in your browser.
+  tag: The story continues in Lanternfall.
+  cta: Play free
+  url: https://cptnope.itch.io/lanternfall
+  footer: Thank you for reading.

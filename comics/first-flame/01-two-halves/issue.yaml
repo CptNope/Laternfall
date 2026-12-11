@@ -107,7 +107,8 @@ pages:
         place: white_city
         mood: "deep blue night, the last warm glow of a fire bowl"
         caption: "Children who could not sleep, slept."
-      - art: "close-up: the younger brother pauses and smiles, the darkness resting its head against his ankle"
+      - art: "close-up of one person only: the younger brother alone, pausing with a small smile, a curl of darkness resting against his ankle like a cat, no other people in the panel"
+        pick: 4
         cast: [ORUN@young, NIGHT]
         place: white_city
         mood: "deep blue night, starlight on his face"
@@ -125,7 +126,8 @@ pages:
         place: white_city
         mood: "deep blue night, three small warm flames"
         caption: "A song for three voices, for nights that would not end."
-      - art: "medium shot: the three singers seen side by side, the first lifting her flame high like a sunrise, the second holding hers steady, the third lowering hers like a sunset"
+      - art: "medium shot: three different singers side by side, on the LEFT the keeper of the household lifting her fire bowl high like a sunrise, in the MIDDLE a stocky young man with short curly black hair and a maroon robe holding his steady, on the RIGHT a small white-haired old woman in ash grey lowering hers like a sunset"
+        pick: 4
         cast: [IONE@first]
         place: white_city
         mood: "deep blue night, warm flames at three heights"
@@ -191,17 +193,20 @@ pages:
   # ---------------------------------------------------------------- 8. The whisper
   - layout: stack-3
     panels:
-      - art: "wide shot: a round bare room at the top of a black tower, the younger brother sitting alone on a single high-backed throne, a silver crescent crown on his head that is clearly too big for him"
+      - art: "wide shot: a round bare room at the top of a black tower with exactly one person in it, the younger brother sitting alone on a single high-backed throne, a silver crescent crown on his head that is clearly too big for him, the rest of the room empty"
+        pick: 5
         cast: [ORUN@young]
         place: black_tower
         mood: "cold blue moonlight through one high window, deep shadow everywhere else"
         caption: "A king alone in a black tower, under a crown far too big for him."
-      - art: "close-up: the oversized silver crescent crown on his head, a faint violet glow in its metal, the shadows of the room leaning toward it"
+      - art: "close-up of one head only: the oversized silver crescent crown on the younger brother's head, cropped at his brow, a faint violet glow in its metal, the shadows of the room leaning toward it, no other people"
+        pick: 4
         cast: [ORUN@young, NIGHT]
         place: black_tower
         mood: "cold blue moonlight, a thin violet glow"
         say: ["CROWN~@0.5: ...all of it..."]
-      - art: "extreme close-up: the younger brother's face, and for one moment both his eyes are completely black with violet pinpricks"
+      - art: "a huge close-up portrait of one young man's face seen from the front, from his eyebrows to his chin, long black hair framing it, and for one moment both his eyes are completely black with violet pinpricks, a plain dark blue background"
+        avoid: several faces, multiple panels, comic page grid, split frames, second figure, full body, tower
         cast: [ORUN@young]
         place: black_tower
         mood: "cold blue light, flat black eyes, violet pinpricks"

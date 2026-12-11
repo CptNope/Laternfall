@@ -1,0 +1,17 @@
+{
+ "project": "comics/first-flame",
+ "items": [
+  {
+   "id": "pip",
+   "mode": "paint",
+   "kind": "character",
+   "takes": 3
+  },
+  {
+   "id": "mittens_kitten",
+   "mode": "paint",
+   "kind": "creature",
+   "takes": 3
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "project": "comics/first-flame",
+ "items": [
+  {
+   "id": "pip",
+   "mode": "use",
+   "take": 2,
+   "keep_existing": false
+  },
+  {
+   "id": "mittens_kitten",
+   "mode": "use",
+   "take": 1,
+   "keep_existing": false
+  }
+ ]
+}

@@ -90,6 +90,10 @@ characters:
   IVY: >-
     exactly one old woman, small, pale skin, grey-white hair in a bun, a lavender robe with a cream collar,
     a wooden whistle on a cord around her neck, holding up a lantern with pale moths circling it
+  PIP: >-
+    exactly one small boy of about nine, light tan skin, a gap-toothed grin, spiky sandy-brown hair, a mustard-yellow tunic with patched elbows, brown shorts, scuffed sandals
+  MITTENS@KITTEN: >-
+    exactly one half-grown orange tabby kitten with a white chin, green eyes, oversized paws and a crooked tail tip
   MITTENS: >-
     exactly one small orange tabby cat with a white chin, green eyes, a crooked tail tip and an expression
     of mild contempt
@@ -209,6 +213,7 @@ characters:
 
 # Added to the negative prompt of every panel the character is in.
 cast_avoid:
+  PIP: sword, armour, cape, hat
   ARIN@12: cape, sword, armour, gold trim on the tunic, adult proportions
   ARIN@19: helmet, beard, shield, a second weapon
   LYRA@11: witch hat, staff, dark-red hair (that's Selene's colour)

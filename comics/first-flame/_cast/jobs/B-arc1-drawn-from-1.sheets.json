@@ -2,6 +2,11 @@
  "project": "comics/first-flame",
  "items": [
   {
+   "id": "ozymar_young",
+   "mode": "use",
+   "take": 1
+  },
+  {
    "id": "ozymar_old",
    "takes": 3,
    "from_sheet": "ozymar_young",
