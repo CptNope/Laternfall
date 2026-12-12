@@ -773,6 +773,12 @@ async def main():
             await ev("MONSTERS.tide.hp = 30000")
             # --- surfacing ---
             await ev("Field.enter('deep', 23, 23, 'down')"); await press('ArrowDown', 1, 400); await press('Enter', 1, 300); await until_idle()
+            # the climb to the surface can still be fading when no script or menu is open: wait for it (slow CI runners)
+            for i in range(30):
+                if await ev("Field.map.id === 'world'"): break
+                if await ev("UI.stack.length > 0"): await press('Enter', 1, 200)
+                else: await pg.wait_for_timeout(200)
+            await until_idle()
             check(await ev("Field.map.id === 'world' && G.onShip && G.x === 46 && G.y === 48"), 'the bell line surfaces at the Shrine Deep')
             # --- the map screen in both views ---
             await ev("Field.enter('deep', 24, 14, 'down')")
