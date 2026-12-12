@@ -48,7 +48,9 @@ pages:
     - KESTREL@14
     place: undercity
     mood: candlelight
-  - art: 'medium shot: a heavy-set man with slicked grey hair, a sharp goatee and a dark armoured coat looms over the table'
+  - art: 'medium shot of one man alone: the guildmaster leans over the long table by himself, smiling coldly, no other people'
+    avoid: second man, two men, twin, bodyguard
+    pick: 4
     cast:
     - VANE
     place: undercity
@@ -110,7 +112,9 @@ pages:
     place: port_halden
     mood: fog grey, night
     caption: In Port Halden, a ship had not come home.
-  - art: 'medium shot: a broad bald priest with a short grey beard and a white robe rings a small brass hand bell on the pier'
+  - art: 'medium shot of one man alone: the priest stands by himself at the end of the pier ringing a small brass hand bell, no other people'
+    avoid: second priest, two men, twin, monk
+    pick: 5
     cast:
     - OSWIN@younger
     - OSWINS-BELL
@@ -126,6 +130,7 @@ pages:
 - layout: stack-3
   panels:
   - art: 'wide shot: the priest asleep in a small chapel room, a candle burning low'
+    pick: 3
     cast:
     - OSWIN@younger
     place: port_halden
@@ -136,7 +141,9 @@ pages:
     - NIGHT
     mood: faded memory, softer lines, muted colour, black and violet
     caption: That night, he dreamed of lanterns going dark.
-  - art: 'close-up: the priest wakes, sweating, in the candlelight'
+  - art: 'a huge close-up portrait of one bald bearded face, the priest waking with a start, sweat on his brow, lit by a candle, a plain dark background'
+    avoid: second figure, two men, full body, standing figure
+    pick: 5
     cast:
     - OSWIN@younger
     place: port_halden
@@ -144,6 +151,7 @@ pages:
 - layout: wide-2
   panels:
   - art: 'wide shot: the priest at a small desk, writing a letter by candlelight'
+    pick: 2
     cast:
     - OSWIN@younger
     place: port_halden

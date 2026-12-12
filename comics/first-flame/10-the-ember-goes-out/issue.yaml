@@ -32,7 +32,7 @@ pages:
     mood: amber dusk
     notes: roadside lamps dark, cold grey glass, no moths anywhere
     caption: Seven years later.
-  - art: 'medium shot: a young man with spiky chestnut hair and a red cape lights the lamp of the long stone hall with a small flame from his palm'
+  - art: 'medium shot of one man alone: the young lamplighter lights the lamp of the long stone hall himself with a small flame from his palm, no other people'
     cast:
     - ARIN@19
     - LAMPLIGHTER-FLAME
@@ -47,13 +47,13 @@ pages:
     notes: roadside lamps dark, cold grey glass, no moths anywhere
 - layout: wide-2-wide
   panels:
-  - art: 'wide shot: a young woman with long copper hair and a pointed purple hat juggles small flames for village children on the green'
+  - art: 'wide shot: the young flamecaller juggles small flames for village children on the green'
     cast:
     - LYRA@18
     place: brightwater
     mood: warm dusk, little flames
     notes: her eyebrows long grown back
-  - art: 'medium shot: a small boy with spiky sandy hair chases an orange cat across the green'
+  - art: 'medium shot: the little village boy chases an orange cat across the green'
     cast:
     - PIP
     - MITTENS
@@ -74,7 +74,7 @@ pages:
     mood: warm dusk
 - layout: grid
   panels:
-  - art: 'medium shot: an old woman with a white bun reads a letter by the fire in the long stone hall'
+  - art: 'medium shot of one woman alone: the village elder reads a letter by the fire in the long stone hall, no other people'
     cast:
     - MAREN
     place: lamplighters_hall
@@ -175,7 +175,7 @@ pages:
     - ARIN@19
     place: brightwater
     mood: night, flat black sky with violet rim
-  - art: 'medium shot: the small boy with spiky sandy hair runs toward him across the green, pointing back at the forest'
+  - art: 'medium shot: the little boy runs toward him across the green, pointing back at the forest'
     cast:
     - PIP
     - ARIN@19
@@ -189,7 +189,7 @@ pages:
     mood: one warm flame in darkness
 - layout: splash
   panels:
-  - art: 'very wide shot: the village green at night, the young man with the red cape standing by the well facing the black sky over the forest, the small boy running up to him, the long stone hall lit behind them'
+  - art: 'very wide shot: the village green at night, the young lamplighter standing by the well facing the black sky over the forest, the small boy running up to him, the long stone hall lit behind them'
     cast:
     - ARIN@19
     - PIP

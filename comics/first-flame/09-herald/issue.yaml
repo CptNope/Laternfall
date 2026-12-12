@@ -106,7 +106,9 @@ pages:
     - CRESCENT-ROD
     place: spire_top
     mood: black and magenta
-  - art: 'close-up: she pins a black crescent into her hair on her LEFT side; the silver one falls away'
+  - art: 'close-up of one woman alone: the hooded herald pins a black crescent into her hair on her LEFT side as a silver one falls away, no other people'
+    avoid: second woman, two women, twin, mirror, reflection
+    pick: 5
     cast:
     - VESPER
     place: spire_top

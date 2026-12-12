@@ -102,6 +102,7 @@ pages:
   panels:
   - art: 'wide shot, a memory, one man alone: the younger brother stands by himself in a round bare tower room, seen from behind, a crescent crown on his head, no other people anywhere'
     avoid: second figure, two men, hooded figure, mirror, reflection
+    pick: 6
     cast:
     - ORUN@young
     place: black_tower
