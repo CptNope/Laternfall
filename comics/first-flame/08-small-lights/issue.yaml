@@ -11,7 +11,9 @@ price: FREE
 style_extra: quiet farming kingdom, lived-in and worn, timber and thatch, iron and glass lamps
 negative_extra: gold domes, palm trees, sandals on villagers, armour on villagers
 cover:
-  art: a wiry teenage boy with a high black ponytail and a green hooded jacket picks a heavy lock with a fish bone in a candlelit tunnel, a bald grey-bearded priest ringing a bell on a foggy pier in an inset
+  art: the young thief kneels and picks a heavy lock with a fish bone in a candlelit tunnel; far behind him, through the tunnel mouth, the priest rings a bell on a foggy pier
+  avoid: title, logo, lettering, red letters, words, writing, inset frame, second boy
+  pick: 4
   cast:
   - KESTREL@14
   - OSWIN@younger

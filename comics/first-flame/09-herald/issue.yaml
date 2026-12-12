@@ -38,7 +38,9 @@ pages:
     - HOLLOW@shadow
     place: void
     mood: black, violet pinpricks
-  - art: 'close-up: the girl, afraid but listening'
+  - art: 'close-up: the girl, afraid but listening, alone on pure black emptiness, no buildings, no ground, no sky, nothing else anywhere'
+    avoid: buildings, houses, street, village, lamps, windows, doors, ground, trees, sky, moon
+    pick: 5
     cast:
     - SELENE@15
     place: void
@@ -53,18 +55,24 @@ pages:
     - SELENE@15
     place: void
     mood: black, violet rim
-  - art: 'medium shot: the girl raises her hand and a bolt of black shadow leaps from it'
+  - art: 'medium shot: the girl raises her hand and a bolt of black shadow leaps from it, alone on pure black emptiness, no buildings, no ground, no sky, nothing else anywhere'
+    avoid: buildings, houses, street, village, lamps, windows, doors, ground, trees, sky, moon
+    pick: 6
     cast:
     - SELENE@15
     place: void
     mood: black and violet
     sfx: SHHK
-  - art: 'medium shot: the girl hushes a small light into darkness with a finger to her lips'
+  - art: 'medium shot: the girl hushes a small light into darkness with a finger to her lips, alone on pure black emptiness, no buildings, no ground, no sky, nothing else anywhere'
+    avoid: buildings, houses, street, village, lamps, windows, doors, ground, trees, sky, moon
+    pick: 5
     cast:
     - SELENE@15
     place: void
     mood: black
-  - art: 'close-up: the girl, older now, eyes tired'
+  - art: 'close-up: the girl, older now, eyes tired, alone on pure black emptiness, no buildings, no ground, no sky, nothing else anywhere'
+    avoid: buildings, houses, street, village, lamps, windows, doors, ground, trees, sky, moon
+    pick: 5
     cast:
     - SELENE@15
     place: void
@@ -72,13 +80,17 @@ pages:
     caption: Each year he promised her mother back.
 - layout: stack-3
   panels:
-  - art: 'wide shot: the girl alone in the dark, practising, her shadow spell bending back on itself into a ring'
+  - art: 'wide shot: the girl alone in the dark, practising, her shadow spell bending back on itself into a ring, alone on pure black emptiness, no buildings, no ground, no sky, nothing else anywhere'
+    avoid: buildings, houses, street, village, lamps, windows, doors, ground, trees, sky, moon
+    pick: 4
     cast:
     - SELENE@15
     place: void
     mood: black, faint magenta
     caption: Each year, a little more of Selene went.
-  - art: 'medium shot: she hides the ring of light in her cupped hands, glancing behind her'
+  - art: 'medium shot: the girl hides the ring of light in her cupped hands, glancing behind her, alone on pure black emptiness, no buildings, no ground, no sky, nothing else anywhere'
+    avoid: buildings, houses, street, village, lamps, windows, doors, ground, trees, sky, moon
+    pick: 5
     cast:
     - SELENE@15
     place: void
