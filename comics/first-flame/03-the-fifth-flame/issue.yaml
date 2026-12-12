@@ -147,6 +147,7 @@ pages:
 - layout: stack-3
   panels:
   - art: 'wide shot of one man alone: the bearded king in the sun crown sits by himself in a small rowing boat on dark water, looking down at a pinch of grey ash in his open palm, under the stars, no other people anywhere'
+    pick: 4
     avoid: old man, white-haired man, boatman, second man, two men
     cast:
     - OZYMAR@young
@@ -157,6 +158,7 @@ pages:
     mood: faint warm glow in grey ash
     caption: In the ash, he saw the shape of a cage.
   - art: 'wide shot of one man alone: the bearded king in the sun crown, sleeves pushed up, swings a hammer down onto a bar of iron on an anvil with his own hands in a fire-lit forge, sparks flying, no other people anywhere'
+    pick: 6
     avoid: blacksmith, second man, two men, onlooker, apron
     cast:
     - OZYMAR@young
