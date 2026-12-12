@@ -25,6 +25,7 @@ function artResetCache() {
   const maps = [typeof Field !== 'undefined' && Field.map, ...Object.values((typeof G !== 'undefined' && G.maps) || {})];
   for (const m of maps) if (m && typeof m === 'object') delete m.noCache;
 }
+const ART_BASE = ART_INDEX.base || '';   // '' beside the game; a modded build in build/ finds the art in '../'
 const ART = {
   look: /[?&]art=off\b/.test(location.search) ? 'vector' : /[?&]hd=0\b/.test(location.search) ? 'pixel' : /[?&]hd=1\b/.test(location.search) ? 'hd' : (CFG.look || 'hd'),
   get on() { return this.look !== 'vector' && this.ok !== false; },
@@ -33,7 +34,7 @@ const ART = {
   files: new Set(ART_INDEX.files), anims: ART_INDEX.anims, audio: new Set(ART_INDEX.audio), hdSet: new Set(ART_INDEX.hd),
   imgs: {}, hdImgs: {}, bufs: {}, decoding: {}, bust: {},
   blank: (() => { const c = document.createElement('canvas'); c.width = c.height = 1; return c; })(),
-  url(rel) { return ART_LOCAL[rel] || 'assets/' + rel + (this.bust[rel] ? '?v=' + this.bust[rel] : ''); },
+  url(rel) { return ART_LOCAL[rel] || ART_BASE + 'assets/' + rel + (this.bust[rel] ? '?v=' + this.bust[rel] : ''); },
   img(path, g) {
     if (!this.files.has(path) || this.ok === false) return null;
     if (this.hd && this.hdSet.has(path)) {
@@ -86,7 +87,7 @@ const ART = {
   const probe = new Image();
   probe.onload = () => { ART.ok = true; if (ART.on) ART.preload(); artResetCache(); };
   probe.onerror = () => { ART.ok = false; };
-  probe.src = 'assets/' + (ART_INDEX.files.includes('backgrounds/title.png') ? 'backgrounds/title.png' : ART_INDEX.files[0]);
+  probe.src = ART_BASE + 'assets/' + (ART_INDEX.files.includes('backgrounds/title.png') ? 'backgrounds/title.png' : ART_INDEX.files[0]);
 })();
 // a picture's size in game pixels (an HD picture is 4x its pixel version)
 const iw = im => im.naturalWidth / (im.hdf || 1), ih = im => im.naturalHeight / (im.hdf || 1);
@@ -627,7 +628,7 @@ function artBuffer(id) {
   if (!a.ac || ART.ok === false || location.protocol === 'file:' || !ART.audio.has(id)) return null;
   if (ART.bufs[id]) return ART.bufs[id];
   if (!ART.decoding[id]) {
-    ART.decoding[id] = fetch('audio/' + id + '.mp3').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => a.ac.decodeAudioData(b)).then(buf => {
+    ART.decoding[id] = fetch(ART_BASE + 'audio/' + id + '.mp3').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => a.ac.decodeAudioData(b)).then(buf => {
       ART.bufs[id] = buf;
       if (id === 'music_' + a.curName && ART.on) a.play(a.curName, true);   // swap the synth for the real track
     }).catch(e => { if (!ART.audioWarned) { ART.audioWarned = true; console.warn('art pack: recorded sound unavailable here, using the synth', id, e && e.message); } });

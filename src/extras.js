@@ -47,7 +47,7 @@ async function openArtEditor() {
   const el = overlayBox(`<div style="display:flex;align-items:center;gap:10px;padding:6px 10px;background:#0e1430;border-bottom:1px solid #2a2f5a">
     <b style="font-family:Georgia,serif;color:#f0c870">Art editor</b><span style="opacity:.7">Fixes show in the game as soon as you close this.</span>
     <span style="flex:1"></span><button data-x style="${overlayBtn}">Back to the game (Esc)</button></div>
-    <iframe src="editor.html" style="flex:1;border:0;width:100%;background:#070a1a"></iframe>`);
+    <iframe src="${ART_BASE}editor.html" style="flex:1;border:0;width:100%;background:#070a1a"></iframe>`);
   const onMsg = e => { if (e.origin === location.origin && e.data && e.data.lfArt && typeof e.data.rel === 'string') changed.add(e.data.rel); };
   window.addEventListener('message', onMsg);
   el.querySelector('[data-x]').onclick = () => Overlay.close();
@@ -76,9 +76,9 @@ async function openComic(start = 0) {
   const name = n => n.startsWith('cover') ? tl('Cover') : n.startsWith('back') ? tl('Back cover') : tl`Page ${parseInt(n.replace(/\D/g, ''), 10)}`;
   const show = () => {
     const c = issues[ii];
-    img.src = `${c.dir}/${c.pages[pi]}`; sel.value = ii;
+    img.src = `${ART_BASE}${c.dir}/${c.pages[pi]}`; sel.value = ii;
     $('[data-n]').textContent = `${name(c.pages[pi])} · ${pi + 1}/${c.pages.length}`;
-    const next = c.pages[pi + 1] ? `${c.dir}/${c.pages[pi + 1]}` : issues[ii + 1] && `${issues[ii + 1].dir}/${issues[ii + 1].pages[0]}`;
+    const next = c.pages[pi + 1] ? `${ART_BASE}${c.dir}/${c.pages[pi + 1]}` : issues[ii + 1] && `${ART_BASE}${issues[ii + 1].dir}/${issues[ii + 1].pages[0]}`;
     if (next) new Image().src = next;   // the next page loads while you read
     try { localStorage.setItem('lanternfall_comic_place', JSON.stringify([ii, pi])); } catch (e) { }
   };

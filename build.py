@@ -103,6 +103,12 @@ def art_index():
         comics.append({'dir': rel(issue, root), 'series': issue.parent.parent.name, 'title': m.group(1) if m else issue.parent.name, 'pages': sorted(pages, key=order)})
     return {'files': files, 'hd': hd, 'anims': anims, 'audio': audio, 'comics': comics}
 ART=art_index()
+# a modded build goes elsewhere (build/ by default): it finds the art through a path back to this folder
+if MODDED:
+    import os
+    _out=pathlib.Path(ARGS.out).resolve() if ARGS.out else root/'build'/'lanternfall-modded.html'
+    ART['base']=pathlib.Path(os.path.relpath(root, _out.parent)).as_posix().rstrip('/')+'/'
+    if ART['base']=='./': ART['base']=''
 ARTJS=pathlib.Path(tempfile.gettempdir())/'lanternfall_artindex.js'
 ARTJS.write_text('// ART_INDEX: written by build.py from assets/, audio/ and comics/. Run the build after adding art.\nconst ART_INDEX = '+json.dumps(ART, separators=(',', ':')).replace('</', '<\\/')+';\n')
 def sources():
