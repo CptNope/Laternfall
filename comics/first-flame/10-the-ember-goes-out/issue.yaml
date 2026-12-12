@@ -142,7 +142,9 @@ pages:
     caption: For the first time in a thousand years, the Ember Lantern went out.
 - layout: wide-3-wide
   panels:
-  - art: 'wide shot: a squat purple mushroom creature with a grumpy face pushes up out of the moss beside the dark lantern, lime spores puffing from it'
+  - art: 'wide shot: a single mushroom creature, only one, pushes up out of the moss beside the dark lantern by itself, lime spores puffing from it'
+    avoid: two mushrooms, second mushroom creature, mushroom pair, twin
+    pick: 4
     cast:
     - GLOOMCAP
     - LANTERN
