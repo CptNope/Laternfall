@@ -78,8 +78,10 @@ pages:
     - SUN-SEAL
     place: desert_capital
     mood: warm lamplight
-  - art: 'close-up: the round gold sun-shaped seal in her hands'
+  - art: 'close-up: the tall woman in teal holds the round gold sun-shaped seal in both hands, her face lit gold above it'
+    pick: 5
     cast:
+    - SULTANA@first
     - SUN-SEAL
     mood: warm gold light
   - art: 'medium shot: she bows her head'
@@ -98,7 +100,8 @@ pages:
     - 'OZYMAR@0.3: Only a lamplighter.'
 - layout: stack-2
   panels:
-  - art: 'wide shot, a memory: the younger brother alone in a round tower room, his back turned, a crescent crown on his head'
+  - art: 'wide shot, a memory, one man alone: the younger brother stands by himself in a round bare tower room, seen from behind, a crescent crown on his head, no other people anywhere'
+    avoid: second figure, two men, hooded figure, mirror, reflection
     cast:
     - ORUN@young
     place: black_tower
@@ -155,8 +158,10 @@ pages:
     caption: The cage held.
 - layout: splash
   panels:
-  - art: 'wide shot: a gloved hand with a long wooden pole and a brass hook lights a small iron lamp on a post in a timber-and-thatch village at dusk'
+  - art: 'wide shot: the tall lamplighter in his long dark-blue coat reaches up with a long wooden pole and a brass hook to light a small iron lamp on a post in a timber-and-thatch village at dusk'
+    pick: 6
     cast:
+    - DAVIN
     - DAVINS-POLE
     - ROADSIDE-LAMP
     place: brightwater
