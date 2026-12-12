@@ -28,7 +28,7 @@ How the engine works, for anyone reading or changing the code. It covers how the
 
 | Constraint | Consequence |
 | --- | --- |
-| No asset files | All art is Canvas 2D paths (`art.js`), and all sound is oscillators and noise (`core.js`). |
+| No asset files needed | All art is Canvas 2D paths (`art.js`), and all sound is oscillators and noise (`core.js`). The optional art pack (`artpack.js`, 2.6) draws pictures from `assets/` and plays `audio/` where they exist, and falls back to those everywhere else. |
 | Runs from `file://` | No modules, no `fetch`, no workers. The scripts are concatenated into one inline `<script>`. |
 | One global scope | Files share top-level `const`s and functions, so load order matters (see [Modules](#modules)). |
 | 640×480 logical canvas | Drawing code uses fixed coordinates; `resize()` scales the canvas to fit the window at full device-pixel sharpness. |

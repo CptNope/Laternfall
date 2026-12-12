@@ -2,3 +2,4 @@ playtest-shots/
 __pycache__/
 dist/
 build/
+.art-originals/

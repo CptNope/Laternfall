@@ -46,7 +46,9 @@ jobs:
         shell: bash
         run: |
           mkdir -p dist
-          cp index.html manifest.webmanifest dist/
+          cp index.html manifest.webmanifest editor.html art-index.js dist/
+          cp -r assets audio dist/
+          mkdir -p dist/comics && cp -r comics/first-flame dist/comics/   # the game reads only the pages/ folders
           cp -r icons dist/
           npx --yes @tauri-apps/cli@2 icon icons/icon-1024.png -o src-tauri/icons
 

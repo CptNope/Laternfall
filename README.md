@@ -7,10 +7,12 @@
 [![Latest release](https://img.shields.io/github/v/release/CptNope/Laternfall?color=e8c24a&label=release)](https://github.com/CptNope/Laternfall/releases/latest)
 [![Play-test](https://github.com/CptNope/Laternfall/actions/workflows/playtest.yml/badge.svg)](https://github.com/CptNope/Laternfall/actions/workflows/playtest.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-3a8fd0)](LICENSE)
-![No asset files](https://img.shields.io/badge/assets-0%20files-7b3fa8)
+![Vector or art pack](https://img.shields.io/badge/art-vector%20%2B%20art%20pack-7b3fa8)
 ![Runs offline](https://img.shields.io/badge/runs-from%20one%20HTML%20file-2f6b4a)
 
-A classic 16-bit-style JRPG where **every pixel and every note is generated in code**. There are no image files, sprites or audio samples. Characters, monsters, tiles, buildings, interiors, spell effects and the chiptune soundtrack are all drawn and played at runtime with Canvas 2D paths and the Web Audio API.
+A classic 16-bit-style JRPG where **every pixel and every note is generated in code**. Characters, monsters, tiles, buildings, interiors, spell effects and the chiptune soundtrack are all drawn and played at runtime with Canvas 2D paths and the Web Audio API, so `index.html` plays entirely on its own.
+
+Since 2.6 it also comes with an **[art pack](#the-art-pack-the-comic-and-the-art-editor)**: every character, monster, background, tile and prop repainted, a recorded score and sound set, all made locally in ComfyUI. Play in full resolution, pixel art or the original vector look, read **_The First Flame_**, the ten-issue prequel comic, and fix any picture in the built-in **art editor**.
 
 ![Title screen](docs/screenshots/title.png)
 
@@ -35,6 +37,7 @@ A classic 16-bit-style JRPG where **every pixel and every note is generated in c
 - [The world](#the-world)
 - [Side quests and the Arena](#side-quests-and-the-arena)
 - [Screenshots](#screenshots)
+- [The art pack, the comic and the art editor](#the-art-pack-the-comic-and-the-art-editor)
 - [How it's made](#how-its-made)
 - [Documentation](#documentation)
 - [What's next](#whats-next)
@@ -326,6 +329,22 @@ Every opponent, reward and requirement is in the [game guide](docs/GAME_GUIDE.md
 | ![Fishing](docs/screenshots/fishing.png) | |
 
 ---
+
+## The art pack, the comic and the art editor
+
+New in 2.6. Each one is in the game, under **Extras** on the title screen.
+
+| | |
+| --- | --- |
+| **Three looks** | **Full resolution** (the default), **pixel art** or the original **vector** drawing and synth music. Change it under Extras, in Config → Art, or while playing: **F8** turns the vector look on and off and **F9** switches between pixel art and full resolution. Anything without a picture keeps its vector drawing. |
+| **The First Flame** | The prequel comic, ten issues of ten pages, in a reader over the game: arrow keys, a tap or a gamepad turn the pages, and it remembers where you stopped. |
+| **Art editor** | Clean up and redraw any picture or animation: a pencil, a fill and a picker, removal of the white edge pixels left by the background cut-out (one picture or a whole list at once), animation frames with onion skin, and separate settings for pixel and full-resolution pictures. Fixes show in the game as soon as you close the editor. |
+
+**Where fixes are kept.** On GitHub Pages (or any web server) the editor keeps your fixes **in your browser**, and the game there uses them. **Export edits** downloads them as a zip laid out like `assets/`. To save straight into the repo instead, run `python3 tools/art_server.py`: it serves the game with the editor writing into `assets/` (originals kept in `.art-originals/` for Revert). Commit the changes and run `python3 build.py`.
+
+**Files.** The pictures are in `assets/` (pixel art as PNG, full resolution in `assets/hd/` as WebP), the music and sound in `audio/`, the comic pages in `comics/first-flame/*/pages/`. `build.py` lists what exists in the game (`ART_INDEX`) and in `art-index.js` for the editor, so adding a file and rebuilding is all it takes. How they were made is in [`tools/art-pipeline/`](tools/art-pipeline/README.md). Opened as a single file with no folders beside it, the game plays in the vector look; opened straight from disk, music and sound stay synth, because browsers won't let a page read files beside it.
+
+**itch.io.** The browser upload takes at most 1,000 files, and the art, sound and comic pages are about 1,600, so the itch page keeps the single-file game until they're packed into fewer files.
 
 ## How it's made
 
