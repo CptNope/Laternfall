@@ -779,6 +779,7 @@ async def main():
                 if await ev("UI.stack.length > 0"): await press('Enter', 1, 200)
                 else: await pg.wait_for_timeout(200)
             await until_idle()
+            print('   surfacing state:', await ev("JSON.stringify({map: Field.map.id, ship: G.onShip, x: G.x, y: G.y, ui: UI.stack.map(c => c.constructor.name), msg: !!(G.scene && G.scene.msg)})"))
             check(await ev("Field.map.id === 'world' && G.onShip && G.x === 46 && G.y === 48"), 'the bell line surfaces at the Shrine Deep')
             # --- the map screen in both views ---
             await ev("Field.enter('deep', 24, 14, 'down')")
