@@ -194,6 +194,7 @@ async function configMenu() {
       { label: tl('Auto-save'), right: CFG.autosave !== false ? tl('On') : tl('Off'), act: () => { CFG.autosave = CFG.autosave === false; saveCfg(); }, help: tl('Save to the Auto slot whenever you enter a town or dungeon.') },
       { label: tl('Large text'), right: CFG.bigText ? tl('On') : tl('Off'), act: () => toggle('bigText'), help: tl('Bigger dialogue text.') },
       { label: tl('High contrast'), right: CFG.contrast ? tl('On') : tl('Off'), act: () => toggle('contrast'), help: tl('Solid black windows with bright borders.') },
+      { label: tl('Art'), right: ART.lookLabel(), disabled: ART.ok === false, act: d => cycleLook(d), help: ART.ok === false ? tl('The art folder isn\'t beside the game, so it plays in the original vector look.') : tl('Full resolution, pixel art or the original vector drawing and synth (F8, F9).') },
       { label: tl('Controls…'), right: '', help: tl('Change which keys do what.') },
       { label: tl('Language'), right: (languages().find(l => l[0] === LANG) || ['', 'English'])[1], help: tl('The language of the game. Changing it restarts the game.') },
       { label: tl('Encounters'), right: !G.flags.ending ? '—' : CFG.noEnc ? tl('Off') : tl('On'), disabled: !G.flags.ending, act: () => toggle('noEnc'), help: G.flags.ending ? tl('Turn random battles off for exploring. Bosses still fight.') : tl('Unlocked after you finish the story.') },

@@ -17,7 +17,7 @@ MODDED=bool(ARGS.mod)
 # Source files in load order. They share one global scope, so a file may only use, at load time,
 # names declared in files before it (tools/load_check.js checks this). 'folder/*' takes every
 # .js file in that folder, sorted: each one registers itself (a monster family, a battle background).
-order=['lang','i18n','core','content','data','art','monsters/*','backgrounds/*','deep_art','maps','party','field','tilecache','interior','battle','menu','crafts','hearts','deep','platform','living','cards','heist','home','guests','alchemy','verses','editor','story','endless']
+order=['lang','i18n','core','content','data','art','monsters/*','backgrounds/*','deep_art','maps','party','field','tilecache','interior','battle','menu','crafts','hearts','deep','platform','living','cards','heist','home','guests','alchemy','verses','editor','story','endless','artindex','artpack','extras']
 
 # ---- content/*.json (2.0, EN-1): checked by tools/content.js, then written into the game as JS ----
 import tempfile
@@ -77,11 +77,40 @@ CONTENT=pathlib.Path(tempfile.gettempdir())/'lanternfall_content.js'
 CONTENT.write_text(content_js(merged))
 LANGJS=pathlib.Path(tempfile.gettempdir())/'lanternfall_lang.js'
 LANGJS.write_text(lang_js())
+# ---- the art pack (2.6): what pictures, animations, sounds and comic pages exist beside the game ----
+# Written into the game as ART_INDEX, and to art-index.js for the art editor. Paths are relative to assets/.
+import re
+def art_index():
+    A=root/'assets'
+    rel=lambda p, base: p.relative_to(base).as_posix()
+    files=sorted(rel(p, A) for p in A.rglob('*.png') if not rel(p, A).startswith('hd/'))
+    hd=sorted(rel(p, A/'hd')[:-5]+'.png' for p in (A/'hd').rglob('*.webp')) if (A/'hd').is_dir() else []
+    fs=set(files); anims={}
+    strips=[rel(p, A) for p in A.rglob('*.json') if not rel(p, A).startswith('hd/') and ('/anim/' in rel(p, A) or p.name.endswith('-anim.json'))]
+    strips.sort(key=lambda r: (1 if '/anim/' in r else 0, r.rsplit('/', 1)[-1]))
+    for r in strips:   # an animation strip: <name>-anim.json or anim/<name>.json beside its .png
+        png=r[:-5]+'.png'; cat={'monsters': 'mon', 'props': 'prop', 'deep': 'deep'}.get(r.split('/')[1] if r.count('/') else '')
+        if png not in fs or not cat: continue
+        name=re.sub(r'_v\d+$', '', re.sub(r'-anim$', '', r.rsplit('/', 1)[-1][:-5]))
+        anims[f'{cat}_{name}']={'file': png, 'frames': json.loads((A/r).read_text()).get('frames', 3)}
+    audio=sorted(p.stem for p in (root/'audio').glob('*.mp3')) if (root/'audio').is_dir() else []
+    comics=[]   # finished comic issues: comics/<series>/<issue>/pages/*.webp, titled from issue.yaml
+    for issue in sorted((root/'comics').glob('*/*/pages')):
+        pages=sorted(p.name for p in issue.glob('*.webp'))
+        order=lambda n: (0 if n.startswith('cover') else 2 if n.startswith('back') else 1, n)
+        y=(issue.parent/'issue.yaml').read_text() if (issue.parent/'issue.yaml').exists() else ''
+        m=re.search(r'^title:\s*["\']?(.+?)["\']?\s*$', y, re.M)
+        comics.append({'dir': rel(issue, root), 'series': issue.parent.parent.name, 'title': m.group(1) if m else issue.parent.name, 'pages': sorted(pages, key=order)})
+    return {'files': files, 'hd': hd, 'anims': anims, 'audio': audio, 'comics': comics}
+ART=art_index()
+ARTJS=pathlib.Path(tempfile.gettempdir())/'lanternfall_artindex.js'
+ARTJS.write_text('// ART_INDEX: written by build.py from assets/, audio/ and comics/. Run the build after adding art.\nconst ART_INDEX = '+json.dumps(ART, separators=(',', ':')).replace('</', '<\\/')+';\n')
 def sources():
     out=[]
     for n in order:
         if n=='content': out.append(CONTENT); continue
         if n=='lang': out.append(LANGJS); continue
+        if n=='artindex': out.append(ARTJS); continue
         out += sorted((root/'src').glob(n+'.js')) if n.endswith('*') else [root/'src'/f'{n}.js']
     return out+MOD_SRC   # a mod's code loads last: it can use anything the game defines
 js='\n'.join(p.read_text() for p in sources())
@@ -134,7 +163,10 @@ if MODDED:
     import re
     html=re.sub(r'<link rel="(?:manifest|icon|apple-touch-icon)"[^>]*>\n', '', html)
     OUT.parent.mkdir(parents=True, exist_ok=True); OUT.write_text(html)
-else: (root/'index.html').write_text(html)
+else:
+    (root/'index.html').write_text(html)
+    # the art editor (editor.html) reads the same list
+    (root/'art-index.js').write_text('// Written by build.py from assets/, audio/ and comics/. Read by editor.html.\nwindow.ART_INDEX = '+json.dumps(ART, separators=(',', ':'))+';\n')
 
 # ---- load-order check: run the joined script once in node, as a browser would on page load ----
 if shutil.which('node'):
@@ -158,19 +190,28 @@ manifest={
            {'src':'icons/icon-maskable-512.png','sizes':'512x512','type':'image/png','purpose':'maskable'}]
 }
 (root/'manifest.webmanifest').write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n')
-version=hashlib.sha256((html+''.join(icons)).encode()).hexdigest()[:12]
-files=['./','./index.html','./manifest.webmanifest']+[f'./icons/{n}' for n in icons]
+version=hashlib.sha256((html+''.join(icons)+(root/'editor.html').read_text()).encode()).hexdigest()[:12]
+art_version=hashlib.sha256(json.dumps(ART).encode()+b''.join(sorted(str(p.stat().st_size).encode()+p.relative_to(root).as_posix().encode() for d in ('assets','audio','comics') for p in (root/d).rglob('*') if p.is_file()))).hexdigest()[:8]
+files=['./','./index.html','./manifest.webmanifest','./editor.html','./art-index.js']+[f'./icons/{n}' for n in icons]
 sw=f'''// Generated by build.py — do not edit. Cache version changes whenever index.html changes.
 const CACHE = 'lanternfall-{version}';
+const MEDIA = 'lfmedia-{art_version}';   // changes only when the art, sound or comic files change
 const FILES = {json.dumps(files)};
 self.addEventListener('install', e => {{ e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); }});
-self.addEventListener('activate', e => {{ e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('lanternfall-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); }});
+self.addEventListener('activate', e => {{ e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => (k.startsWith('lanternfall-') && k !== CACHE) || (k.startsWith('lfmedia-') && k !== MEDIA)).map(k => caches.delete(k)))).then(() => self.clients.claim())); }});
 self.addEventListener('fetch', e => {{
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   // the page: network first, so a new version arrives as soon as you're online; the cache when offline
   if (req.mode === 'navigate') {{
     e.respondWith(fetch(req).then(r => {{ const copy = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return r; }}).catch(() => caches.match('./index.html')));
+    return;
+  }}
+  // pictures, music and comic pages (2.6): kept once fetched, in a cache that survives new versions,
+  // so whatever you've seen plays offline. A changed picture gets a new ?v= (the art editor) or a new build.
+  const path = new URL(req.url).pathname;
+  if (/\\/(assets|audio|comics)\\//.test(path)) {{
+    e.respondWith(caches.open(MEDIA).then(c => c.match(req).then(r => r || fetch(req).then(res => {{ if (res.ok) c.put(req, res.clone()); return res; }}))));
     return;
   }}
   e.respondWith(caches.match(req).then(r => r || fetch(req)));

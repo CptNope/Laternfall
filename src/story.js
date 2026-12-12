@@ -1072,10 +1072,10 @@ async function titleMenu() {
     const ngSlots = ALL_SLOTS.filter(s => { const d = readSlot(s); return d && d.flags && d.flags.ending; });
     const latest = latestSlot(), ls = latest && slotSummary(latest);
     const items = [{ label: tl('New Game') }, { label: tl('Continue'), disabled: !latest }, { label: tl('Load Game'), disabled: !latest }, { label: tl('New Game+'), disabled: !ngSlots.length }, { label: Audio_.muted ? tl('Sound: Off') : tl('Sound: On') },
-      { label: tl`Trophies  ${Trophies.count()}/${TROPHIES.length}` }, { label: tl('Transfer saves') }, { label: tl('Install'), disabled: isInstalled() }];
+      { label: tl`Trophies  ${Trophies.count()}/${TROPHIES.length}` }, { label: tl('Transfer saves') }, { label: tl('Extras') }, { label: tl('Install'), disabled: isInstalled() }];
     const helps = [tl('Begin a new journey.'), ls ? `${ls.place} · ${ls.chapter} · ${ls.time}` : tl('No saved journey yet.'), tl('Choose a save slot.'), ngSlots.length ? tl('Keep your levels, gear and items. Enemies grow stronger.') : tl('Finish the story to unlock New Game+.'), tl('Toggle music and sound (or press M).'),
-      tl('Achievements, shared by every save.'), tl('Move your saves to another browser or device.'), isInstalled() ? tl('Already running as an app.') : tl('Install Lanternfall as an app that plays offline.')];
-    const k = await listMenu({ x: W / 2 - 100, y: 176, w: 200, rows: 8, items, cancel: false, index: idx, help: i => helps[i], helpY: H - 44 });
+      tl('Achievements, shared by every save.'), tl('Move your saves to another browser or device.'), tl('The art look, the prequel comic and the art editor.'), isInstalled() ? tl('Already running as an app.') : tl('Install Lanternfall as an app that plays offline.')];
+    const k = await listMenu({ x: W / 2 - 100, y: 170, w: 200, rows: 9, items, cancel: false, index: idx, help: i => helps[i], helpY: H - 44 });
     idx = k;
     if (k === 0) { const hollow = await pickMode(); if (hollow !== null) { await newGame(null, hollow); return; } }
     if (k === 1 && await resumeFrom(latest)) return;
@@ -1084,7 +1084,8 @@ async function titleMenu() {
     if (k === 4) Audio_.toggleMute();
     if (k === 5) await trophyRoom();
     if (k === 6) await transferMenu();
-    if (k === 7) await installApp();
+    if (k === 7) await extrasMenu();
+    if (k === 8) await installApp();
   }
 }
 async function resumeFrom(slot) {

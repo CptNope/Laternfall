@@ -54,6 +54,18 @@ xychart-beta
 
 Two milestones are waiting for a release: **2.4 · *Guests*** (#30) and **2.5 · *Alchemy and Bram's verses***. They can ship together as 2.4.0, or as 2.4.0 and 2.5.0 (see the roadmap: [2.4](ROADMAP.md#24--guests), [2.5](ROADMAP.md#25--alchemy-and-brams-verses)).
 
+### Added in 2.6 · *The art pack and The First Flame*
+- **The art pack** (new `src/artpack.js`): 731 pictures (every party member and named character with walk sheets, battle poses and portraits, 16 kinds of townsfolk, all 94 monsters, 34 of them animated, 18 battle backgrounds, world and town tiles with blended edges, forests and mountain ranges, buildings, interiors and furniture, props, cards and the painted world map), 620 of them also at full resolution, plus 25 recorded music tracks, 7 jingles and 71 sound effects. All made locally in ComfyUI (`tools/art-pipeline/`).
+- **Three looks**: full resolution (default), pixel art and the original vector. Extras on the title screen, Config → Art, F8 and F9. The choice is kept with your settings. Anything without a picture keeps its vector drawing, and `index.html` on its own still plays in vector.
+- **Extras** on the title screen (new `src/extras.js`), with the look, the comic and the art editor.
+- **_The First Flame_**, the prequel comic: ten finished issues (100 pages, `comics/first-flame/*/pages/`) in a reader over the game. Keys, taps and a gamepad turn pages; it remembers your place.
+- **The art editor** (`editor.html`), opened over the game from Extras: pencil, fill, picker, a fringe brush and automatic removal of white cut-out edges (single pictures or a whole list), animation frames with onion skin, pixel and full-resolution pictures. Fixes are kept in the browser and show in the game at once, and export as a zip; `tools/art_server.py` saves them straight into `assets/` instead.
+- The service worker keeps pictures, sounds and comic pages once fetched, so what you've seen plays offline. Desktop builds include the art, sound and comic.
+- `art` play-test scenario (15 checks), in CI.
+
+### Fixed in 2.6
+- After switching looks, maps the tile cache had given up on are cached again.
+
 ### Added in 2.5
 - **The alchemy bench** (new `src/alchemy.js`), Corwin's fifth upgrade for Arin's house (800 G, once you've brought home a forge material). Twelve recipes turn spare forge materials and fish into consumables, with no gold: Ember, Frost and Dusk Flasks (320 elemental damage to all foes), Star Bombs, a Golden Draught (the party's HP) and a Pearl Draught (the party's MP), Elixirs and Megalixirs, Hi-Potions, Hi-Ethers, Phoenix Plumes and Remedies. A recipe shows once you hold its first ingredient.
 - **Old Bram's verses** (new `src/verses.js`). After a Lantern is relit, a scrap of the old rhyme lies beside it on the dungeon's last floor: seven verses, Ember to Night. Bring them to Old Bram and he sings each one. With all seven he sings the whole rhyme, which becomes **the title-screen song** (a new track, *The Lantern Rhyme*) on this device, and joins the music box. A quest-log entry tracks them.

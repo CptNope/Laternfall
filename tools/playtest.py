@@ -18,7 +18,7 @@ from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PATH = str(pathlib.Path(sys.argv[1]).resolve()) if len(sys.argv) > 1 else str(ROOT / 'index.html')
 OUT = sys.argv[2] if len(sys.argv) > 2 else str(ROOT / 'playtest-shots')
-SCEN = sys.argv[3:] or ['chapter', 'orun', 'systems', 'newgame', 'comfort', 'hearts', 'depth', 'drowned', 'platform', 'living', 'tiles', 'mods', 'editor', 'i18n', 'endless', 'home', 'guests', 'verses']
+SCEN = sys.argv[3:] or ['chapter', 'orun', 'systems', 'newgame', 'comfort', 'hearts', 'depth', 'drowned', 'platform', 'living', 'tiles', 'mods', 'editor', 'i18n', 'endless', 'home', 'guests', 'verses', 'art']
 os.makedirs(OUT, exist_ok=True)
 
 def member(i, lv, w, a, acc=None):
@@ -1046,6 +1046,8 @@ async def main():
                 if not ok: errs.append('check failed: ' + label)
             s = json.loads(json.dumps(POST)); s['flags'].update({'isle': True, 'q_drowned': True})
             await boot(s); await until_idle()
+            # the cache is for the vector drawing: with the art pack's pictures the squares are drawn directly (2.6)
+            await ev("ART.setLook('vector', true)"); await pg.wait_for_timeout(200)
             check(await ev("TileCache.enabled && TileCache.map === Field.map && TileCache.stats.chunks > 0"), 'the field draws through the tile cache')
             await shot('74_cached_world')
             # Compare over maps and scales. Chrome's antialiasing shifts by a level or two when a shape
@@ -1095,6 +1097,7 @@ async def main():
             print(f'     world frame: tiles one by one {sp[0]:.2f} ms, cached {sp[1]:.2f} ms')
             check(sp[1] < sp[0] * 0.75, f'the cached world draws faster ({sp[1]:.2f} ms vs {sp[0]:.2f} ms)')
             await shot('75_cached_world_walk')
+            await ev("ART.setLook('hd', true)")
 
         if want('living'):
             def check(ok, label):
@@ -1194,6 +1197,71 @@ async def main():
             await ev("G.clock = 3000; saveGame('2'); G.clock = 0; G.cards = {}; loadGame('2')")
             cv = await ev("[G.clock, cardCount()]")
             check(abs(cv[0] - 3000) < 1 and cv[1] >= 7, f'the clock and the card collection are saved {cv}')
+
+        if want('art'):
+            # --- 2.6: the art pack, the comic reader and the art editor, served over http like GitHub Pages ---
+            def check(ok, label):
+                print(('ok   ' if ok else 'FAIL ') + label)
+                if not ok: errs.append('check failed: ' + label)
+            import threading, http.server, socketserver, shutil, tempfile
+            root = str(pathlib.Path(PATH).parent)
+            class QA(http.server.SimpleHTTPRequestHandler):
+                def __init__(self, *a, **k): super().__init__(*a, directory=root, **k)
+                def log_message(self, *a): pass
+            socketserver.TCPServer.allow_reuse_address = True
+            srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), QA); port = srv.server_address[1]
+            threading.Thread(target=srv.serve_forever, daemon=True).start()
+            ctx3 = await b.new_context(viewport={'width': 960, 'height': 720}); ap = await ctx3.new_page()
+            ap.on('pageerror', lambda e: errs.append('art pageerror: ' + str(e)))
+            ap.on('console', lambda m: errs.append('art console: ' + m.text) if m.type == 'error' else None)
+            await ap.goto(f'http://127.0.0.1:{port}/index.html'); await ap.wait_for_timeout(2500)
+            a = await ap.evaluate("[ART.ok, ART.look, ART_INDEX.files.length, ART_INDEX.hd.length, Object.keys(ART_INDEX.anims).length, ART_INDEX.audio.length, ART_INDEX.comics.length]")
+            check(a[0] is True and a[1] == 'hd' and a[2] > 500 and a[3] > 500 and a[4] > 10 and a[5] > 50, f'the art pack loads, full resolution by default {a}')
+            check(a[6] == 10 and await ap.evaluate("ART_INDEX.comics.every(c => c.pages.length === 10 && c.pages[0] === 'cover.webp' && c.pages[9] === 'back-cover.webp')"), 'ten comic issues, cover first and back cover last')
+            await ap.wait_for_timeout(1500); await ap.screenshot(path=f'{OUT}/90_art_title.png'); print('shot 90_art_title')
+            t = await ap.evaluate("(() => { const h = ART.img('backgrounds/title.png'); return !!(h && h === ART.hdImgs['backgrounds/title.png'] && h.hdf === 2); })()")
+            check(t, 'the title screen uses the full-resolution picture')
+            await ap.evaluate("ART.setLook('pixel')")
+            check(await ap.evaluate("!ART.hd && ART.on && JSON.parse(localStorage.getItem(CFG_KEY)).look === 'pixel'"), 'pixel art is chosen and remembered')
+            await ap.evaluate("ART.setLook('vector')")
+            check(await ap.evaluate("!ART.on"), 'vector turns the art off')
+            await ap.reload(); await ap.wait_for_timeout(1500)
+            check(await ap.evaluate("ART.look === 'vector' && !ART.on"), 'the look is kept after a reload')
+            await ap.evaluate("ART.setLook('hd', true)")
+            # the comic reader
+            menu = await ap.evaluate("JSON.stringify(UI.stack.map(c => c.index))")
+            await ap.evaluate("void openComic(0)")
+            await ap.wait_for_function("Overlay.open && Overlay.open.querySelector('[data-img]').naturalWidth > 0", timeout=20000)
+            c = await ap.evaluate("(() => { const i = Overlay.open && Overlay.open.querySelector('[data-img]'); return [!!i, i && i.naturalWidth, i && i.src.split('/').slice(-3).join('/')]; })()")
+            check(c[0] and c[1] > 1000 and c[2] == '01-two-halves/pages/cover.webp', f'the comic opens at issue 1, cover {c}')
+            await ap.keyboard.press('ArrowRight'); await ap.wait_for_timeout(400); await ap.keyboard.press('ArrowRight'); await ap.wait_for_timeout(400)
+            c = await ap.evaluate("Overlay.open.querySelector('[data-n]').textContent")
+            check(c.startswith('Page 2'), f'arrow keys turn pages ({c})')
+            check(await ap.evaluate("JSON.stringify(UI.stack.map(c => c.index))") == menu, 'the game ignores keys while the comic is open')
+            await ap.screenshot(path=f'{OUT}/91_comic_reader.png'); print('shot 91_comic_reader')
+            await ap.keyboard.press('Escape'); await ap.wait_for_timeout(300)
+            check(await ap.evaluate("Overlay.open === null && !document.querySelector('[data-img]')"), 'Escape closes the comic')
+            # the art editor in a frame over the game; a saved fix shows in the game when it closes
+            await ap.evaluate("void openArtEditor()"); await ap.wait_for_timeout(1500)
+            fr = ap.frames[-1]
+            n = await fr.evaluate("(async () => { const sel = document.getElementById('cat'); sel.value = ''; sel.dispatchEvent(new Event('change')); await new Promise(r => setTimeout(r, 500)); return document.querySelectorAll('.item').length; })()")
+            check(n > 500, f'the art editor opens over the game and lists the pictures ({n})')
+            await ap.screenshot(path=f'{OUT}/92_art_editor.png'); print('shot 92_art_editor')
+            await fr.evaluate("(async () => { const c = document.createElement('canvas'); c.width = 4; c.height = 4; const g = c.getContext('2d'); g.fillStyle = '#f00'; g.fillRect(0, 0, 4, 4); const b = await new Promise(r => c.toBlob(r)); await put_('backgrounds/title.png', b); })()")
+            await ap.wait_for_timeout(300); await ap.evaluate("ART.setLook('pixel', true); Overlay.close()"); await ap.wait_for_timeout(800)
+            e = await ap.evaluate("[Object.keys(ART_LOCAL), (ART.img('backgrounds/title.png') || { src: '' }).src.slice(0, 11) || ART.imgs['backgrounds/title.png'].src.slice(0, 11)]")
+            check(e[0] == ['backgrounds/title.png'] and e[1] == 'data:image/', f'the fix from the editor shows in the game at once {e}')
+            await ap.evaluate("localStorage.removeItem(ART_EDITS_KEY); ART.reload(['backgrounds/title.png']); ART.setLook('hd', true)")
+            await ctx3.close(); srv.shutdown()
+            # index.html on its own, with no art beside it, still plays in vector
+            lone = tempfile.mkdtemp(); shutil.copy(PATH, lone)
+            ctx4 = await b.new_context(viewport={'width': 640, 'height': 480}); lp = await ctx4.new_page()
+            lerr = []
+            lp.on('pageerror', lambda e: lerr.append(str(e)))
+            await lp.goto('file://' + lone + '/index.html'); await lp.wait_for_timeout(2000)
+            v = await lp.evaluate("[ART.ok, ART.on, typeof TitleScene]")
+            check(v[0] is False and v[1] is False and not lerr, f'index.html alone falls back to the vector art {v} {lerr[:2]}')
+            await ctx4.close(); shutil.rmtree(lone, ignore_errors=True)
 
         print('ERRORS:', len(errs))
         for e in errs[:30]: print('  ', e)
