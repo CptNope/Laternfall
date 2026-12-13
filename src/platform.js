@@ -11,7 +11,8 @@
 // registers when the game is served over http(s); opened as a file, the game simply runs as before.
 const PWA = { prompt: null };
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !MODS.length) {   // a modded build isn't the installable game
-  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => { }); });
+  window.addEventListener('load', () => { if (typeof ART_INDEX !== 'undefined' && ART_INDEX.packs) return;   // the itch.io build has no sw.js
+    navigator.serviceWorker.register('sw.js').catch(() => { }); });
 }
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); PWA.prompt = e; });
 window.addEventListener('appinstalled', () => { PWA.prompt = null; toast(tl('Lanternfall is installed')); });

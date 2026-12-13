@@ -114,7 +114,7 @@ async function extrasMenu() {
   while (true) {
     const comics = comicIssues().length;
     const items = [{ label: tl('Art'), right: ART.lookLabel(), disabled: ART.ok === false }, { label: tl('Read the comic'), right: comics ? tl`${comics} issues` : '', disabled: !comics },
-      { label: tl('Art editor'), disabled: ART.ok === false || location.protocol === 'file:' }, { label: tl('Back') }];
+      { label: tl('Art editor'), disabled: ART.ok === false || location.protocol === 'file:' || !!ART_INDEX.packs }, { label: tl('Back') }];
     const helps = [ART.ok === false ? tl('The art folder isn\'t beside the game, so it plays in the original vector look.') : tl('Full resolution, pixel art or the original vector drawing and synth. F8 and F9 switch too.'),
       tl('Lanternfall: The First Flame, the prequel comic. Arrows or tap to turn pages.'),
       tl('Clean up and redraw the game\'s pictures and animations. Your fixes show in the game.'), ''];

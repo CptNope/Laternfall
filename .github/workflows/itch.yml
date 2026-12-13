@@ -1,0 +1,24 @@
+# Packs the game for itch.io's HTML5 upload (at most 1,000 files) and keeps the zip as an artifact.
+# Download it from the run (Actions -> itch.io build -> lanternfall-itch) and upload it on itch.io
+# as the HTML5 file. tools/itch.py checks itch's limits and fails the run if the zip would break them.
+name: itch.io build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  pull_request:
+    paths: ['tools/itch.py', 'src/artpack.js', '.github/workflows/itch.yml']
+jobs:
+  itch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Pack for itch.io
+        run: python3 tools/itch.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lanternfall-itch
+          path: dist/itch/
+          retention-days: 30
