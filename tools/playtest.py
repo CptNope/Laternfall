@@ -773,6 +773,14 @@ async def main():
             await ev("MONSTERS.tide.hp = 30000")
             # --- surfacing ---
             await ev("Field.enter('deep', 23, 23, 'down')"); await press('ArrowDown', 1, 400); await press('Enter', 1, 300); await until_idle()
+            # on a slow runner the Enter can land while the step onto the bell is still moving and be ignored,
+            # and the climb can still be fading once nothing is open: ring again until the surface shows up
+            for i in range(30):
+                if await ev("Field.map.id === 'world'"): break
+                await press('Enter', 1, 250)
+            await until_idle()
+            if not await ev("Field.map.id === 'world'"):
+                print('   surfacing state:', await ev("JSON.stringify({map: Field.map.id, ship: G.onShip, x: G.x, y: G.y, ui: UI.stack.map(c => c.constructor.name)})"))
             check(await ev("Field.map.id === 'world' && G.onShip && G.x === 46 && G.y === 48"), 'the bell line surfaces at the Shrine Deep')
             # --- the map screen in both views ---
             await ev("Field.enter('deep', 24, 14, 'down')")
