@@ -25,6 +25,9 @@ function artResetCache() {
   const maps = [typeof Field !== 'undefined' && Field.map, ...Object.values((typeof G !== 'undefined' && G.maps) || {})];
   for (const m of maps) if (m && typeof m === 'object') delete m.noCache;
 }
+// The itch.io build (tools/itch.py) packs the pictures into a few bundle files, since itch takes at most
+// 1,000 files: ART_INDEX.packs lists them, and each picture is unpacked here into a blob URL.
+const ART_PACKED = {};
 const ART_BASE = ART_INDEX.base || '';   // '' beside the game; a modded build in build/ finds the art in '../'
 const ART = {
   look: /[?&]art=off\b/.test(location.search) ? 'vector' : /[?&]hd=0\b/.test(location.search) ? 'pixel' : /[?&]hd=1\b/.test(location.search) ? 'hd' : (CFG.look || 'hd'),
@@ -34,10 +37,12 @@ const ART = {
   files: new Set(ART_INDEX.files), anims: ART_INDEX.anims, audio: new Set(ART_INDEX.audio), hdSet: new Set(ART_INDEX.hd),
   imgs: {}, hdImgs: {}, bufs: {}, decoding: {}, bust: {},
   blank: (() => { const c = document.createElement('canvas'); c.width = c.height = 1; return c; })(),
-  url(rel) { return ART_LOCAL[rel] || ART_BASE + 'assets/' + rel + (this.bust[rel] ? '?v=' + this.bust[rel] : ''); },
+  url(rel) { return ART_LOCAL[rel] || ART_PACKED[rel] || ART_BASE + 'assets/' + rel + (this.bust[rel] ? '?v=' + this.bust[rel] : ''); },
   img(path, g) {
     if (!this.files.has(path) || this.ok === false) return null;
-    if (this.hd && this.hdSet.has(path)) {
+    if (ART_INDEX.packs && !ART_PACKED[path] && !ART_LOCAL[path]) return null;   // its pack hasn't arrived yet
+    // (in the itch build a full-resolution picture waits for its pack: the pixel one stands in until then)
+    if (this.hd && this.hdSet.has(path) && (!ART_INDEX.packs || ART_PACKED['hd/' + path.replace(/\.png$/, '.webp')])) {
       let h = this.hdImgs[path];
       if (!h) { h = this.hdImgs[path] = new Image(); h.hdf = 4; h.src = this.url('hd/' + path.replace(/\.png$/, '.webp')); }
       if (h.complete && h.naturalWidth) {
@@ -84,10 +89,24 @@ const ART = {
 // one picture first: if it loads, the art folder is here; if not (index.html on its own), everything stays vector
 (function () {
   if (!ART_INDEX.files.length) { ART.ok = false; return; }
-  const probe = new Image();
-  probe.onload = () => { ART.ok = true; if (ART.on) ART.preload(); artResetCache(); };
-  probe.onerror = () => { ART.ok = false; };
-  probe.src = ART_BASE + 'assets/' + (ART_INDEX.files.includes('backgrounds/title.png') ? 'backgrounds/title.png' : ART_INDEX.files[0]);
+  const probe = () => {
+    const im = new Image();
+    im.onload = () => { ART.ok = true; if (ART.on) ART.preload(); artResetCache(); };
+    im.onerror = () => { ART.ok = false; };
+    im.src = ART.url(ART_INDEX.files.includes('backgrounds/title.png') ? 'backgrounds/title.png' : ART_INDEX.files[0]);
+  };
+  if (!ART_INDEX.packs) return probe();
+  // the itch build: the pixel packs first (the art shows as soon as they're in), full resolution after;
+  // until then the game plays in its own vector drawing
+  const load = p => fetch(ART_BASE + p.file).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(buf => {
+    for (const [rel, off, len] of p.items)
+      ART_PACKED[rel] = URL.createObjectURL(new Blob([new Uint8Array(buf, off, len)], { type: rel.endsWith('.webp') ? 'image/webp' : 'image/png' }));
+  });
+  const px = ART_INDEX.packs.filter(p => !p.hd), hd = ART_INDEX.packs.filter(p => p.hd);
+  Promise.all(px.map(load)).then(() => {
+    probe();
+    return Promise.all(hd.map(load)).then(() => { ART.hdImgs = {}; artResetCache(); });
+  }).catch(() => { if (ART.ok !== true) ART.ok = false; });
 })();
 // a picture's size in game pixels (an HD picture is 4x its pixel version)
 const iw = im => im.naturalWidth / (im.hdf || 1), ih = im => im.naturalHeight / (im.hdf || 1);

@@ -60,6 +60,7 @@ Two milestones are waiting for a release: **2.4 · *Guests*** (#30) and **2.5 ·
 - **Extras** on the title screen (new `src/extras.js`), with the look, the comic and the art editor.
 - **_The First Flame_**, the prequel comic: ten finished issues (100 pages, `comics/first-flame/*/pages/`) in a reader over the game. Keys, taps and a gamepad turn pages; it remembers your place.
 - **The art editor** (`editor.html`), opened over the game from Extras: pencil, fill, picker, a fringe brush and automatic removal of white cut-out edges (single pictures or a whole list), animation frames with onion skin, pixel and full-resolution pictures. Fixes are kept in the browser and show in the game at once, and export as a zip; `tools/art_server.py` saves them straight into `assets/` instead.
+- **The art pack on itch.io** (`tools/itch.py`): itch's browser upload takes at most 1,000 files, so this packs the pictures into 14 bundle files and writes `dist/lanternfall-itch.zip` (about 220 files, 112 MB). The game unpacks them in the browser, pixel art first and full resolution after. That copy has no install button, service worker or art editor. A workflow builds the zip on every push to `main`.
 - The service worker keeps pictures, sounds and comic pages once fetched, so what you've seen plays offline. Desktop builds include the art, sound and comic.
 - `art` play-test scenario (15 checks), in CI.
 

@@ -344,7 +344,7 @@ New in 2.6. Each one is in the game, under **Extras** on the title screen.
 
 **Files.** The pictures are in `assets/` (pixel art as PNG, full resolution in `assets/hd/` as WebP), the music and sound in `audio/`, the comic pages in `comics/first-flame/*/pages/`. `build.py` lists what exists in the game (`ART_INDEX`) and in `art-index.js` for the editor, so adding a file and rebuilding is all it takes. How they were made is in [`tools/art-pipeline/`](tools/art-pipeline/README.md). Opened as a single file with no folders beside it, the game plays in the vector look; opened straight from disk, music and sound stay synth, because browsers won't let a page read files beside it.
 
-**itch.io.** The browser upload takes at most 1,000 files, and the art, sound and comic pages are about 1,600, so the itch page keeps the single-file game until they're packed into fewer files.
+**itch.io.** The browser upload takes at most 1,000 files, and the art alone is about 1,450 pictures, so the itch build packs them: `python3 build.py` then `python3 tools/itch.py` writes `dist/lanternfall-itch.zip` (about 220 files and 112 MB, under itch's 1,000 files and 500 MB), ready to upload as the HTML5 file. The pictures go into 14 bundle files that the game unpacks in the browser, pixel art first and full resolution after, playing in the vector look for the second or two until they arrive. Music and comic pages stay as files. That copy has no install button and no art editor, which can't work inside itch's frame. Every push to `main` also builds the zip on GitHub (Actions → *itch.io build* → the `lanternfall-itch` artifact).
 
 ## How it's made
 
